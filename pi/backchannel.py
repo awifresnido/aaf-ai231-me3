@@ -35,7 +35,7 @@ import wave
 
 from loguru import logger
 from pipecat.frames.frames import (CancelFrame, EndFrame, ErrorFrame,
-                                   InputAudioRawFrame,
+                                   InputAudioRawFrame, InterruptionFrame, TTSSpeakFrame,
                                    InterimTranscriptionFrame, OutputAudioRawFrame,
                                    StartFrame, TranscriptionFrame,
                                    UserStartedSpeakingFrame,
@@ -90,10 +90,12 @@ class BackchannelProcessor(FrameProcessor):
     Gate: measured playback busy + mic RMS. Max once per turn, cooldown.
     """
 
-    def __init__(self, timing_observer=None, output_transport=None, **kwargs):
+    def __init__(self, timing_observer=None, output_transport=None, tts_service=None, **kwargs):
         super().__init__(**kwargs)
         self.timing = timing_observer
         self.output = output_transport
+        self.tts = tts_service
+        self._filler_count = 0
         self.enabled = os.getenv("BACKCHANNEL", "0").strip() == "1"
         self.mode = os.getenv("BACKCHANNEL_MODE", "deadline").strip().lower()
         self.deadline_ms = float(os.getenv("BACKCHANNEL_DEADLINE_MS", "600"))
@@ -181,8 +183,8 @@ class BackchannelProcessor(FrameProcessor):
             self._deck = names[:]
             random.shuffle(self._deck)
             # avoid the reshuffle dealing the just-played clip first
-            if len(self._deck) > 1 and self._deck[0] == self._last_clip_name:
-                self._deck[0], self._deck[1] = self._deck[1], self._deck[0]
+            if len(self._deck) > 1 and self._deck[-1] == self._last_clip_name:
+                self._deck[-1], self._deck[-2] = self._deck[-2], self._deck[-1]
         return self._deck.pop()
 
     async def _classify_partial(self, text):
@@ -278,6 +280,7 @@ class BackchannelProcessor(FrameProcessor):
                 self._filler_burst_prev = getattr(self.output, "_playback_burst_id", None)
                 await self.output.queue_frame(OutputAudioRawFrame(
                     audio=pcm, sample_rate=24000, num_channels=1))
+                self._filler_count += 1
                 self._arm_long_wait(self._speech_end_mono)
             else:
                 await self.push_frame(OutputAudioRawFrame(
@@ -335,6 +338,8 @@ class BackchannelProcessor(FrameProcessor):
                 burst = getattr(self.output, "_playback_burst_id", None)
                 await self.output.queue_frame(OutputAudioRawFrame(
                     audio=pcm, sample_rate=24000, num_channels=1))
+                self._filler_count += 1
+                self._last_clip_name = self.long_clip_name
                 if self.final_wait_s > self.long_wait_s and self.final_clip_name in self.clips:
                     delay = max(dur + .2, self.final_wait_s - (time.monotonic() - (self._speech_end_mono or now)))
                     self._final_task = asyncio.create_task(self._fire_final(delay, burst))
@@ -355,9 +360,24 @@ class BackchannelProcessor(FrameProcessor):
         if previous_burst is not None and burst is not None and burst > previous_burst + 1:
             self.record("bc_skip_final", reason="answer_played")
             return
-        pcm, dur = self.clips[self.final_clip_name]
-        self.record("bc_fired_final", clip=self.final_clip_name, duration_s=round(dur, 3))
+        if self._filler_count >= 5:
+            self.record("bc_timeout", fillers=self._filler_count)
+            await self.push_frame(InterruptionFrame())
+            if self.tts is not None:
+                await self.tts.queue_frame(TTSSpeakFrame(
+                    text="Sorry, I couldn’t connect or respond in time. Please check whether your request completed before trying again."))
+            else:
+                logger.error("Backchannel timed out but no TTS service is available")
+            return
+        # Rotate through the progress clip and short acknowledgements.
+        names = [n for n in self.clips if n != self.long_clip_name]
+        choices = [n for n in names if n != self._last_clip_name] or names
+        name = random.choice(choices)
+        self._last_clip_name = name
+        pcm, dur = self.clips[name]
+        self.record("bc_fired_final", clip=name, duration_s=round(dur, 3))
         await self.output.queue_frame(OutputAudioRawFrame(audio=pcm, sample_rate=24000, num_channels=1))
+        self._filler_count += 1
         if self.final_repeat_s > 0:
             self._final_task = asyncio.create_task(
                 self._fire_final(max(self.final_repeat_s, dur + .2), burst))
@@ -388,6 +408,7 @@ class BackchannelProcessor(FrameProcessor):
             # VAD lifecycle frames from the user aggregator (upstream broadcast)
             if isinstance(frame, VADUserStartedSpeakingFrame):
                 self._user_speaking = True
+                self._filler_count = 0
                 now = time.monotonic()
                 if self.output is not None and getattr(
                         self.output, "playback_busy_until", 0.0) > now - 0.05:
@@ -489,6 +510,7 @@ class BackchannelProcessor(FrameProcessor):
             # turn boundary (downstream copy): reset per-turn state
             self._cancel_task()
             self._filled_this_turn = False
+            self._filler_count = 0
             self._turn_transcript = False
             self._last_partial_text = ""
             self._armed = None
