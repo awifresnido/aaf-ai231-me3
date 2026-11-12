@@ -1,4 +1,14 @@
-"""Idempotently prepare a JV801P echo-cancel pair before local bot startup."""
+"""Idempotently prepare a JV801P echo-cancel pair before local bot startup.
+
+Routes PulseAudio's default source/sink through the AEC pair, otherwise the
+bot's "pulse" capture and pacat playback bypass echo cancellation entirely and
+the AEC module has no reference signal to cancel.
+
+NOTE: PulseAudio 17.0 on this Pi rejects the WebRTC AEC3 `delay_agnostic` and
+`extended_filter` aec_args (module fails to initialize). Do NOT add them; the
+`analog_gain_control=0 digital_gain_control=0` args are the tested working
+configuration. See the echo-cancel module args with `pactl list modules`.
+"""
 import json
 import subprocess
 
@@ -12,6 +22,17 @@ def listing(kind):
     result = subprocess.run(["pactl", "--format=json", "list", kind], text=True,
                             capture_output=True, check=True)
     return json.loads(result.stdout)
+
+
+def _route_defaults():
+    """Point PulseAudio's default source/sink at the AEC pair so the bot's
+    'pulse' capture and pacat playback actually pass through echo cancellation.
+
+    Set the AEC source to the tested 100% level. Lower levels also attenuate
+    near-end speech; echo cancellation effectiveness still needs validation."""
+    subprocess.run(["pactl", "set-default-sink", SINK], check=True)
+    subprocess.run(["pactl", "set-default-source", SOURCE], check=True)
+    subprocess.run(["pactl", "set-source-volume", SOURCE, "100%"], check=True)
 
 
 def main():
@@ -31,6 +52,7 @@ def main():
         if sinks[SINK]["owner_module"] != module:
             raise RuntimeError("Echo-cancel source and sink must belong to the same filter module")
         print("JV801P echo-cancel pair ready, module", module)
+        _route_defaults()
         return
     # Literal quotes are required inside this argument: pactl joins module
     # arguments before PulseAudio parses them. Disable automatic gain changes.
@@ -41,6 +63,7 @@ def main():
     if SOURCE not in {item["name"] for item in listing("sources")} or SINK not in {item["name"] for item in listing("sinks")}:
         raise RuntimeError("PulseAudio did not create both echo-cancel devices")
     print("Created JV801P echo-cancel pair, module", module)
+    _route_defaults()
 
 
 if __name__ == "__main__":
