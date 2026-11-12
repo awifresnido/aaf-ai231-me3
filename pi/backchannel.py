@@ -142,6 +142,12 @@ class BackchannelProcessor(FrameProcessor):
         self.final_clip_name = os.getenv("BACKCHANNEL_FINAL_CLIP", "response_delayed")
         self.final_repeat_s = float(os.getenv("BACKCHANNEL_FINAL_REPEAT_S", "25"))
         self._final_task = None
+        # "No transcript" bail: when a turn ends with no STT transcript at all
+        # the request never reaches the router/LLM, so looping fillers for ~90 s
+        # is misleading. After this many seconds with no transcript, cancel the
+        # fillers and say "didn't catch that" instead.
+        self.no_transcript_s = float(os.getenv("BACKCHANNEL_NO_TRANSCRIPT_S", "5"))
+        self._no_transcript_task = None
         self._filler_burst_prev = None
         # Interruptibility trial: RMS-based barge-in bypassing the AEC.
         # Calibrated on run 3deabb0044 (207 windows during playback):
@@ -224,11 +230,20 @@ class BackchannelProcessor(FrameProcessor):
         if delay <= 0.05:
             delay = 0.05
         self._deadline_task = asyncio.get_event_loop().create_task(self._fire(delay))
+        if self.no_transcript_s > 0:
+            nt_delay = self.no_transcript_s - stop_secs
+            if nt_delay <= 0.05:
+                nt_delay = 0.05
+            self._no_transcript_task = asyncio.get_event_loop().create_task(
+                self._fire_no_transcript(nt_delay))
 
     def _cancel_task(self):
         if self._deadline_task is not None and not self._deadline_task.done():
             self._deadline_task.cancel()
         self._deadline_task = None
+        if self._no_transcript_task is not None and not self._no_transcript_task.done():
+            self._no_transcript_task.cancel()
+        self._no_transcript_task = None
 
     async def _fire(self, delay_s):
         try:
@@ -288,6 +303,41 @@ class BackchannelProcessor(FrameProcessor):
         except Exception as exc:
             self.record("bc_error", error=type(exc).__name__)
             logger.error("Backchannel push failed: {}", exc)
+
+    async def _fire_no_transcript(self, delay_s):
+        """If a turn ends with no transcript after no_transcript_s, bail.
+
+        A missing transcript means the request never reached the router/LLM, so
+        the filler loop would otherwise run to bc_timeout (~90 s). Cancel the
+        pending fillers and ask the user to repeat instead.
+        """
+        try:
+            await asyncio.sleep(delay_s)
+        except asyncio.CancelledError:
+            return
+        if self._turn_transcript or self._user_speaking:
+            return
+        self.record("bc_no_transcript", waited_s=round(delay_s, 1),
+                    fillers=self._filler_count)
+        self._filled_this_turn = True
+        self._cancel_long()
+        # Let any already-playing acknowledgement drain. Sending an
+        # InterruptionFrame and immediately queueing speech races with the
+        # asynchronous downstream interruption, which can cut off the apology.
+        while self.output is not None:
+            remaining = getattr(self.output, "playback_busy_until", 0.0) - time.monotonic()
+            if remaining <= 0:
+                break
+            await asyncio.sleep(min(remaining, 0.1))
+            if self._turn_transcript or self._user_speaking:
+                return
+        if self._turn_transcript or self._user_speaking:
+            return
+        if self.tts is not None:
+            await self.tts.queue_frame(TTSSpeakFrame(
+                text="I didn't catch that. Could you please repeat it?"))
+        else:
+            logger.error("No-transcript bail but no TTS service is available")
 
     # ---------- long-wait follow-up (Phase 3) ----------
 

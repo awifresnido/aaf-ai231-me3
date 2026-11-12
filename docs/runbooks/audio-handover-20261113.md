@@ -16,7 +16,7 @@ A quiet-room test at 60 ms with the RMS bypass enabled showed false interruption
 
 ## Intermittent missing transcript
 
-Some turns detect speech without producing an ASR transcript. The live Pi's `backchannel.py` and `bot.py` contain a later no-transcript timeout that asks the user to repeat after about five seconds; it was observed working. Those live application changes are **not included in this settings commit** and may differ from the repository. The underlying ASR cause remains unconfirmed. Inspect and preserve live changes before syncing or deploying repository files.
+Some turns detect speech without producing an ASR transcript. The no-transcript timeout asks the user to repeat after about five seconds. On November 13 the timeout was changed to wait for earlier playback to drain instead of sending an interruption that could cut off its own apology; a live no-transcript turn subsequently showed no playback flush. The underlying ASR cause remains unconfirmed. Inspect and preserve live changes before syncing or deploying repository files.
 
 ## Handover prompt for Hermes
 
