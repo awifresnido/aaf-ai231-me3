@@ -111,6 +111,10 @@ class BackchannelProcessor(FrameProcessor):
         self._deadline_task = None
         self._turn_transcript = False      # any transcript this turn (final or partial)
         self._user_speaking = False
+        self._turn_audio_frames = 0
+        self._turn_audio_rms_max = 0.0
+        self._turn_interim_frames = 0
+        self._turn_transcription_frames = 0
         self._filled_this_turn = False
         self._last_fill_at = 0.0
         self._deck = []
@@ -224,13 +228,12 @@ class BackchannelProcessor(FrameProcessor):
         # The VAD frame is emitted stop_secs after real speech end; anchor the
         # deadline at estimated speech end so the filler can land ≤400 ms.
         self._speech_end_mono = now - stop_secs
-        self._turn_transcript = False
         self._cancel_task()
         delay = self.deadline_ms / 1000.0 - stop_secs
         if delay <= 0.05:
             delay = 0.05
         self._deadline_task = asyncio.get_event_loop().create_task(self._fire(delay))
-        if self.no_transcript_s > 0:
+        if self.no_transcript_s > 0 and not self._turn_transcript:
             nt_delay = self.no_transcript_s - stop_secs
             if nt_delay <= 0.05:
                 nt_delay = 0.05
@@ -317,8 +320,15 @@ class BackchannelProcessor(FrameProcessor):
             return
         if self._turn_transcript or self._user_speaking:
             return
+        burst = getattr(self.output, "_playback_burst_id", None) if self.output is not None else None
+        if self._filler_burst_prev is not None and burst is not None and burst > self._filler_burst_prev + 1:
+            self.record("bc_no_transcript_skip", reason="answer_played")
+            return
         self.record("bc_no_transcript", waited_s=round(delay_s, 1),
-                    fillers=self._filler_count)
+                    fillers=self._filler_count, audio_frames=self._turn_audio_frames,
+                    audio_rms_max=round(self._turn_audio_rms_max, 1),
+                    interim_frames=self._turn_interim_frames,
+                    transcription_frames=self._turn_transcription_frames)
         self._filled_this_turn = True
         self._cancel_long()
         # Let any already-playing acknowledgement drain. Sending an
@@ -459,6 +469,11 @@ class BackchannelProcessor(FrameProcessor):
             if isinstance(frame, VADUserStartedSpeakingFrame):
                 self._user_speaking = True
                 self._filler_count = 0
+                self._turn_transcript = False
+                self._turn_audio_frames = 0
+                self._turn_audio_rms_max = 0.0
+                self._turn_interim_frames = 0
+                self._turn_transcription_frames = 0
                 now = time.monotonic()
                 if self.output is not None and getattr(
                         self.output, "playback_busy_until", 0.0) > now - 0.05:
@@ -484,6 +499,9 @@ class BackchannelProcessor(FrameProcessor):
             if frame.sample_rate == 16000 and frame.num_channels == 1:
                 r = _rms(bytes(frame.audio))
                 now = time.monotonic()
+                if self._user_speaking:
+                    self._turn_audio_frames += 1
+                    self._turn_audio_rms_max = max(self._turn_audio_rms_max, r)
                 self._rms_ring.append((now, r))
                 cutoff = now - 1.2
                 while self._rms_ring and self._rms_ring[0][0] < cutoff:
@@ -531,6 +549,7 @@ class BackchannelProcessor(FrameProcessor):
             # partial loop is cancelled at VAD stop); pre-cancelling on them
             # would suppress precisely the long-wait turns this targets.
             if (frame.text or "").strip():
+                self._turn_transcription_frames += 1
                 self._turn_transcript = True
                 self._cancel_task()
                 # If ASR completed before the first filler, still monitor the
@@ -547,6 +566,7 @@ class BackchannelProcessor(FrameProcessor):
         if isinstance(frame, InterimTranscriptionFrame):
             text = (frame.text or "").strip()
             if text:
+                self._turn_interim_frames += 1
                 # Feed predict mode; do NOT cancel the deadline (final-only).
                 self._last_partial_text = text
                 if self.mode == "predict" and not self._classified_this_turn and len(text.split()) >= 3:
