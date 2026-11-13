@@ -34,7 +34,7 @@ import time
 import wave
 
 from loguru import logger
-from pipecat.frames.frames import (CancelFrame, EndFrame, ErrorFrame,
+from pipecat.frames.frames import (BotStartedSpeakingFrame, CancelFrame, EndFrame, ErrorFrame,
                                    InputAudioRawFrame, InterruptionFrame, TTSSpeakFrame,
                                    InterimTranscriptionFrame, OutputAudioRawFrame,
                                    StartFrame, TranscriptionFrame,
@@ -111,6 +111,7 @@ class BackchannelProcessor(FrameProcessor):
         self._deadline_task = None
         self._turn_transcript = False      # any transcript this turn (final or partial)
         self._user_speaking = False
+        self._answer_started = False
         self._turn_audio_frames = 0
         self._turn_audio_rms_max = 0.0
         self._turn_interim_frames = 0
@@ -219,7 +220,7 @@ class BackchannelProcessor(FrameProcessor):
     # ---------- trigger / cancel ----------
 
     def _arm_deadline(self, frame):
-        if not self.enabled or self._filled_this_turn:
+        if not self.enabled or self._filled_this_turn or self._answer_started:
             return
         if self.mode != "deadline" and self.mode != "predict":
             return
@@ -318,7 +319,7 @@ class BackchannelProcessor(FrameProcessor):
             await asyncio.sleep(delay_s)
         except asyncio.CancelledError:
             return
-        if self._turn_transcript or self._user_speaking:
+        if self._turn_transcript or self._user_speaking or self._answer_started:
             return
         burst = getattr(self.output, "_playback_burst_id", None) if self.output is not None else None
         if self._filler_burst_prev is not None and burst is not None and burst > self._filler_burst_prev + 1:
@@ -339,9 +340,9 @@ class BackchannelProcessor(FrameProcessor):
             if remaining <= 0:
                 break
             await asyncio.sleep(min(remaining, 0.1))
-            if self._turn_transcript or self._user_speaking:
+            if self._turn_transcript or self._user_speaking or self._answer_started:
                 return
-        if self._turn_transcript or self._user_speaking:
+        if self._turn_transcript or self._user_speaking or self._answer_started:
             return
         if self.tts is not None:
             await self.tts.queue_frame(TTSSpeakFrame(
@@ -356,7 +357,7 @@ class BackchannelProcessor(FrameProcessor):
         Fires only if the SAME turn is still unanswered; cancelled on
         transcript-final, user speech, turn end, or the first filler never
         having fired (it would pop out of nowhere)."""
-        if self.long_wait_s <= 0 or self.long_clip_name not in self.clips:
+        if self._answer_started or self.long_wait_s <= 0 or self.long_clip_name not in self.clips:
             return
         if self._long_task is not None and not self._long_task.done():
             self._long_task.cancel()
@@ -369,7 +370,7 @@ class BackchannelProcessor(FrameProcessor):
         except asyncio.CancelledError:
             return
         now = time.monotonic()
-        if self._user_speaking or not self._filled_this_turn:
+        if self._answer_started or self._user_speaking or not self._filled_this_turn:
             return
         if self.output is not None:
             busy_until = getattr(self.output, "playback_busy_until", 0.0)
@@ -412,7 +413,7 @@ class BackchannelProcessor(FrameProcessor):
         except asyncio.CancelledError:
             return
         now = time.monotonic()
-        if self._user_speaking or not self._filled_this_turn or self.output is None:
+        if self._answer_started or self._user_speaking or not self._filled_this_turn or self.output is None:
             return
         if getattr(self.output, "playback_busy_until", 0) > now - .05:
             return
@@ -465,9 +466,21 @@ class BackchannelProcessor(FrameProcessor):
             return
 
         if direction == FrameDirection.UPSTREAM:
+            if isinstance(frame, BotStartedSpeakingFrame):
+                # TTS audio is a speech frame; prerecorded fillers are plain
+                # OutputAudioRawFrame and do not emit this event. Unlike a
+                # playback-burst change, this works when answer and filler
+                # overlap in the same output burst.
+                self._answer_started = True
+                self._cancel_task()
+                self._cancel_long()
+                self.record("bc_answer_started")
+                await self.push_frame(frame, direction)
+                return
             # VAD lifecycle frames from the user aggregator (upstream broadcast)
             if isinstance(frame, VADUserStartedSpeakingFrame):
                 self._user_speaking = True
+                self._answer_started = False
                 self._filler_count = 0
                 self._turn_transcript = False
                 self._turn_audio_frames = 0

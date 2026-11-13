@@ -3,12 +3,32 @@ import asyncio
 from pathlib import Path
 import sys
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pi"))
 from backchannel import BackchannelProcessor
+from pipecat.frames.frames import BotStartedSpeakingFrame
+from pipecat.processors.frame_processor import FrameDirection
+
+
+@pytest.mark.asyncio
+async def test_answer_overlapping_filler_cancels_progress():
+    output = SimpleNamespace(playback_busy_until=0.0, _playback_burst_id=1, frames=[])
+    async def queue_frame(frame): output.frames.append(frame)
+    output.queue_frame = queue_frame
+    processor = BackchannelProcessor(output_transport=output)
+    processor.push_frame = AsyncMock()
+    processor.clips = {processor.long_clip_name: (b"\0\0", 0.0)}
+    processor._filled_this_turn = True
+    processor._filler_burst_prev = 0  # answer shares the filler's burst
+    processor._long_task = asyncio.create_task(processor._fire_long(0.08))
+    with patch("backchannel.FrameProcessor.process_frame", new=AsyncMock()):
+        await processor.process_frame(BotStartedSpeakingFrame(), FrameDirection.UPSTREAM)
+    await asyncio.sleep(0.12)
+    assert processor._answer_started
+    assert not output.frames
 
 
 @pytest.mark.asyncio
