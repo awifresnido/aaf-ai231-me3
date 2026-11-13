@@ -4,6 +4,20 @@ import json
 from pipecat.services.openai.llm import OpenAILLMService
 
 
+def web_calls_in_latest_turn(messages):
+    """Count web calls since the latest user message, including failed calls."""
+    count = 0
+    for message in reversed(messages):
+        if not isinstance(message, dict):
+            continue
+        if message.get("role") == "user":
+            break
+        for call in message.get("tool_calls") or []:
+            if isinstance(call, dict) and (call.get("function") or {}).get("name") in ("search", "fetch_content"):
+                count += 1
+    return count
+
+
 def trim_history(messages, max_chars):
     """Drop oldest complete user turns; preserve the latest turn and system messages.
 
@@ -41,4 +55,16 @@ class ContextManagedLLM(OpenAILLMService):
         self._context_timing.record("llm_context_size", messages=len(kept),
             history_chars=after, before_chars=before, removed_messages=removed,
             history_char_limit=self._history_chars, limit_exceeded=after > self._history_chars)
-        return await super().get_chat_completions(context)
+        # The model can repeat invalid web calls indefinitely. After four web
+        # calls in one turn, ask it to answer from the available tool results.
+        # Restore the previous choice so a later user turn can use tools again.
+        previous_choice = context.tool_choice
+        limit_reached = web_calls_in_latest_turn(kept) >= 4
+        if limit_reached:
+            context.set_tool_choice("none")
+            self._context_timing.record("web_tool_limit", calls=web_calls_in_latest_turn(kept))
+        try:
+            return await super().get_chat_completions(context)
+        finally:
+            if limit_reached:
+                context.set_tool_choice(previous_choice)

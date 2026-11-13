@@ -117,7 +117,7 @@ def limit_default():
         "Returns a list of results with title, URL, and snippet. No API key."
     ),
 )
-def search(query: str = "", type: str = "web", max_results: int = MAX_RESULTS) -> dict:
+def search(query: str, type: str = "web", max_results: int = MAX_RESULTS) -> dict:
     query = (query or "").strip()
     if not query:
         return {"ok": False, "spoken": "I need something to search for.", "results": []}
@@ -137,7 +137,7 @@ def search(query: str = "", type: str = "web", max_results: int = MAX_RESULTS) -
         "Use to read a page the user names, or a result URL from search."
     ),
 )
-def fetch_content(url: str = "", max_chars: int = MAX_FETCH_CHARS) -> dict:
+def fetch_content(url: str, max_chars: int = MAX_FETCH_CHARS) -> dict:
     url = (url or "").strip()
     if not url.startswith(("http://", "https://")):
         return {"ok": False, "spoken": "That doesn't look like a web address."}
