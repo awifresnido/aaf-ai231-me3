@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -71,10 +72,12 @@ def stream_with_citations(pieces, allowed_sources):
     ))
 
 
-def answer(req):
+def answer(req, timing):
     mode, question = req["mode"], req["question"]
     if mode == "e2e":
+        started = time.perf_counter()
         pages = search_documents(req["collection"], question, 5)
+        timing["bm25_ms"] = round((time.perf_counter() - started) * 1000, 2)
     elif mode == "gold":
         pages = req["context"]
     elif mode == "web":
@@ -211,11 +214,14 @@ class Handler(BaseHTTPRequestHandler):
         The harness stamps the first byte as time-to-first-token. If you cannot stream, send one
         JSON reply instead: {"answer": "...", "cited": [...]} (then first token = total time).
         """
-        gen = answer(req)
+        timing = {}
+        gen = answer(req, timing)
         first = next(gen, None)
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-cache")
+        if "bm25_ms" in timing:
+            self.send_header("X-ME4-BM25-Ms", str(timing["bm25_ms"]))
         self.send_header("Connection", "close")
         self.end_headers()
         self.close_connection = True
