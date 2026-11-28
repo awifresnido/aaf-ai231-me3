@@ -216,3 +216,31 @@ The user will ask the same spoken questions in each round.
 ### 4. VERIFICATION COMMANDS
     systemctl --user is-active me3-local-audio.service
     curl -fsS -H 'Content-Type: application/json' -d '{"collection":"voice_model_comparison","question":"Friday ferry schedule"}' http://127.0.0.1:8000/retrieve
+
+## 2026-11-28 — Hosted round captured and local round enabled
+
+### 1. STATE SNAPSHOT
+The temporary spoken comparison is on Jetson Llama 3.2 3B. The adapter
+uses the same Pi index and loopback token proxy. The proxy upstream is
+temporarily the Jetson OpenAI-compatible server at 192.168.5.11:8084/v1.
+The local adapter uses a placeholder Authorization value. The hosted key
+file was not changed. Voice service active and adapter health passed.
+
+### 2. DECISIONS & MEASUREMENTS
+Two recent hosted document turns completed. At 15:21:07, BM25 was 4.99 ms,
+first text 1228.83 ms, total generation 1.313 s, and route-to-audio 1.529 s.
+At 15:21:17, corresponding values were 4.42 ms, 670.05 ms, 0.742 s and
+0.953 s. Other turns lacked a completed direct trace. Local adapter
+probe was HTTP 200 in about 1.09 s, but unexpectedly abstained on the
+answerable Tamarind schedule question with the real two-page adapter
+prompt. Retained as a correctness failure for this comparison.
+
+### 3. OPEN ITEMS
+1. Capture the same four microphone questions with local generation.
+2. Compare completed turns and correctness against the hosted round.
+3. Restore the hosted adapter and proxy upstream after the temporary test.
+
+### 4. VERIFICATION COMMANDS
+    curl -fsS http://127.0.0.1:8000/health
+    systemctl --user is-active me3-local-audio.service
+    grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|document_answer_error)"' | tail -n 12
