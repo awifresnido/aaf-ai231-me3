@@ -277,3 +277,40 @@ why the client closed. Do not treat this as four paired model samples.
     systemctl --user show me3-local-audio.service -p ActiveEnterTimestamp -p NRestarts -p ActiveState
     curl -fsS http://127.0.0.1:8000/health
     grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|route_glm)"' | tail -n 15
+
+## 2026-11-28 — Correlated cancellation tracing
+
+### 1. STATE SNAPSHOT
+Deployed 69abcd0. Voice timing and adapter ME4_TRACE records now share
+a random trace ID. Added answer and TTS cancellation records, adapter
+stream lifecycle records, and HTTP header timing. No question or answer
+text is included in the new logs. One planned voice restart at 15:35:58.
+Hosted GLM is still active. Adapter hash matched commit and tun0 route
+was verified. No network configuration was changed.
+
+### 2. DECISIONS & MEASUREMENTS
+Normal synthetic request matched the router helper and adapter IDs.
+A deliberately closed loopback client produced client_disconnected.
+Two post-deployment voice attempts at 15:36:31.808 and 15:36:42.014
+were cancelled at 165 and 146 ms. A new user turn started 7 and 6 ms
+before the respective cancellations, and adapter first text arrived
+only after the client had closed. Neither attempt had a backchannel or
+answer playback before cancellation. Whether the new turns represented
+a real user interruption, split speech, or a false detection still
+requires comparison with the user's observations.
+Before deployment there was one Jetson CLOSE-WAIT socket visible.
+After the planned restart, the active voice process had established
+Jetson and external TLS connections. Jetson routing was via eth0.
+The logs did not establish a shared network cause for the prior closes.
+
+### 3. OPEN ITEMS
+1. Confirm which trace corresponds to an intentional interruption.
+2. Compare VAD and turn-aggregator events on an uninterrupted attempt.
+3. Capture peer closure and recovery counters if Deepgram becomes deaf
+   again, independently of document cancellation.
+
+### 4. VERIFICATION COMMANDS
+    systemctl --user show me3-local-audio.service -p MainPID -p ActiveEnterTimestamp -p NRestarts
+    ss -nt state close-wait
+    grep -a 'document_answer_cancelled' ~/voice-agent/me3-local-audio.log | tail -n 8
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | tail -n 20
