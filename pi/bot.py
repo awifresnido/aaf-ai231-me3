@@ -576,15 +576,15 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, *, ben
     document_answer_pending = None
     start_strategies = None
     if os.getenv("ME4_CONFIRM_DOCUMENT_INTERRUPTS") == "1" and ORCHESTRATION_MODE == "two_brain_plusjev":
-        from document_turn_start import DocumentVADUserTurnStartStrategy
-        from pipecat.turns.user_start.transcription_user_turn_start_strategy import (
-            TranscriptionUserTurnStartStrategy,
+        from document_turn_start import (
+            DocumentTranscriptionUserTurnStartStrategy,
+            DocumentVADUserTurnStartStrategy,
         )
 
         document_answer_pending = asyncio.Event()
         start_strategies = [
             DocumentVADUserTurnStartStrategy(document_answer_pending, timing),
-            TranscriptionUserTurnStartStrategy(),
+            DocumentTranscriptionUserTurnStartStrategy(document_answer_pending, timing),
         ]
     context = LLMContext(tools=voice_tools)
     user_aggregator, assistant_aggregator = LLMContextAggregatorPair(
