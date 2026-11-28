@@ -73,12 +73,14 @@ def stream_with_citations(pieces, allowed_sources):
     ))
 
 
-def answer(req, timing):
+def answer(req, timing, trace):
     mode, question = req["mode"], req["question"]
     if mode == "e2e":
         started = time.perf_counter()
-        pages = search_documents(req["collection"], question, 5)
+        sqlite_timing = {}
+        pages = search_documents(req["collection"], question, 5, timing=sqlite_timing)
         timing["bm25_ms"] = round((time.perf_counter() - started) * 1000, 2)
+        trace("bm25_completed", pages=len(pages), **timing, **sqlite_timing)
     elif mode == "gold":
         pages = req["context"]
     elif mode == "web":
@@ -219,12 +221,15 @@ class Handler(BaseHTTPRequestHandler):
         trace_id = self.headers.get("X-ME4-Trace-ID", "")
         if not re.fullmatch(r"[0-9a-f]{32}", trace_id):
             trace_id = ""
+        label = self.headers.get("X-ME4-Test-Label", "")
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", label):
+            label = f"voice-{trace_id[:12]}" if trace_id else ""
         started = time.perf_counter()
 
         def trace(event, **fields):
             if trace_id:
                 print("ME4_TRACE " + json.dumps({
-                    "trace_id": trace_id, "event": event, "at": time.time(),
+                    "trace_id": trace_id, "test_label": label, "event": event, "at": time.time(),
                     "elapsed_ms": round((time.perf_counter() - started) * 1000, 2),
                     **fields,
                 }), file=sys.stderr, flush=True)
@@ -233,7 +238,7 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(b"data: " + json.dumps(obj).encode("utf-8") + b"\n\n")
             self.wfile.flush()
 
-        gen = answer(req, timing)
+        gen = answer(req, timing, trace)
         stage = "before_first_delta"
         trace("request_started")
         try:
