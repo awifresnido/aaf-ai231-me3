@@ -443,3 +443,27 @@ weather dispatch. No SQLite change in this session.
     systemctl --user is-active me3-local-audio.service
     grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(document_question_continued|route_document_answer|document_answer_ready|route_tool)"' | tail -n 20
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep 'voice-ed021fc60b22'
+
+## 2026-11-28 — Ferry and weather microphone retest
+
+### 1. STATE SNAPSHOT
+No runtime changes during this check. Both ferry attempts completed on
+the document route and both separate weather attempts executed get_weather.
+Voice run f6d06b96e0, turns 1–5.
+
+### 2. DECISIONS & MEASUREMENTS
+Ferry 1 initially split and cancelled, then document_question_continued
+recovered it. Final trace voice-59ce421cd8c4, BM25 5.93 ms, first text
+1410.44 ms, answer ready 1.592 s after resumed routing, playback 2.104 s
+after original document routing. Ferry 2 voice-daa7480448f5, BM25 4.37 ms,
+first text 733.67 ms, answer ready 0.788 s, answer audio 1.827 s after
+speech end. Weather audio after initial filler began at 5.112 and 5.635 s
+after speech end. Log records actions and playback, not spoken wording.
+
+### 3. OPEN ITEMS
+1. Verify the user heard the expected ferry answer in each attempt.
+2. Investigate weather path timing and WAL stalls as independent work.
+
+### 4. VERIFICATION COMMANDS
+    grep -a '"run":"f6d06b96e0"' ~/voice-agent/me3-local-audio.log | grep -E 'document_question_continued|document_answer_ready|route_tool'
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep -E 'voice-59ce421cd8c4|voice-daa7480448f5'
