@@ -571,6 +571,29 @@ class TwoBrainRouter(FrameProcessor):
             owner["owner"] = "glm"
         await self.push_frame(frame, direction=FrameDirection.DOWNSTREAM)
 
+    async def _answer_document_question(self, question):
+        payload = {
+            "mode": "e2e",
+            "collection": os.getenv("ME4_VOICE_COLLECTION", "demo"),
+            "question": question,
+        }
+        parts = []
+        complete = False
+        async with asyncio.timeout(20), httpx.AsyncClient(trust_env=False) as client:
+            async with client.stream("POST", "http://127.0.0.1:8000/answer", json=payload) as response:
+                response.raise_for_status()
+                async for line in response.aiter_lines():
+                    if line.startswith("data:"):
+                        event = json.loads(line[5:])
+                        if event.get("done"):
+                            complete = True
+                            break
+                        if event.get("delta"):
+                            parts.append(event["delta"])
+        if not complete or not parts:
+            raise ValueError("Incomplete document answer")
+        return "".join(parts).strip()
+
     async def process_frame(self, frame, direction: FrameDirection):
         await super().process_frame(frame, direction)
         if direction != FrameDirection.DOWNSTREAM or not isinstance(frame, LLMContextFrame) or frame.speculation:
@@ -599,6 +622,21 @@ class TwoBrainRouter(FrameProcessor):
             r"\b(?:documents?|references?|reports?|files?|pdfs?|spreadsheets?)\b",
             text, re.I,
         ):
+            if os.getenv("ME4_DIRECT_DOCUMENT_ANSWER") == "1":
+                if owner is not None:
+                    owner["owner"] = "handled"
+                self.record("route_document_answer", route_turn)
+                started = time.monotonic()
+                try:
+                    response = await self._answer_document_question(text)
+                except (TimeoutError, httpx.HTTPError, ValueError) as exc:
+                    self.record("document_answer_error", route_turn, error=type(exc).__name__)
+                    response = "I couldn't get an answer from the reference documents right now."
+                else:
+                    self.record("document_answer_ready", route_turn,
+                                elapsed_s=time.monotonic() - started)
+                await self._speak(response)
+                return
             self.record("route_glm", route_turn, reason="document_question",
                         router_s=0.0, classifier_s=0.0)
             if owner is not None:
