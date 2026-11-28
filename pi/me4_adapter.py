@@ -15,7 +15,7 @@ from document_rag import ingest, search_documents
 
 NAME = "me4-pi-bm25-glm"
 VERSION = "0.2"
-CITATION_MARKER = "\nSources: "
+CITATION_MARKER = "\nSources:"
 
 
 class PageText(HTMLParser):
