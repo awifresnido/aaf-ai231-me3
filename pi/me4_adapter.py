@@ -241,6 +241,18 @@ class Handler(BaseHTTPRequestHandler):
         gen = answer(req, timing, trace)
         stage = "before_first_delta"
         trace("request_started")
+        rehearsal_trace = (
+            trace_id
+            and os.getenv("ME4_REHEARSAL_TRACE") == "1"
+            and req.get("collection") == "voice_model_comparison"
+        )
+        if rehearsal_trace:
+            words = set(re.findall(r"[a-z]+", req["question"].casefold()))
+            trace("rehearsal_input_check",
+                  mentions_tamarind="tamarind" in words,
+                  mentions_ferry=bool(words & {"ferry", "ferries"}),
+                  mentions_departure=bool(words & {"depart", "departs", "departure", "leave", "leaves"}))
+        prefix = ""
         try:
             # Advance the model before sending HTTP 200 so upstream failures
             # still produce the normal JSON error response.
@@ -258,15 +270,24 @@ class Handler(BaseHTTPRequestHandler):
 
             stage = "streaming"
             if first is not None:
+                if rehearsal_trace:
+                    prefix = first[:32]
                 send({"delta": first})
                 trace("first_delta_sent")
             while True:
                 try:
                     piece = next(gen)
                 except StopIteration as stop:
-                    send({"done": True, "cited": list(stop.value or [])})
+                    citations = list(stop.value or [])
+                    send({"done": True, "cited": citations})
+                    if rehearsal_trace:
+                        trace("rehearsal_answer_check",
+                              abstained=bool(re.match(r"^\s*i (?:don't|do not) know\b", prefix, re.I)),
+                              cited_schedule="schedule" in citations)
                     trace("stream_completed")
                     break
+                if rehearsal_trace and len(prefix) < 32:
+                    prefix += piece[:32 - len(prefix)]
                 send({"delta": piece})
         except (BrokenPipeError, ConnectionResetError):
             trace("client_disconnected", stage=stage, **timing)
