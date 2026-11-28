@@ -418,7 +418,11 @@ class SmallModelClient:
 class TwoBrainRouter(FrameProcessor):
     """Handle confident routine commands and pass every other turn to GLM."""
 
-    def __init__(self, mcp_client, *, classifier=None, extractor=None, timing_observer=None, **kwargs):
+    def __init__(
+        self, mcp_client, *, classifier=None, extractor=None, timing_observer=None,
+        document_answer_pending=None, **kwargs,
+    ):
+        self._document_answer_pending = document_answer_pending
         super().__init__(**kwargs)
         self.timing_observer = timing_observer
         self.diagnostics = getattr(timing_observer, "diagnostics", None)
@@ -643,6 +647,9 @@ class TwoBrainRouter(FrameProcessor):
                 timing = {"trace_id": uuid4().hex}
                 self.record("route_document_answer", route_turn, **timing)
                 started = time.monotonic()
+                pending = self._document_answer_pending
+                if pending is not None:
+                    pending.set()
                 try:
                     response = await self._answer_document_question(text, timing)
                 except asyncio.CancelledError:
@@ -656,6 +663,9 @@ class TwoBrainRouter(FrameProcessor):
                 else:
                     self.record("document_answer_ready", route_turn,
                                 elapsed_s=time.monotonic() - started, **timing)
+                finally:
+                    if pending is not None:
+                        pending.clear()
                 self.record("document_tts_enqueue", route_turn, trace_id=timing["trace_id"])
                 try:
                     await self._speak(response)

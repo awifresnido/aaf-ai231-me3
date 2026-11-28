@@ -573,12 +573,25 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, *, ben
         from whisper_turn_stop import LatestWhisperTurnStopStrategy
         stop_strategy = LatestWhisperTurnStopStrategy
         stop_options = {"stt": stt, "timing": timing}
+    document_answer_pending = None
+    start_strategies = None
+    if os.getenv("ME4_CONFIRM_DOCUMENT_INTERRUPTS") == "1" and ORCHESTRATION_MODE == "two_brain_plusjev":
+        from document_turn_start import DocumentVADUserTurnStartStrategy
+        from pipecat.turns.user_start.transcription_user_turn_start_strategy import (
+            TranscriptionUserTurnStartStrategy,
+        )
+
+        document_answer_pending = asyncio.Event()
+        start_strategies = [
+            DocumentVADUserTurnStartStrategy(document_answer_pending, timing),
+            TranscriptionUserTurnStartStrategy(),
+        ]
     context = LLMContext(tools=voice_tools)
     user_aggregator, assistant_aggregator = LLMContextAggregatorPair(
         context,
         user_params=LLMUserAggregatorParams(
             vad_analyzer=SileroVADAnalyzer(params=VADParams(stop_secs=VAD_STOP_SECS)),
-            user_turn_strategies=UserTurnStrategies(stop=[
+            user_turn_strategies=UserTurnStrategies(start=start_strategies, stop=[
                 stop_strategy(
                     turn_analyzer=LocalSmartTurnAnalyzerV3(cpu_count=SMART_TURN_CPU_COUNT), **stop_options
                 )
@@ -631,7 +644,9 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, *, ben
         llm_stages = [llm]
         if ORCHESTRATION_MODE == "two_brain_plusjev":
             from orchestration import TwoBrainRouter
-            router = TwoBrainRouter(tools_mcp, timing_observer=timing)
+            router = TwoBrainRouter(
+                tools_mcp, timing_observer=timing, document_answer_pending=document_answer_pending,
+            )
             if spec_layer is not None:
                 router.spec_layer = spec_layer
             llm_stages.insert(0, router)
