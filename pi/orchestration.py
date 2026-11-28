@@ -579,7 +579,8 @@ class TwoBrainRouter(FrameProcessor):
         }
         parts = []
         complete = False
-        async with asyncio.timeout(20), httpx.AsyncClient(trust_env=False) as client:
+        timeout = httpx.Timeout(20, connect=2)
+        async with asyncio.timeout(20), httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
             async with client.stream("POST", "http://127.0.0.1:8000/answer", json=payload) as response:
                 response.raise_for_status()
                 async for line in response.aiter_lines():
