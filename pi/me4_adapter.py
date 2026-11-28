@@ -11,7 +11,8 @@ from urllib.request import Request, urlopen
 from document_rag import ingest, search_documents
 
 NAME = "me4-pi-bm25-glm"
-VERSION = "0.1"
+VERSION = "0.2"
+CITATION_MARKER = "\nSources: "
 
 
 class PageText(HTMLParser):
@@ -35,6 +36,38 @@ class PageText(HTMLParser):
 
 def retrieve(collection, question, k):
     return [page["page_id"] for page in search_documents(collection, question, k)]
+
+
+def stream_with_citations(pieces, allowed_sources):
+    """Forward answer text as it arrives and consume the trailing source IDs."""
+    pending = ""
+    citing = False
+    for piece in pieces:
+        pending += piece
+        if citing:
+            continue
+        body, separator, tail = pending.partition(CITATION_MARKER)
+        if separator:
+            if body:
+                yield body
+            pending = tail
+            citing = True
+            continue
+        size = min(len(pending), len(CITATION_MARKER) - 1)
+        while size and not CITATION_MARKER.startswith(pending[-size:]):
+            size -= 1
+        flush = len(pending) - size
+        if flush:
+            yield pending[:flush]
+            pending = pending[flush:]
+    if not citing:
+        if pending:
+            yield pending
+        return []
+    return list(dict.fromkeys(
+        value for item in pending.strip().split(",")
+        if (value := item.strip()) in allowed_sources
+    ))
 
 
 def answer(req):
@@ -65,6 +98,12 @@ def answer(req):
         "Give only the shortest sufficient answer. Say I don't know when evidence is insufficient "
         "and invalid question when evidence shows a false premise."
     )
+    if mode != "web":
+        system += (
+            " After the answer, add a newline followed by Sources: and a comma-separated"
+            " list of exact source IDs that directly support the answer. Leave the list"
+            " empty for an abstention."
+        )
     payload = {
         "model": os.getenv("ME4_GLM_MODEL", "z-ai/glm-4.7-flash"),
         "stream": True,
@@ -84,6 +123,11 @@ def answer(req):
         data=json.dumps(payload).encode(),
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
     )
+    sources = {entry["source"] for entry in evidence} if mode != "web" else set()
+    return (yield from stream_with_citations(model_deltas(request), sources))
+
+
+def model_deltas(request):
     finished = False
     emitted = False
     with urlopen(request, timeout=90) as response:
@@ -104,8 +148,6 @@ def answer(req):
                     yield piece
     if not finished or not emitted:
         raise RuntimeError("Incomplete or empty model stream")
-    # Supply no citations until the model can identify which pages it used.
-    return []
 
 
 class Handler(BaseHTTPRequestHandler):
