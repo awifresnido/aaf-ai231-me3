@@ -564,3 +564,37 @@ we know which question was asked.
 ### 4. VERIFICATION COMMANDS
     grep -a '"run":"f6d06b96e0"' ~/voice-agent/me3-local-audio.log | grep -E 'document_answer_ready|document_answer_cancelled|document_question_continued' | tail -n 20
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep -E 'voice-62f32a8dcb4a|voice-855780522553|voice-0e8f24dc67fd|voice-d2b7fe6e1516'
+
+## 2026-11-28 — Interim interruption and spoken citation cleanup
+
+### 1. STATE SNAPSHOT
+Deployed 989e4b2 on the Pi with the existing document interruption flag.
+One planned bot restart at 16:26:18. During a pending direct document
+answer, non-stop interim transcriptions defer to final speech. Explicit
+interim stop phrases still interrupt. Stock behavior applies outside
+the pending interval. Deployed 458256a to the adapter to keep an empty
+Sources marker out of answer text. Hosted GLM remains active.
+
+### 2. DECISIONS & MEASUREMENTS
+Six strategy cases passed on live Pipecat 1.13.0: normal idle interim
+and VAD, pending VAD and partial interim deferral, explicit interim
+wait, and accepted final speech. Four labeled voice-interim-guard API
+controls passed departure (6:45 PM, 1.54 s), cheapest (Banaba PHP 160,
+1.53 s), check-in (20 minutes, 0.68 s) and child-fare abstention (0.73 s).
+The last control exposed a stray Sources label. Parser tests passed for
+empty split markers, valid citations, and unmarked text. The revised
+live child-fare response was exactly “I don't know” with empty citations.
+These controls bypassed the microphone and speaker.
+
+### 3. OPEN ITEMS
+1. Check naturally spoken turns for document_interim_start_deferred,
+   document_interim_stop_accepted, completion, cancellation and playback.
+   Start in pi/document_turn_start.py.
+2. Use a larger representative corpus for accuracy and ingestion timing.
+3. Compare read-only SQLite search with per-call WAL setup separately.
+
+### 4. VERIFICATION COMMANDS
+    systemctl --user is-active me3-local-audio.service
+    curl -fsS http://127.0.0.1:8000/health
+    grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E 'document_interim_start_deferred|document_interim_stop_accepted|document_answer_ready' | tail -n 20
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep -E 'voice-interim-guard|voice-clean-abstention' | tail -n 20
