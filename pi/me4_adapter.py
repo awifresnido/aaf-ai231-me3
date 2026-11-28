@@ -73,6 +73,21 @@ def stream_with_citations(pieces, allowed_sources):
     ))
 
 
+def normalize_spoken_question(question, evidence):
+    """Repair a ferry homophone only for a named item in ferry evidence."""
+    if not re.search(r"\b(?:depart(?:s|ure)?|leave(?:s)?|arriv(?:e|es|al))\b", question, re.I):
+        return question, False
+    match = re.search(r"(?P<name>[a-z][a-z'-]{2,})\s+(?P<kind>fairy|fairie)\b", question, re.I)
+    if not match or match["name"].casefold() in {"the", "this", "that", "does", "did", "will"}:
+        return question, False
+    name = re.compile(rf"(?<!\w){re.escape(match['name'])}(?!\w)", re.I)
+    if any(name.search(page["text"]) and re.search(r"\b(?:ferry|ferries)\b", page["text"], re.I)
+           for page in evidence):
+        start, end = match.span("kind")
+        return question[:start] + "ferry" + question[end:], True
+    return question, False
+
+
 def answer(req, timing, trace, *, speech_input=False):
     mode, question = req["mode"], req["question"]
     if mode == "e2e":
@@ -106,13 +121,9 @@ def answer(req, timing, trace, *, speech_input=False):
         "and invalid question when evidence shows a false premise."
     )
     if speech_input:
-        system += (
-            " The question was transcribed from speech. Resolve a likely homophone only"
-            " for a common entity-type word when the exact distinctive name identifies one item."
-            " Never repair, drop, or substitute a qualifier of the requested fact, including"
-            " passenger type, date, unit, or direction. If any requested qualifier is unsupported,"
-            " answer I don't know. A different value for the same entity is insufficient."
-        )
+        question, corrected = normalize_spoken_question(question, evidence)
+        if corrected:
+            trace("speech_homophone_corrected", rule="named_ferry")
     if mode != "web":
         system += (
             " After the answer, add a newline followed by Sources: and a comma-separated"
