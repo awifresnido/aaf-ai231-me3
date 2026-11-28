@@ -47,6 +47,9 @@ def build_vcm_server(project_dir, *, diagnostics=None, environ=None):
             raise ValueError("VCM_STATE_BACKEND must be local_sqlite or jetson_sqlite")
         child_env = {**settings, "VCM_TOOL_SERVER_HOST": "pi", "VCM_STATE_BACKEND": backend}
         child_env.update({key: env[key] for key in (*SSH_SETTINGS, "VCM_STATE_TIMEOUT_SECS") if key in env})
+        child_env.update({key: env[key] for key in (
+            "ME4_SEARCH_DOCUMENTS", "ME4_DOCUMENT_DB", "ME4_VOICE_COLLECTION"
+        ) if key in env})
         if env.get("VOICE_TOOLS_DATA"):
             child_env["VOICE_TOOLS_DATA"] = env["VOICE_TOOLS_DATA"]
         if diagnostics:

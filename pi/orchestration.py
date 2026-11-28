@@ -594,6 +594,17 @@ class TwoBrainRouter(FrameProcessor):
                 return
             owner = {"message": message, "owner": "routing"}
             self._laya_owners.append(owner)
+        if os.getenv("ME4_SEARCH_DOCUMENTS") == "1" and re.search(
+            r"\b(?:according to|based on|from|in|search|check)\b.{0,60}"
+            r"\b(?:documents?|references?|reports?|files?|pdfs?|spreadsheets?)\b",
+            text, re.I,
+        ):
+            self.record("route_glm", route_turn, reason="document_question",
+                        router_s=0.0, classifier_s=0.0)
+            if owner is not None:
+                owner["owner"] = "glm"
+            await self.push_frame(frame, direction)
+            return
         if _multiple_actions(text):
             self.record("route_glm", route_turn, reason="multiple_actions", router_s=0.0, classifier_s=0.0)
             logger.info("Multiple actions routed to GLM")
