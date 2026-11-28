@@ -12,7 +12,7 @@ import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from document_rag import ingest, search_documents
+from document_rag import find_document_title, ingest, search_documents
 
 NAME = "me4-pi-bm25-glm"
 VERSION = "0.2"
@@ -39,6 +39,9 @@ class PageText(HTMLParser):
 
 
 def retrieve(collection, question, k):
+    title = find_document_title(collection, question) if k > 0 else None
+    if title:
+        return [title[0]] if title[0] else []
     return [page["page_id"] for page in search_documents(collection, question, k)]
 
 
@@ -103,7 +106,9 @@ def page_images(pages, root, artifact_url=None, artifact_token=None):
                 request = Request(f"{artifact_url.rstrip('/')}/{artifact}", headers={
                     "Authorization": f"Bearer {artifact_token}",
                 })
-                with urlopen(request, timeout=2) as image:
+                with urlopen(request, timeout=10) as image:
+                    if image.headers.get("Content-Type", "").split(";")[0] != "image/png":
+                        continue
                     data = image.read(remaining + 1)
             else:
                 path = Path(reference).resolve()
@@ -128,6 +133,12 @@ def page_images(pages, root, artifact_url=None, artifact_token=None):
 def answer(req, timing, trace, *, speech_input=False):
     mode, question = req["mode"], req["question"]
     if mode == "e2e":
+        title = find_document_title(req["collection"], question)
+        if title:
+            page_id, text = title
+            trace("document_title_matched", page_selected=bool(page_id))
+            yield text
+            return [page_id] if page_id else []
         started = time.perf_counter()
         sqlite_timing = {}
         pages = search_documents(req["collection"], question, 5, timing=sqlite_timing)

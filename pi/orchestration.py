@@ -612,7 +612,8 @@ class TwoBrainRouter(FrameProcessor):
             if "trace_id" in timing:
                 headers["X-ME4-Trace-ID"] = timing["trace_id"]
             async with client.stream(
-                "POST", "http://127.0.0.1:8000/answer", json=payload, headers=headers,
+                "POST", f"http://127.0.0.1:{os.getenv('ME4_VOICE_ADAPTER_PORT', '8000')}/answer",
+                json=payload, headers=headers,
             ) as response:
                 timing["response_headers_ms"] = round((time.monotonic() - started) * 1000, 2)
                 response.raise_for_status()

@@ -598,3 +598,43 @@ These controls bypassed the microphone and speaker.
     curl -fsS http://127.0.0.1:8000/health
     grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E 'document_interim_start_deferred|document_interim_stop_accepted|document_answer_ready' | tail -n 20
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep -E 'voice-interim-guard|voice-clean-abstention' | tail -n 20
+
+## 2026-11-28 — AI221 title acceptance and spoken pilot
+
+### State snapshot
+The isolated Pi adapter on 8012 serves ai221-enriched (42 pages), with
+title metadata enabled. The title manifest lives beside the enriched page
+Markdown in ~/me4-ai221-pilot.qn5sot/enriched. It labels report-01 and
+abstract-1 with their verified printed title and document aliases.
+The live voice service was restarted once with ME4_VOICE_ADAPTER_PORT=8012
+and ME4_VOICE_COLLECTION=ai221-enriched. Both values were checked in the
+running process. The adapter on 8000 and the separate ferry collection
+remain deployed. LightRAG is still in shadow mode.
+
+### Findings and verification
+Before the fix, report-01 ranked 36th for the original question in both
+pilot collections. The answer examined five pages and abstained. The
+voice service was also pointed at the old ferry collection. Exact title
+lookup now runs on explicit title questions with collection metadata and
+returns the source page directly. Typed tests passed the original question,
+a paraphrase, a contracted graphical-abstract question, and a bare title
+question that asks which document the user means. An ordinary forecast
+question streamed a cited reply, and a missing-detail check abstained
+with no citation. The ordinary reply was checked for the expected topic,
+not graded for complete wording. Spoken acceptance is pending.
+
+### Operational notes
+Retained Hermes's pilot image-fetch timeout change from 2 to 10 seconds.
+Keep an eye on artifact fetches against the voice path's request budget.
+Backups on the Pi before the voice switch:
+- ~/voice-agent/orchestration.py.bak-ai221-20261128-185916
+- ~/.config/voice-agent/deepgram-test.env.bak-ai221-20261128-185916
+Restore both backups and restart me3-local-audio.service to revert the
+voice switch. Before modifying any of those files again, preserve live
+changes and check the running process environment.
+
+### Open checks
+Try independent spoken questions from the AI221 report and graphical
+abstract, including the title question and a missing-detail question.
+Match voice trace IDs with the 8012 pilot log. Score correctness and
+supporting pages independently from ASR, routing and playback.
