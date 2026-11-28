@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import time
 from urllib.error import HTTPError
@@ -215,39 +216,62 @@ class Handler(BaseHTTPRequestHandler):
         JSON reply instead: {"answer": "...", "cited": [...]} (then first token = total time).
         """
         timing = {}
-        gen = answer(req, timing)
-        first = next(gen, None)
-        self.send_response(200)
-        self.send_header("Content-Type", "text/event-stream")
-        self.send_header("Cache-Control", "no-cache")
-        if "bm25_ms" in timing:
-            self.send_header("X-ME4-BM25-Ms", str(timing["bm25_ms"]))
-        self.send_header("Connection", "close")
-        self.end_headers()
-        self.close_connection = True
+        trace_id = self.headers.get("X-ME4-Trace-ID", "")
+        if not re.fullmatch(r"[0-9a-f]{32}", trace_id):
+            trace_id = ""
+        started = time.perf_counter()
+
+        def trace(event, **fields):
+            if trace_id:
+                print("ME4_TRACE " + json.dumps({
+                    "trace_id": trace_id, "event": event, "at": time.time(),
+                    "elapsed_ms": round((time.perf_counter() - started) * 1000, 2),
+                    **fields,
+                }), file=sys.stderr, flush=True)
 
         def send(obj):
             self.wfile.write(b"data: " + json.dumps(obj).encode("utf-8") + b"\n\n")
             self.wfile.flush()
 
-        cited: list = []
+        gen = answer(req, timing)
+        stage = "before_first_delta"
+        trace("request_started")
         try:
+            # Advance the model before sending HTTP 200 so upstream failures
+            # still produce the normal JSON error response.
+            first = next(gen, None)
+            trace("first_delta_ready", **timing)
+            stage = "headers"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Cache-Control", "no-cache")
+            if "bm25_ms" in timing:
+                self.send_header("X-ME4-BM25-Ms", str(timing["bm25_ms"]))
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+
+            stage = "streaming"
             if first is not None:
                 send({"delta": first})
+                trace("first_delta_sent")
             while True:
                 try:
-                    send({"delta": next(gen)})
+                    piece = next(gen)
                 except StopIteration as stop:
-                    cited = list(stop.value or [])
+                    send({"done": True, "cited": list(stop.value or [])})
+                    trace("stream_completed")
                     break
+                send({"delta": piece})
         except (BrokenPipeError, ConnectionResetError):
-            return
-        except Exception as e:
-            print(f"error in answer: {type(e).__name__}", file=sys.stderr)
-            return
+            trace("client_disconnected", stage=stage, **timing)
+        except Exception as exc:
+            trace("stream_error", stage=stage, error=type(exc).__name__, **timing)
+            if stage == "before_first_delta":
+                raise
+            print(f"error in answer: {type(exc).__name__}", file=sys.stderr)
         finally:
             gen.close()
-        send({"done": True, "cited": cited})
 
 
 def main() -> None:

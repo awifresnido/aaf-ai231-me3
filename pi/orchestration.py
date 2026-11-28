@@ -9,6 +9,7 @@ import json
 import os
 import re
 import time
+from uuid import uuid4
 from contextlib import nullcontext
 from collections import deque
 from pathlib import Path
@@ -583,7 +584,13 @@ class TwoBrainRouter(FrameProcessor):
         complete = False
         timeout = httpx.Timeout(20, connect=2)
         async with asyncio.timeout(20), httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
-            async with client.stream("POST", "http://127.0.0.1:8000/answer", json=payload) as response:
+            headers = {}
+            if "trace_id" in timing:
+                headers["X-ME4-Trace-ID"] = timing["trace_id"]
+            async with client.stream(
+                "POST", "http://127.0.0.1:8000/answer", json=payload, headers=headers,
+            ) as response:
+                timing["response_headers_ms"] = round((time.monotonic() - started) * 1000, 2)
                 response.raise_for_status()
                 bm25_ms = response.headers.get("X-ME4-BM25-Ms")
                 if bm25_ms is not None:
@@ -633,11 +640,15 @@ class TwoBrainRouter(FrameProcessor):
             if os.getenv("ME4_DIRECT_DOCUMENT_ANSWER") == "1":
                 if owner is not None:
                     owner["owner"] = "handled"
-                self.record("route_document_answer", route_turn)
+                timing = {"trace_id": uuid4().hex}
+                self.record("route_document_answer", route_turn, **timing)
                 started = time.monotonic()
-                timing = {}
                 try:
                     response = await self._answer_document_question(text, timing)
+                except asyncio.CancelledError:
+                    self.record("document_answer_cancelled", route_turn,
+                                elapsed_s=time.monotonic() - started, **timing)
+                    raise
                 except (TimeoutError, httpx.HTTPError, ValueError) as exc:
                     self.record("document_answer_error", route_turn, error=type(exc).__name__,
                                 elapsed_s=time.monotonic() - started, **timing)
@@ -645,8 +656,12 @@ class TwoBrainRouter(FrameProcessor):
                 else:
                     self.record("document_answer_ready", route_turn,
                                 elapsed_s=time.monotonic() - started, **timing)
-                self.record("document_tts_enqueue", route_turn)
-                await self._speak(response)
+                self.record("document_tts_enqueue", route_turn, trace_id=timing["trace_id"])
+                try:
+                    await self._speak(response)
+                except asyncio.CancelledError:
+                    self.record("document_tts_cancelled", route_turn, trace_id=timing["trace_id"])
+                    raise
                 return
             self.record("route_glm", route_turn, reason="document_question",
                         router_s=0.0, classifier_s=0.0)
