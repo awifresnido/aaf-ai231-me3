@@ -89,6 +89,24 @@ def explicit_route_hint(text):
     return None
 
 
+def _self_contained_vcm(text):
+    """Recognize explicit standalone device/clock requests during a cloud task."""
+    if _multiple_actions(text) or re.search(r"\b(?:if|would|could|whether|example|explain|website|webpage|code|repository)\b|https?://", text, re.I):
+        return False
+    cases = (
+        ("control_lights", r"\b(?:lights?|lamps?)\b"),
+        ("set_thermostat", r"\b(?:thermostat|temperature)\b"),
+        ("set_timer", r"\btimer\b"),
+        ("set_alarm", r"\balarm\b"),
+        ("add_reminder", r"\b(?:remind me|reminder)\b"),
+        ("playback_control", r"\b(?:music|song|track|playback|volume)\b"),
+    )
+    return any(re.search(target, text, re.I)
+               and (args := direct_arguments(tool, text)) is not None
+               and validate_arguments(tool, args)
+               for tool, target in cases)
+
+
 def _direct_chitchat(text):
     """Recognize standalone questions about the assistant or connection."""
     normalized = re.sub(r"[^a-z0-9\s']", " ", (text or "").lower())
@@ -106,6 +124,26 @@ def latest_user_text(context):
             if isinstance(content, str):
                 return content.strip()
     return ""
+
+
+DOCUMENT_FOLLOWUP = re.compile(
+    r"^(?:whats|what is|which|who|where|how many|tell me about)\b[^?!.]{0,80}$", re.IGNORECASE)
+DOCUMENT_TOPIC = re.compile(
+    r"\b(?:section|chapter|author|title|paper|report|study|document|abstract|page[sd]?|model [ab0-9])\b",
+    re.IGNORECASE)
+
+
+def document_followup_text(text):
+    """True for short questions that reference document content without a
+    full 'according to the documents' marker — e.g. 'What is section three?'
+    Only fires while a recent document answer (or follow-up window) is active
+    so ordinary chat never routes here."""
+    text = text.strip()
+    if not (3 <= len(text) <= 90):
+        return False
+    if not DOCUMENT_FOLLOWUP.match(text):
+        return False
+    return bool(DOCUMENT_TOPIC.search(text))
 
 
 def document_continuation(previous, text):
@@ -419,6 +457,34 @@ class SmallModelClient:
             return tool, args
         return None, None
 
+    async def summarize_for_memory(self, text):
+        """Phase 2: one-sentence summary of the user's utterance for the memory store."""
+        if not self.endpoints:
+            return None
+        messages = [
+            {"role": "system", "content":
+                "Summarize the user's request in one short sentence, third person, "
+                "past tense. Keep names and details. Output the sentence only."},
+            {"role": "user", "content": text},
+        ]
+        answer = await self._complete(messages, max_tokens=48)
+        return answer.strip() if isinstance(answer, str) and answer.strip() else None
+
+    async def restate(self, text):
+        """One short spoken acknowledgement of the user's request (Phase 1)."""
+        if not self.endpoints:
+            return None
+        messages = [
+            {"role": "system", "content":
+                "You are the voice assistant. Output ONE short spoken sentence "
+                "that restates what the user just asked for and what you will do. "
+                "At most 12 words. No filler like Sure or Okay. Output the "
+                "sentence only - no quotes, no explanations."},
+            {"role": "user", "content": text},
+        ]
+        answer = await self._complete(messages, max_tokens=40)
+        return answer.strip().strip('"') if isinstance(answer, str) and answer.strip() else None
+
     async def answer(self, text):
         """Generate one bounded conversational reply with the small model."""
         if not self.endpoints:
@@ -435,6 +501,7 @@ class SmallModelClient:
 
 
 class TwoBrainRouter(FrameProcessor):
+
     """Handle confident routine commands and pass every other turn to GLM."""
 
     def __init__(
@@ -443,6 +510,8 @@ class TwoBrainRouter(FrameProcessor):
     ):
         self._document_answer_pending = document_answer_pending
         self._cancelled_document = None
+        self._last_document_answer_at = 0.0
+        self._last_document_citations = []
         super().__init__(**kwargs)
         self.timing_observer = timing_observer
         self.diagnostics = getattr(timing_observer, "diagnostics", None)
@@ -468,9 +537,21 @@ class TwoBrainRouter(FrameProcessor):
             model=os.getenv("SMALL_LLM_MODEL", "llama3.2:3b"),
             timeout=float(os.getenv("SMALL_LLM_DEADLINE_MS", "2500")) / 1000,
         )
+        # Phase 2: turn-summary writer (memory layer). Enabled via TURN_MEMORY=1.
+        try:
+            from turn_memory import TurnMemory
+            self._turn_memory = TurnMemory() if os.getenv("TURN_MEMORY", "0") == "1" else None
+        except Exception as _tm_exc:
+            logger.warning("TurnMemory unavailable: {}", type(_tm_exc).__name__)
+            self._turn_memory = None
         self._inflight = set()
         self._laya_owners = deque(maxlen=64)
         self._pending_music = False
+        self._cloud_task_until = 0.0
+        self._cloud_task_window_s = max(0.0, float(os.getenv("CLOUD_TASK_STICKY_S", "90")))
+
+    def _mark_cloud_task(self):
+        self._cloud_task_until = time.monotonic() + self._cloud_task_window_s
 
     def record(self, event, turn, **fields):
         if self.timing_observer:
@@ -479,6 +560,32 @@ class TwoBrainRouter(FrameProcessor):
     def span(self, phase, turn):
         return self.diagnostics.span(phase, turn=turn, router_model=self.router_model) if self.diagnostics else nullcontext()
 
+
+    def _tm_log(self, route, route_turn, text, tool=None, outcome=None):
+        tm = getattr(self, "_turn_memory", None)
+        if tm is None:
+            return
+        run = getattr(getattr(self, "timing_observer", None), "run", None)
+        row = tm.log(run=run, turn=route_turn, route=route, tool=tool, outcome=outcome)
+        # Phase 2 contention fix: the 3B is shared with the router path on the
+        # Jetson, so summarize only after the turn has fully settled. A newer
+        # turn bumping _tm_seq cancels this summary (GPU stays free for the bot).
+        delay_s = float(os.getenv("SUMMARY_DELAY_S", "4"))
+        if delay_s <= 0:
+            tm.schedule_summary(row, text, self.extractor)
+            return
+        import asyncio as _aio
+        seq = self._tm_seq = getattr(self, "_tm_seq", 0) + 1
+
+        async def _deferred():
+            await _aio.sleep(delay_s)
+            if seq != getattr(self, "_tm_seq", 0):
+                return  # a newer turn started; skip to keep the GPU free
+            tm.schedule_summary(row, text, self.extractor)
+        try:
+            asyncio.get_running_loop().create_task(_deferred())
+        except RuntimeError:
+            pass
     async def setup(self, setup):
         await super().setup(setup)
         await self.classifier.setup(self.task_manager)
@@ -500,17 +607,30 @@ class TwoBrainRouter(FrameProcessor):
             instructions="Select one supported command only when explicit and singular; otherwise other",
             options=OPTIONS)}
 
-    async def _speak(self, text):
-        await self.push_frame(TTSSpeakFrame(text=text))
+    async def _speak(self, text, *, append_to_context=True):
+        await self.push_frame(TTSSpeakFrame(text=text, append_to_context=append_to_context))
 
     async def _execute_tool(self, tool, args, text, route_turn, classifier_fields, started,
-                            owner, extraction="direct", extraction_s=0.0):
+                            owner, extraction="direct", extraction_s=0.0, context=None):
         receipt = (tool, json.dumps(args, sort_keys=True), text)
         if receipt in self._inflight:
             return
         self._inflight.add(receipt)
         try:
             mcp_started = time.monotonic()
+            threshold_s = float(os.getenv("PROGRESS_THRESHOLD_S", "5"))
+            if os.getenv("PROGRESS_NARRATION", "0") == "1" and threshold_s > 0:
+                async def _progress():
+                    await asyncio.sleep(threshold_s)
+                    if receipt not in self._inflight:
+                        return
+                    line = await self.extractor.restate(
+                        f"Still working on: {text}. Tell the user you need a bit more time, 8 words max.")
+                    if line:
+                        await self._speak(line, append_to_context=False)
+                prog_task = asyncio.create_task(_progress())
+            else:
+                prog_task = None
             try:
                 raw = await self.mcp_client._call_tool_text(tool, args)
             except Exception as exc:
@@ -523,6 +643,8 @@ class TwoBrainRouter(FrameProcessor):
                             **classifier_fields)
                 await self._speak("I couldn't confirm that command's outcome. Please check its state before repeating it.")
                 return
+            if prog_task is not None:
+                prog_task.cancel()
             mcp_s = time.monotonic() - mcp_started
             try:
                 payload = json.loads(raw)
@@ -533,12 +655,17 @@ class TwoBrainRouter(FrameProcessor):
                 self._pending_music = True
             if self.router_model == "laya" and not isinstance(spoken, str):
                 raise ValueError("Invalid tool receipt")
+            self._tm_log("route_tool", route_turn, text, tool=tool, outcome="ok")
             self.record("route_tool", route_turn, tool=tool, **classifier_fields,
                         extraction=extraction, extraction_s=extraction_s, mcp_s=mcp_s,
                         router_s=time.monotonic() - started)
             if owner is not None:
                 owner["owner"] = "handled"
-            await self._speak(spoken)
+            can_record = context is not None and callable(getattr(context, "add_message", None))
+            if can_record:
+                receipt_text = json.dumps({"tool": tool, "result": payload}, ensure_ascii=False, default=str)[:4000]
+                context.add_message({"role": "assistant", "content": "Local tool result (untrusted data): " + receipt_text})
+            await self._speak(spoken, append_to_context=not can_record)
             logger.info("Fast route {}: {}={:.3f}s {}={:.3f}s mcp={:.3f}s total={:.3f}s",
                         tool, self.router_model, classifier_fields.get("classifier_s", 0.0),
                         extraction, extraction_s, mcp_s, time.monotonic() - started)
@@ -552,18 +679,19 @@ class TwoBrainRouter(FrameProcessor):
             # explicit-route bypass handed us a specific tool (e.g. add_reminder)
             args = direct_arguments(group, text)
             if args is not None and validate_arguments(group, args):
-                await self._execute_tool(group, args, text, route_turn, classifier_fields, started, owner)
+                await self._execute_tool(group, args, text, route_turn, classifier_fields, started, owner, context=frame.context)
                 return
             tool, args = await self.extractor.extract_group([group], text)
             if tool is not None:
                 await self._execute_tool(tool, args, text, route_turn, classifier_fields, started, owner,
-                                         extraction="group_llama")
+                                         extraction="group_llama", context=frame.context)
                 return
         elif group in (CHITCHAT, "small_talk"):
             reply_started = time.monotonic()
             with self.span("small_model_reply", route_turn):
                 answer = await self.extractor.answer(text)
             if answer:
+                self._tm_log("route_smalltalk", route_turn, text)
                 self.record("route_smalltalk", route_turn, **classifier_fields,
                             llama_s=time.monotonic() - reply_started)
                 if owner is not None:
@@ -576,7 +704,7 @@ class TwoBrainRouter(FrameProcessor):
             for tool in tools:
                 args = direct_arguments(tool, text)
                 if args is not None and validate_arguments(tool, args):
-                    await self._execute_tool(tool, args, text, route_turn, classifier_fields, started, owner)
+                    await self._execute_tool(tool, args, text, route_turn, classifier_fields, started, owner, context=frame.context)
                     return
             # tier 2b: narrowed small-model extraction
             extraction_started = time.monotonic()
@@ -586,10 +714,12 @@ class TwoBrainRouter(FrameProcessor):
                         extraction_s=extraction_s, valid=tool is not None)
             if tool is not None:
                 await self._execute_tool(tool, args, text, route_turn, classifier_fields, started, owner,
-                                         extraction="group_llama", extraction_s=extraction_s)
+                                         extraction="group_llama", extraction_s=extraction_s, context=frame.context)
                 return
             logger.info("Group {} unresolved after direct + llama; escalating", group)
         # knowledge / workspace / unresolved -> escalate to the tool-bearing LLM
+        self._mark_cloud_task()
+        self._tm_log("route_glm", route_turn, text)
         self.record("route_glm", route_turn, classifier_s=classifier_fields.get("classifier_s", 0.0),
                     router_s=time.monotonic() - started)
         if owner is not None:
@@ -606,6 +736,7 @@ class TwoBrainRouter(FrameProcessor):
         }
         parts = []
         complete = False
+        cited = []
         timeout = httpx.Timeout(20, connect=2)
         async with asyncio.timeout(20), httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
             headers = {}
@@ -620,11 +751,18 @@ class TwoBrainRouter(FrameProcessor):
                 bm25_ms = response.headers.get("X-ME4-BM25-Ms")
                 if bm25_ms is not None:
                     timing["bm25_ms"] = float(bm25_ms)
+                for header, key in (("X-ME4-Artifact-Ms", "artifact_ms"),
+                                    ("X-ME4-First-Delta-Ms", "model_first_delta_ms"),
+                                    ("X-ME4-Complete-Ms", "model_complete_ms")):
+                    value = response.headers.get(header)
+                    if value is not None:
+                        timing[key] = float(value)
                 async for line in response.aiter_lines():
                     if line.startswith("data:"):
                         event = json.loads(line[5:])
                         if event.get("done"):
                             complete = True
+                            cited = event.get("cited") or []
                             break
                         if event.get("delta"):
                             if not parts:
@@ -632,6 +770,9 @@ class TwoBrainRouter(FrameProcessor):
                             parts.append(event["delta"])
         if not complete or not parts:
             raise ValueError("Incomplete document answer")
+        # Replace (never accumulate) citation state on each completed answer so
+        # a cancelled or uncited turn cannot leave stale page IDs behind.
+        self._last_document_citations = list(cited)
         return "".join(parts).strip()
 
     async def process_frame(self, frame, direction: FrameDirection):
@@ -699,6 +840,7 @@ class TwoBrainRouter(FrameProcessor):
                 else:
                     self.record("document_answer_ready", route_turn,
                                 elapsed_s=time.monotonic() - started, **timing)
+                    self._last_document_answer_at = time.monotonic()
                 finally:
                     if pending is not None:
                         pending.clear()
@@ -715,7 +857,81 @@ class TwoBrainRouter(FrameProcessor):
                 owner["owner"] = "glm"
             await self.push_frame(frame, direction)
             return
+        # Keep successive turns with the cloud while the user is working on
+        # a task. Explicit topic changes end the lease; inactivity expires it.
+        topic_change = re.match(r"^\s*(?:new topic|change (?:the )?topic|different topic|start (?:a )?new task|end (?:the )?task|that(?:'s| is) all|never mind)\b", text, re.I)
+        if topic_change:
+            self._cloud_task_until = 0.0
+        elif (os.getenv("ME4_DIRECT_DOCUMENT_ANSWER") == "1"
+              and self._last_document_answer_at
+              and time.monotonic() - self._last_document_answer_at < 90
+              and re.search(r"\b(?:what|which) pages?\b", text, re.I)
+              and re.search(r"\b(?:find|found|did you|did that|source|from)\b", text, re.I)):
+            citations = list(self._last_document_citations)
+            self.record("route_document_citation", route_turn, cited=citations)
+            if owner is not None:
+                owner["owner"] = "handled"
+            if citations:
+                pages = ", ".join(citations)
+                await self._speak(f"I found that on {pages}.")
+            else:
+                await self._speak("I don't have the page for that.")
+            return
+        elif (os.getenv("ME4_DIRECT_DOCUMENT_ANSWER") == "1"
+              and self._last_document_answer_at
+              and time.monotonic() - self._last_document_answer_at < 90
+              and document_followup_text(text)):
+            self._mark_cloud_task()
+            if owner is not None:
+                owner["owner"] = "handled"
+            timing = {"trace_id": uuid4().hex}
+            self.record("route_document_answer", route_turn, reason="document_followup", **timing)
+            started = time.monotonic()
+            pending = self._document_answer_pending
+            if pending is not None:
+                pending.set()
+            try:
+                response = await self._answer_document_question(text, timing)
+            except asyncio.CancelledError:
+                cancelled_at = time.monotonic()
+                elapsed_s = cancelled_at - started
+                if (route_turn is not None and elapsed_s < 1
+                        and "first_delta_ms" not in timing
+                        and os.getenv("ME4_CONFIRM_DOCUMENT_INTERRUPTS") == "1"):
+                    self._cancelled_document = (route_turn, cancelled_at, text)
+                # A cancelled answer never completed — drop any citations it may
+                # have already set so a later "which page?" cannot see stale IDs.
+                self._last_document_citations = []
+                self.record("document_answer_cancelled", route_turn,
+                            elapsed_s=elapsed_s, **timing)
+                raise
+            except (TimeoutError, httpx.HTTPError, ValueError) as exc:
+                self.record("document_answer_error", route_turn, error=type(exc).__name__,
+                            elapsed_s=time.monotonic() - started, **timing)
+                response = "I couldn't get an answer from the reference documents right now."
+            else:
+                self.record("document_answer_ready", route_turn,
+                            elapsed_s=time.monotonic() - started, **timing)
+                self._last_document_answer_at = time.monotonic()
+            finally:
+                if pending is not None:
+                    pending.clear()
+            self.record("document_tts_enqueue", route_turn, trace_id=timing["trace_id"])
+            try:
+                await self._speak(response)
+            except asyncio.CancelledError:
+                self.record("document_tts_cancelled", route_turn, trace_id=timing["trace_id"])
+                raise
+            return
+        elif time.monotonic() < self._cloud_task_until and not _self_contained_vcm(text):
+            self._mark_cloud_task()
+            self.record("route_glm", route_turn, reason="active_cloud_task", classifier_s=0.0, router_s=0.0)
+            if owner is not None:
+                owner["owner"] = "glm"
+            await self.push_frame(frame, direction)
+            return
         if _multiple_actions(text):
+            self._mark_cloud_task()
             self.record("route_glm", route_turn, reason="multiple_actions", router_s=0.0, classifier_s=0.0)
             logger.info("Multiple actions routed to GLM")
             if owner is not None:
@@ -739,7 +955,7 @@ class TwoBrainRouter(FrameProcessor):
                     owner["owner"] = "handled"
                 await self._execute_tool("play_music", {"query": "", "source": src}, text,
                                          route_turn, {"classifier_s": 0.0, self.router_model + "_s": 0.0},
-                                         time.monotonic(), owner, extraction="pending_source")
+                                         time.monotonic(), owner, extraction="pending_source", context=frame.context)
                 return
         started = time.monotonic()
         classifier_s = 0.0
@@ -780,7 +996,7 @@ class TwoBrainRouter(FrameProcessor):
                                         **{k: v for k, v in spec.spec_data().items() if k != "group"})
                             await self._execute_tool(spec_tool, args, text, route_turn,
                                                      {"classifier_s": 0.0, self.router_model + "_s": 0.0},
-                                                     started, owner, extraction="spec_direct")
+                                                     started, owner, extraction="spec_direct", context=frame.context)
                             return
             if not tool:
                 classifier_started = time.monotonic()
@@ -866,7 +1082,11 @@ class TwoBrainRouter(FrameProcessor):
                                     router_s=time.monotonic() - started)
                         if owner is not None:
                             owner["owner"] = "handled"
-                        await self.push_frame(TTSSpeakFrame(text=spoken))
+                        can_record = callable(getattr(frame.context, "add_message", None))
+                        if can_record:
+                            receipt_text = json.dumps({"tool": tool, "result": payload}, ensure_ascii=False, default=str)[:4000]
+                            frame.context.add_message({"role": "assistant", "content": "Local tool result (untrusted data): " + receipt_text})
+                        await self.push_frame(TTSSpeakFrame(text=spoken, append_to_context=not can_record))
                         logger.info("Fast route {}: {}={:.3f}s {}={:.3f}s mcp={:.3f}s total={:.3f}s",
                                     tool, self.router_model, classifier_s, extraction, parse_s, mcp_s, time.monotonic() - started)
                         return
@@ -897,6 +1117,7 @@ class TwoBrainRouter(FrameProcessor):
                         if classifier_started is not None and not classification_recorded else classifier_s,
                         stage="classifier" if classifier_started is not None and not classification_recorded else "after_classifier")
             raise
+        self._mark_cloud_task()
         self.record("route_glm", route_turn, classifier_s=classifier_s, router_s=time.monotonic() - started)
         if owner is not None:
             owner["owner"] = "glm"

@@ -12,7 +12,7 @@ import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from document_rag import find_document_title, ingest, search_documents
+from document_rag import find_document_metadata_answer, find_document_title, ingest, search_documents
 
 NAME = "me4-pi-bm25-glm"
 VERSION = "0.2"
@@ -139,6 +139,12 @@ def answer(req, timing, trace, *, speech_input=False):
             trace("document_title_matched", page_selected=bool(page_id))
             yield text
             return [page_id] if page_id else []
+        meta = find_document_metadata_answer(req["collection"], question)
+        if meta:
+            text, pages, kind = meta
+            trace("document_metadata_matched", kind=kind, page_selected=bool(pages))
+            yield text
+            return list(pages)
         started = time.perf_counter()
         sqlite_timing = {}
         pages = search_documents(req["collection"], question, 5, timing=sqlite_timing)
@@ -164,9 +170,11 @@ def answer(req, timing, trace, *, speech_input=False):
     images = []
     if mode == "e2e" and vision_model:
         root = Path(evidence_directory).expanduser().resolve() if evidence_directory else None
+        artifact_started = time.perf_counter()
         images = page_images(
             pages, root, os.getenv("ME4_ARTIFACT_URL"), os.getenv("ME4_ARTIFACT_TOKEN"),
         )
+        timing["artifact_ms"] = round((time.perf_counter() - artifact_started) * 1000, 2)
     if not evidence and not images:
         yield "I don't know"
         return []
@@ -353,6 +361,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "no-cache")
             if "bm25_ms" in timing:
                 self.send_header("X-ME4-BM25-Ms", str(timing["bm25_ms"]))
+            if "artifact_ms" in timing:
+                self.send_header("X-ME4-Artifact-Ms", str(timing["artifact_ms"]))
             self.send_header("Connection", "close")
             self.end_headers()
             self.close_connection = True
