@@ -383,3 +383,30 @@ WAL, schema, query, close, and thread CPU. No query or answer text is logged.
     curl -fsS http://127.0.0.1:8000/health
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep '"event": "bm25_completed"' | tail -n 20
     grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|document_answer_cancelled)"' | tail -n 20
+
+## 2026-11-28 — SQLite replay across dev collections
+
+### 1. STATE SNAPSHOT
+No changes to the adapter, model, voice service, or index. Appended 52
+labeled, content-free lookup records to ~/me4-rag-bench/me4-sqlite-replay.jsonl.
+The Pi has the development packs and about 43 GB free. No new microphone
+traces with SQLite phase timings were present at the start of the replay.
+
+### 2. DECISIONS & MEASUREMENTS
+sqlite-replay-first: 3.35 ms. sqlite-replay-demo-warm: 25 runs, median
+2.91 ms, max 3.63 ms. sqlite-replay-dev-warm: 25 runs, median 3.07 ms,
+max 3.83 ms. sqlite-replay-after-15s-idle: 4.25 ms. Reported worst samples
+had no physical disk reads during the lookup. The after-idle sample spent
+1.29 ms in WAL handling and 1.52 ms querying. Still no reproduction of
+the 4732 ms live stall. The idle test did not evict the OS page cache.
+
+### 3. OPEN ITEMS
+1. Join the labeled spoken ferry trials to their run/turn and compare
+   path, connect, WAL, schema, query, close, and CPU times.
+2. Use a representative checking-day archive for growth and cold-start
+   measurements. Current benchmark packs are tiny.
+
+### 4. VERIFICATION COMMANDS
+    tail -n 15 ~/me4-rag-bench/me4-sqlite-replay.jsonl
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep '"event": "bm25_completed"' | tail -n 15
+    systemctl --user is-active me3-local-audio.service
