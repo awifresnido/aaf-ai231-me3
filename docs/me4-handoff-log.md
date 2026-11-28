@@ -331,7 +331,13 @@ On the installed Pipecat 1.13.0, a synthetic strategy test verified that
 idle VAD starts a turn, pending VAD alone defers, and an interim “wait”
 can still start a turn. Guard cleanup is in a finally block so cancellation
 does not leave the gate set. No global turn thresholds were changed.
-Microphone acceptance is pending at deployment.
+Post-rollout trace at 15:40:46 completed and produced playback at
+7772.92 ms after speech end. BM25 took 4732.08 ms, first text was
+6493.76 ms after routing, and the answer was ready in 6.697 s.
+At 15:41:09, a new user turn preceded cancellation by 5 ms; total
+pending time was 148 ms. No VAD deferral was recorded on either turn.
+The flag was verified in the live bot environment. Spoken answer
+content and the physical interruption are awaiting user confirmation.
 
 ### 3. OPEN ITEMS
 1. Confirm an uninterrupted spoken document answer completes and a
