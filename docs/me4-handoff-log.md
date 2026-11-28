@@ -163,3 +163,36 @@ On the Pi:
     grep -nE 'route_document_answer|reason="active_cloud_task"' ~/voice-agent/orchestration.py
     grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|document_answer_error|document_tts_enqueue)"' | tail -n 12
     findmnt -T ~/voice-agent-tools/documents.db -no SOURCE,FSTYPE
+
+## 2026-11-28 — Local versus hosted answer probe
+
+### 1. STATE SNAPSHOT
+
+No live model switch. Compared Jetson Llama 3.2 3B at :8084 with hosted
+GLM 4.7 Flash via the Pi token proxy, using the same question, instructions
+and synthetic rehearsal page. Three sequential trials per backend.
+
+### 2. DECISIONS & MEASUREMENTS
+
+Both gave 6:45 PM with source rehearsal in 3/3 trials. Local first text
+221/74/74 ms, total 1520/1359/1361 ms. Hosted first text 10839/1388/882 ms,
+total 16735/1598/1541 ms. Local ran while the user paused microphone tests.
+Voice logs show direct document routing at 15:08:32 without a recorded
+completed answer, followed by another tool turn. At 15:09:11 the direct
+route completed in 1.775 s with 4.19 ms BM25 and 1622 ms first text.
+The user heard one wrong answer then one correct answer. The timing log
+does not identify the content or exact source of the incorrect reply.
+
+### 3. OPEN ITEMS
+
+1. Compare table, cross-page and abstention answers using fixed evidence
+   in pi/me4_adapter.py::answer before changing the voice backend.
+2. Measure Jetson contention separately with representative workloads.
+3. Match inaccurate spoken turns to route completion and playback IDs.
+
+### 4. VERIFICATION COMMANDS
+
+On the Pi:
+    curl -fsS http://192.168.5.11:8084/v1/models
+    curl -fsS http://127.0.0.1:8000/health
+    grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|document_answer_error)"' | tail -n 12
