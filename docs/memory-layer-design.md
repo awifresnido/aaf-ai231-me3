@@ -12,12 +12,21 @@ new background writer process. No new GPU endpoints required.
 
 ---
 
-## Phase 1 — Ack + Plan utterance (create now)
+## Phase 1 — Ack + Plan utterance (cloud path only)
 
 **Problem:** on the fast path, no model ever writes text about the user's
 request — the response is a tool call plus a template string. On the slow
 path, GLM answers directly with no framing. Neither path restates the request
 or announces a plan.
+
+**Live-test correction (2026-11-28):** the fast-path ack was implemented and
+A/B-tested, then **reverted**. Measured: ack_s ≈ 0.88–0.94 s appended to
+tool turns whose entire router+MCP path runs in 0.13–1.6 s — the ack nearly
+doubled perceived latency on trivial commands ("what time is it" would get a
+930 ms preamble before the answer). Verbal acks on the fast path are a
+latency tax, not a feature. Remaining design: restatement/plan belongs on
+**slow, multi-step, or ambiguous turns only** (the GLM path), which is where
+the user actually expects a conversational partner.
 
 **Change (in `orchestration.py` + bot config):**
 
