@@ -757,3 +757,36 @@ Citation follow-up ("are you listening" -> page of author) worked.
 Two 1011 keepalive errors (21:19:13, 21:20:47) both auto-reconnected
 without losing a turn. The 20:37 connect-timeout incident did not
 recur after the 21:18 restart. No watchdog strikes during the eval.
+
+## 2026-11-28 21:53 - Second unresponsiveness: WAN moved to degraded Wi-Fi
+
+### Symptoms
+Run f4e14994e6: pipeline-setup watchdog timed out at 21:54:03
+("a processor blocked while connecting") -> pipeline stopped -> bot
+exited cleanly (ExecMainStatus=0). Restart=on-failure therefore did
+NOT restart: the bot stayed dead until manual restart. Not caused by
+the BM25 change (search_documents verified unchanged and fast:
+3-5 ms, DB not locked, journal_mode=wal).
+
+### Root cause
+The Pi's default route moved to wlan0 (192.168.100.83, the SHARC
+VPN-pool Wi-Fi subnet) instead of eth0 (192.168.5.12). That Wi-Fi
+shows 20-33% packet loss, 250+ ms RTT to Deepgram, and 10-15 s DNS
+resolves with intermittent "temporary failure". Deepgram WS could
+not complete within the pipeline-setup window, so every boot died.
+TLS hand test right before restart: 6.7 s (connects, barely).
+
+### Immediate fix
+systemctl --user restart me3-local-audio.service at 21:58. New run
+8894be5f1d, Deepgram WS initialized, zero errors. Audio path is up.
+
+### Structural follow-ups (open, ranked)
+1. Pin the default route / metric preference back to eth0 so WAN
+   never rides the SHARC-subnet Wi-Fi (this is the second network
+   instability today; earlier Deepgram 1011 flaps likely share it).
+2. Restart=on-failure does not fire on clean pipeline-setup exits;
+   add Restart=always (or a watchdog service) so a pipeline timeout
+   self-heals instead of leaving the bot dead.
+3. The pipeline-setup timeout (~60 s) blocks during Deepgram connect;
+   with degraded WAN this guarantees a boot failure loop until the
+   network recovers.
