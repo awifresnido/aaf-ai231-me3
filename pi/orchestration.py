@@ -108,6 +108,25 @@ def latest_user_text(context):
     return ""
 
 
+def document_continuation(previous, text):
+    """Join a likely ASR continuation while preserving explicit new requests."""
+    if re.search(
+        r"\b(?:weather|forecast|temperature|timer|alarm|reminder|thermostat|lights?)\b"
+        r"|^\s*(?:wait|stop|cancel|never mind|new topic|play|pause|call|send|turn)\b",
+        text, re.I,
+    ):
+        return None
+    first = previous.strip(" .?!")
+    second = text.strip()
+    if not second:
+        return None
+    if second.casefold().startswith(first.casefold()):
+        return second
+    if first.casefold().endswith(second.strip(" .?!").casefold()):
+        return previous
+    return f"{first} {second}"
+
+
 def accepted_route(result, minimum=0.90, gap=0.20):
     """Require a clear, supported choice. Never execute a tool on uncertainty."""
     choice = result.choice
@@ -423,6 +442,7 @@ class TwoBrainRouter(FrameProcessor):
         document_answer_pending=None, **kwargs,
     ):
         self._document_answer_pending = document_answer_pending
+        self._cancelled_document = None
         super().__init__(**kwargs)
         self.timing_observer = timing_observer
         self.diagnostics = getattr(timing_observer, "diagnostics", None)
@@ -636,6 +656,15 @@ class TwoBrainRouter(FrameProcessor):
                 return
             owner = {"message": message, "owner": "routing"}
             self._laya_owners.append(owner)
+        cancelled, self._cancelled_document = self._cancelled_document, None
+        if cancelled is not None:
+            previous_turn, cancelled_at, previous_question = cancelled
+            if (route_turn is not None and route_turn == previous_turn + 1
+                    and time.monotonic() - cancelled_at < 4):
+                continuation = document_continuation(previous_question, text)
+                if continuation is not None:
+                    text = continuation
+                    self.record("document_question_continued", route_turn, previous_turn=previous_turn)
         if os.getenv("ME4_SEARCH_DOCUMENTS") == "1" and re.search(
             r"\b(?:according to|based on|from|in|search|check)\b.{0,60}"
             r"\b(?:documents?|references?|reports?|files?|pdfs?|spreadsheets?)\b",
@@ -653,8 +682,14 @@ class TwoBrainRouter(FrameProcessor):
                 try:
                     response = await self._answer_document_question(text, timing)
                 except asyncio.CancelledError:
+                    cancelled_at = time.monotonic()
+                    elapsed_s = cancelled_at - started
+                    if (route_turn is not None and elapsed_s < 1
+                            and "first_delta_ms" not in timing
+                            and os.getenv("ME4_CONFIRM_DOCUMENT_INTERRUPTS") == "1"):
+                        self._cancelled_document = (route_turn, cancelled_at, text)
                     self.record("document_answer_cancelled", route_turn,
-                                elapsed_s=time.monotonic() - started, **timing)
+                                elapsed_s=elapsed_s, **timing)
                     raise
                 except (TimeoutError, httpx.HTTPError, ValueError) as exc:
                     self.record("document_answer_error", route_turn, error=type(exc).__name__,
