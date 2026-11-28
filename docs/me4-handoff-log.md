@@ -410,3 +410,36 @@ the 4732 ms live stall. The idle test did not evict the OS page cache.
     tail -n 15 ~/me4-rag-bench/me4-sqlite-replay.jsonl
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep '"event": "bm25_completed"' | tail -n 15
     systemctl --user is-active me3-local-audio.service
+
+## 2026-11-28 — Weather misrouting after split document turns
+
+### 1. STATE SNAPSHOT
+Deployed continuation fix 7c44003 to the live Pi router, preserving
+existing drift. Hosted GLM and adapter configuration unchanged. One
+planned voice service restart at 15:55:42, active afterwards. VPN route
+pin verified. Continuation uses only the immediately following turn and
+expires after four seconds. No transcript text is persisted by the fix.
+
+### 2. DECISIONS & MEASUREMENTS
+Observed seven direct document attempts cancelled before answer output
+(58–611 ms), each followed by get_weather on the next turn. Three
+document attempts completed. The new implementation reconnects a likely
+continuation after a cancellation within one second, tracks it as
+document_question_continued, and excludes explicit weather and other
+common tool intents plus stop/wait. Parser assertions passed for split
+ferry speech, overlapping transcript, weather, lights, and wait.
+Separately, voice-ed021fc60b22 spent 481.81 ms in WAL handling out of
+485.21 ms BM25 wall time and 4.64 ms thread CPU. The later successful
+document lookups were 4.11–4.64 ms. The WAL spike does not explain the
+weather dispatch. No SQLite change in this session.
+
+### 3. OPEN ITEMS
+1. Verify that a repeated ferry question stays on the document route
+   after ASR segmentation and a real weather question still works.
+2. Once routing is stable, test read-only search connections against the
+   current SQLite initialization, separately from the voice change.
+
+### 4. VERIFICATION COMMANDS
+    systemctl --user is-active me3-local-audio.service
+    grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(document_question_continued|route_document_answer|document_answer_ready|route_tool)"' | tail -n 20
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep 'voice-ed021fc60b22'
