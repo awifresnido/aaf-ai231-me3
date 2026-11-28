@@ -681,3 +681,35 @@ supporting pages independently from ASR, routing and playback.
 - One more spoken pass: "Who is the author of the report?" and
   "What is section three?" should now answer in under 0.1 s.
 - The Deepgram 1011 keepalive outage remains out of scope.
+
+## 2026-11-28 21:17 - STT dead-socket incident ("are you listening" unanswered)
+
+### Symptoms
+Turns 5-7 of run 0f7b0c2768: VAD fired, mic audio loud (rms up to
+9581), turn analysis complete (p>=0.98), but Deepgram returned ZERO
+interim and zero final transcription frames (bc_no_transcript fields:
+interim_frames=0 transcription_frames=0 across 4.6 s waits). The bot
+answered "I didn't catch that" each time. Last successful ASR final
+was 20:06.
+
+### Root cause
+Resilient Deepgram WS kept flapping from 20:16 (1011 keepalive
+errors -> reconnects -> Errno 110 connect timeout at 20:37), and the
+socket finally went dead silently: send_media "succeeded" into a
+dead socket, no exceptions, just no transcripts. Three STT watchdog
+strikes during the evening (20:22, 20:24, and the 19:39 one) mark
+this as the known NET-0001-style keepalive failure mode on this
+LAN, now lasting ~70 minutes rather than the usual 100 s revive
+window because the socket was half-open rather than closed.
+
+### Immediate fix
+Restarted me3-local-audio.service at 21:18. New run 3b84986964:
+Deepgram WS initialized, pre-warm clean, zero errors. Microphone
+test (say anything) should produce a transcript again.
+
+### Follow-up (open)
+- Watchdog only fires on "no Deepgram message"; a half-open socket
+  that receives keepalive acks but drops media is invisible. Add a
+  "no transcript for N spoken turns with VAD audio" detector.
+- Consider nova-3 keepalive interval tuning or an ambient-noise
+  heartbeat utterance. Out of scope for Phase A.
