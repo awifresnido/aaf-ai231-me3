@@ -244,3 +244,36 @@ prompt. Retained as a correctness failure for this comparison.
     curl -fsS http://127.0.0.1:8000/health
     systemctl --user is-active me3-local-audio.service
     grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|document_answer_error)"' | tail -n 12
+
+## 2026-11-28 — Local spoken comparison observed and hosted restored
+
+### 1. STATE SNAPSHOT
+Restored hosted GLM 4.7 Flash as the document adapter backend and verified
+HTTP 200 on the synthetic child-fare abstention. Voice service remained
+active during restoration. The comparison collection remains selected.
+
+### 2. DECISIONS & MEASUREMENTS
+Service active timestamp 15:24:58 and a new voice run confirmed a restart
+before the local round. systemd reported NRestarts=0 and its user journal
+was unavailable, so the trigger is unknown. User reported initial failures
+on questions 1/2, success on 3, then answers to repeated 1/2 and a slow 4.
+At 15:26:00 direct local generation took 2.201 s, of which BM25 was
+1214.29 ms. Actual answer playback was 3.259 s from speech end.
+At 15:26:31 direct local generation took 0.922 s, BM25 4.68 ms, and
+answer playback was 2.088 s from speech end. Three other local requests
+returned upstream HTTP 200 but the proxy reported early client closure.
+The final logged turns used general GLM; one late turn reached playback
+16.135 s from speech end and the proxy recorded no corresponding local call.
+Content-free logs cannot unambiguously identify each spoken prompt or
+why the client closed. Do not treat this as four paired model samples.
+
+### 3. OPEN ITEMS
+1. Trace cancellation and transcript segmentation in TwoBrainRouter and
+   correlate VAD/ASR turn IDs with adapter requests.
+2. Fix repeatable question routing before another local/hosted voice comparison.
+3. Trace isolated slow BM25 opens on representative storage and data.
+
+### 4. VERIFICATION COMMANDS
+    systemctl --user show me3-local-audio.service -p ActiveEnterTimestamp -p NRestarts -p ActiveState
+    curl -fsS http://127.0.0.1:8000/health
+    grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|route_glm)"' | tail -n 15
