@@ -124,6 +124,12 @@ def answer(req, timing, trace, *, speech_input=False):
         question, corrected = normalize_spoken_question(question, evidence)
         if corrected:
             trace("speech_homophone_corrected", rule="named_ferry")
+    if re.search(r"\b(?:cheapest|most expensive|lowest|highest|earliest|latest)\b", question, re.I):
+        system += (
+            " For comparisons, compare every eligible row using the requested column."
+            " Return the selected row name and value. Do not substitute a value from"
+            " a different category. Say I don't know if a requested qualifier is missing."
+        )
     if mode != "web":
         system += (
             " After the answer, add a newline followed by Sources: and a comma-separated"
