@@ -500,3 +500,36 @@ voice-unknown-name-narrow.
 ### 4. VERIFICATION COMMANDS
     curl -fsS http://127.0.0.1:8000/health
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep -E 'rehearsal_input_check|rehearsal_answer_check|speech_homophone_corrected' | tail -n 20
+
+## 2026-11-28 — Four spoken questions and table comparison correction
+
+### 1. STATE SNAPSHOT
+Deployed adapter prompt change 2ef718d. Voice bot and hosted backend
+unchanged. Adapter restarted and returned healthy. Synthetic collection
+and content-free speech trace remain active.
+
+### 2. DECISIONS & MEASUREMENTS
+Recent four-question round produced four completed document streams
+at 16:13:52, 16:14:04, 16:14:15 and 16:14:22. Three were abstentions;
+one non-abstention did not cite schedule. Two first fragments were
+cancelled and resumed via document continuation. Measured retrieval
+on completed streams was 4.31–6.34 ms. Timing logs do not establish
+the content of the uncited answer. Earlier turn took 12.17 s for
+generation with 5.78 ms BM25.
+Exact API controls passed departure, check-in and unsupported child
+fare but returned Acacia for cheapest adult ticket despite Banaba at
+PHP 160. Candidate table guidance selected Banaba in a streaming probe.
+Deployed comparison-specific guidance. The four-table-fix labeled end
+to end controls passed: 6:45 PM, Banaba, 20 minutes, and abstention.
+
+### 3. OPEN ITEMS
+1. Verify the four spoken questions again only after narrowing ASR
+   errors or with shorter natural delivery to compare, as the API
+   does not exercise speech. Inspect Deepgram/turn fragmentation.
+2. Retest table reasoning on additional pages before drawing quality
+   conclusions from the single schedule.
+
+### 4. VERIFICATION COMMANDS
+    curl -fsS http://127.0.0.1:8000/health
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep 'four-table-fix' | tail -n 30
+    grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep 'document_question_continued' | tail -n 10
