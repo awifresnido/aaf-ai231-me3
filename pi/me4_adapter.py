@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import sys
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from document_rag import ingest, search_documents
@@ -130,7 +131,14 @@ def answer(req):
 def model_deltas(request):
     finished = False
     emitted = False
-    with urlopen(request, timeout=90) as response:
+    try:
+        response = urlopen(request, timeout=45)
+    except HTTPError as exc:
+        if exc.code not in {502, 503, 504}:
+            raise
+        exc.close()
+        response = urlopen(request, timeout=45)
+    with response:
         for line in response:
             if not line.startswith(b"data:"):
                 continue
