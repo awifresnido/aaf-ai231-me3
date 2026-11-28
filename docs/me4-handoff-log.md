@@ -196,3 +196,23 @@ On the Pi:
     curl -fsS http://192.168.5.11:8084/v1/models
     curl -fsS http://127.0.0.1:8000/health
     grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|document_answer_error)"' | tail -n 12
+
+## 2026-11-28 — Spoken model comparison setup
+
+### 1. STATE SNAPSHOT
+Loaded synthetic schedule and operations pages into voice_model_comparison
+in the Pi document database. Backed up the voice environment and selected
+the new collection. Hosted GLM remains active for the first round.
+
+### 2. DECISIONS & MEASUREMENTS
+Voice service restarted successfully. Adapter retrieval returned both pages.
+The user will ask the same spoken questions in each round.
+
+### 3. OPEN ITEMS
+1. Collect hosted spoken latency and user-reported correctness.
+2. Switch only document-answer generation for the local round, compare
+   the same questions, and restore the hosted setting after the test.
+
+### 4. VERIFICATION COMMANDS
+    systemctl --user is-active me3-local-audio.service
+    curl -fsS -H 'Content-Type: application/json' -d '{"collection":"voice_model_comparison","question":"Friday ferry schedule"}' http://127.0.0.1:8000/retrieve
