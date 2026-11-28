@@ -42,7 +42,7 @@ Run on the Pi:
 ### 1. STATE SNAPSHOT
 
 Implementation commit f9200cd on memory-layer. Pi tmux session me4-adapter
-serves 127.0.0.1:8000. Adapter 0.2 (9916281), intake and index file hashes match the
+serves 127.0.0.1:8000. Adapter 0.2 (9916281, gateway retry 7ae7d8c), intake and index file hashes match the
 committed files. The voice MCP server and VCM launcher also match the
 committed files. The live bot.py and orchestration.py already differed from
 the repository before this session. Deployed only the ME4 hunks on top of
@@ -79,7 +79,14 @@ spoken test, GLM invoked search_documents around six seconds after routing,
 MCP completed in about 33 ms, and the user reported no final spoken answer
 yet. The installed Pipecat DEBUG sink included conversation text in the
 existing service log. Set LOGURU_LEVEL=INFO with backup and restarted the
-voice service. Historical logs were left in place.
+voice service. Historical logs were left in place. The second microphone attempt did not
+produce a meaningful answer according to the user. A direct helper probe
+exposed HTTPX's default 5 s read timeout, corrected in 7522b8e while keeping
+the 20 s total voice deadline. The subsequent probe got an upstream 502.
+Commit 7ae7d8c retries gateway failures once before any answer bytes. The
+updated deployed router helper returned the expected 6:45 PM in 5.40 s.
+The adapter hash matched committed source. This helper probe bypassed the
+microphone; spoken acceptance remains open.
 Adapter LLM calls passed through the CRB token proxy with usage recorded.
 Voice GLM still uses its existing endpoint. The MCP stdio test returned
 five pages from the same dev_vidore index. Local ZIP Markdown/CSV ingest,
