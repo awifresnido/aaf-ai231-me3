@@ -108,8 +108,10 @@ def answer(req, timing, trace, *, speech_input=False):
     if speech_input:
         system += (
             " The question was transcribed from speech. Resolve a likely homophone only"
-            " when a named entity and the requested fact clearly match one item in the evidence."
-            " If the name or fact is ambiguous or unsupported, abstain."
+            " for a common entity-type word when the exact distinctive name identifies one item."
+            " Never repair, drop, or substitute a qualifier of the requested fact, including"
+            " passenger type, date, unit, or direction. If any requested qualifier is unsupported,"
+            " answer I don't know. A different value for the same entity is insufficient."
         )
     if mode != "web":
         system += (
