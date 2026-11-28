@@ -314,3 +314,34 @@ The logs did not establish a shared network cause for the prior closes.
     ss -nt state close-wait
     grep -a 'document_answer_cancelled' ~/voice-agent/me3-local-audio.log | tail -n 8
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | tail -n 20
+
+## 2026-11-28 — Document-only interruption guard
+
+### 1. STATE SNAPSHOT
+Deployed 8c6fc1b with ME4_CONFIRM_DOCUMENT_INTERRUPTS=1 on the Pi. While
+a direct document response is awaiting model output, Pipecat defers
+VAD-only turn starts and continues accepting interim or final recognized
+speech. The default path is used outside that pending interval. Hosted
+GLM and the Pi adapter remained active. One planned voice restart at
+15:40:16. The VPN pin was verified. The new strategy file hash matches
+the commit. Live bot and orchestration retain earlier differences.
+
+### 2. DECISIONS & MEASUREMENTS
+On the installed Pipecat 1.13.0, a synthetic strategy test verified that
+idle VAD starts a turn, pending VAD alone defers, and an interim “wait”
+can still start a turn. Guard cleanup is in a finally block so cancellation
+does not leave the gate set. No global turn thresholds were changed.
+Microphone acceptance is pending at deployment.
+
+### 3. OPEN ITEMS
+1. Confirm an uninterrupted spoken document answer completes and a
+   recognized “wait” cancels it. See pi/document_turn_start.py and
+   TwoBrainRouter.process_frame in pi/orchestration.py.
+2. If a false interruption still occurs, correlate interim/final
+   transcript presence with VAD deferrals and trace IDs.
+3. Diagnose the earlier Deepgram loss and socket recovery independently.
+
+### 4. VERIFICATION COMMANDS
+    systemctl --user show me3-local-audio.service -p ActiveState -p ActiveEnterTimestamp
+    grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(document_vad_start_deferred|route_document_answer|document_answer_ready|document_answer_cancelled)"' | tail -n 20
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | tail -n 20
