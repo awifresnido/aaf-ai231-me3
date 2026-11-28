@@ -461,7 +461,12 @@ def _geocode(place: str) -> dict | None:
                 {"name": place.strip(), "count": 1, "language": "en", "format": "json"}
             )
         )
-        data = _http_json(url)
+        try:
+            data = _http_json(url)
+        except Exception:
+            # Geocode intermittently exceeds 6 s from this LAN; one retry keeps
+            # the tool under the ~9 s spoken budget while dodging the tail.
+            data = _http_json(url, timeout=8.0)
         results = data.get("results") or []
     except Exception:
         return None

@@ -127,7 +127,7 @@ def latest_user_text(context):
 
 
 DOCUMENT_FOLLOWUP = re.compile(
-    r"^(?:whats|what is|which|who|where|how many|tell me about)\b[^?!.]{0,80}$", re.IGNORECASE)
+    r"^(?:whats|what is|which|who|where|how many|tell me about)\b[^?!.]{0,80}[?!. ]*$", re.IGNORECASE)
 DOCUMENT_TOPIC = re.compile(
     r"\b(?:section|chapter|author|title|paper|report|study|document|abstract|page[sd]?|model [ab0-9])\b",
     re.IGNORECASE)
@@ -807,11 +807,19 @@ class TwoBrainRouter(FrameProcessor):
                 if continuation is not None:
                     text = continuation
                     self.record("document_question_continued", route_turn, previous_turn=previous_turn)
-        if os.getenv("ME4_SEARCH_DOCUMENTS") == "1" and re.search(
+        document_explicit = re.search(
             r"\b(?:according to|based on|from|in|search|check)\b.{0,60}"
             r"\b(?:documents?|references?|reports?|files?|pdfs?|spreadsheets?)\b",
             text, re.I,
-        ):
+        )
+        # Identity questions naming a document go straight to the adapter, which
+        # answers author/title/page-count/ToC from metadata in milliseconds.
+        document_identity = re.search(
+            r"\b(?:who|what)\b.{0,40}\b(?:author|authors|title|section|chapter|page[sd]?|model [ab0-9])\b.{0,60}"
+            r"\b(?:reports?|papers?|documents?|studies?|pdfs?|abstracts?)\b",
+            text, re.I,
+        )
+        if os.getenv("ME4_SEARCH_DOCUMENTS") == "1" and (document_explicit or document_identity):
             if os.getenv("ME4_DIRECT_DOCUMENT_ANSWER") == "1":
                 if owner is not None:
                     owner["owner"] = "handled"

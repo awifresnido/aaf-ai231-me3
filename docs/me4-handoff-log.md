@@ -638,3 +638,46 @@ Try independent spoken questions from the AI221 report and graphical
 abstract, including the title question and a missing-detail question.
 Match voice trace IDs with the 8012 pilot log. Score correctness and
 supporting pages independently from ASR, routing and playback.
+
+## 2026-11-28 — Microphone retest analysis (run 5e57e52f24) and fixes
+
+### What the logs showed
+1. Document answers and metadata behaved correctly: title 0.046 s,
+   "I found that on report-01." from citation state (t07), page count
+   0.044 s (t08). Weather got a correct spoken answer ("In Manila it's
+   currently 28.6 degrees...") after one get_weather call (2.2 s).
+2. But two follow-ups still went the slow way: "Who is the author of
+   the report?" (t06) and "What is section three?" (t09) were routed
+   with reason=active_cloud_task to GLM instead of the document path.
+   GLM still answered correctly (search_documents now reads pilot.db),
+   but took the multi-second generation route. Root causes found:
+   a. DOCUMENT_FOLLOWUP regex anchored [^?!.]{0,80}$ - any question
+      ending in a question mark never matched ("What is section three?"
+      did not).
+   b. Identity questions ("Who is the author of the report?") contain
+      no marker word (according to / based on / ...), so they fell to
+      the classifier, which chose knowledge -> GLM.
+3. Weather "struggle" was latency variance, not correctness: the
+   geocoding API intermittently takes 4-5 s from the LAN, exceeding the
+   6 s _http_json timeout, producing "I couldn't find the weather" on
+   standalone probes. The in-run weather answer itself was correct.
+4. Deepgram outage after the test sequence (19:38:57 keepalive 1011 ->
+   3 reconnect failures -> STT marked unusable 19:39:40 -> auto-revive
+   19:40:40). Watchdog forced a reconnect at 19:39:10. This is the
+   pre-existing failure mode, not caused by this session's changes;
+   recovery took ~100 s.
+
+### Fixes (deployed to the live voice service after typed checks)
+- orchestration.py: followup regex allows trailing punctuation;
+  identity questions (who/what + author/title/section/page/model +
+  document word) now route straight to the adapter metadata path.
+- voice_tools_mcp_server.py: geocode gets one 8 s retry inside the
+  same spoken-turn budget. Live drift in this file was absorbed into
+  the repo first (it differed from the committed copy).
+- Backups: orchestration.py.bak-retestfix-<ts>; earlier
+  orchestration.py.bak-meta-<ts>. Service restarted; env verified.
+
+### Open items
+- One more spoken pass: "Who is the author of the report?" and
+  "What is section three?" should now answer in under 0.1 s.
+- The Deepgram 1011 keepalive outage remains out of scope.
