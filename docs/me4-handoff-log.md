@@ -67,13 +67,19 @@ without producing answer text. Follow-up 20261128-141556 changed only GLM
 reasoning effort to none and passed 10/10 preflight. It finished with 0/30 endpoint errors, 5.448 s p90 TTFT, 89.45 nDCG@10,
 100% Recall@10, 37.5% gold accuracy, 37.5% E2E accuracy, 50% CRAG
 truthfulness and measured token cost. Citation-enabled smoke 20261128-141929
-passed 10/10 preflight and had zero endpoint errors after the first 24
-requests. Final check was declined. Standalone voice proxy c2294da and the
-single-call voice route 085239b were staged, pending rollout. In the live
+passed 10/10 preflight and completed 30 requests with one endpoint error,
+13 answers with citations, 14.291 s p90 TTFT, 100% Recall@10, 50% gold,
+37.5% E2E and 33.33% CRAG truthfulness. Token cost was measured.
+Standalone voice proxy c2294da and the single-call voice route 085239b are
+live with ME4_DIRECT_DOCUMENT_ANSWER=1. Adapter 0.2 returned the correct
+synthetic ferry answer with source rehearsal in 2.41 s (first delta 2.39 s)
+through the standalone token proxy. The deployed proxy hash matches source.
+The live router still includes pre-existing changes in addition to ME4. In the live
 spoken test, GLM invoked search_documents around six seconds after routing,
 MCP completed in about 33 ms, and the user reported no final spoken answer
 yet. The installed Pipecat DEBUG sink included conversation text in the
-existing service log. Lower the sink to INFO before continuing voice tests.
+existing service log. Set LOGURU_LEVEL=INFO with backup and restarted the
+voice service. Historical logs were left in place.
 Adapter LLM calls passed through the CRB token proxy with usage recorded.
 Voice GLM still uses its existing endpoint. The MCP stdio test returned
 five pages from the same dev_vidore index. Local ZIP Markdown/CSV ingest,
@@ -82,11 +88,12 @@ format-specific system dependencies. Hosted processing was not used.
 
 ### 3. OPEN ITEMS
 
-1. Collect the final citation smoke results and deploy the staged single-call
-   spoken path. Start the standalone token proxy between benchmark runs.
-   Set LOGURU_LEVEL=INFO in the backed-up service config, then verify speech
-   and fast-path timing. See TwoBrainRouter._answer_document_question and
-   pi/me4_voice_proxy.py.
+1. Repeat the microphone test and verify route_document_answer, answer-ready
+   timing and spoken playback. A later ASR turn used the existing GLM path
+   after 9.32 s in routing. Diagnose the route using timing only. See
+   TwoBrainRouter.process_frame and TwoBrainRouter._answer_document_question.
+   Before a CRB run, stop the standalone me4-voice-proxy tmux session to free
+   port 8790. Restart it between benchmark runs with pi/me4_voice_proxy.py.
 2. Install or provide converters for Office, PDF, and page images, then
    verify mixed archives and chart/table questions on the Pi. Intake is in
    pi/document_intake.py:24 (ocr) and pi/document_intake.py:44 (directory_pages).
@@ -103,7 +110,9 @@ On the Pi:
     curl -fsS http://127.0.0.1:8000/health
     curl -fsS -H 'Content-Type: application/json' -d "{\"collection\":\"dev_vidore\",\"dir\":\"$HOME/crb-data/packs/dev_vidore/pages\"}" http://127.0.0.1:8000/ingest
     curl -fsS -H 'Content-Type: application/json' -d '{"collection":"demo","question":"Tamarind ferry","k":3}' http://127.0.0.1:8000/retrieve
+    tmux send-keys -t me4-voice-proxy C-c
     cd "$HOME/me4-rag-bench" && python3 -m crb check --smoke
+    tmux new-session -d -s me4-voice-proxy 'cd ~/me4-rag-bench; ME4_DIRECT_DOCUMENT_ANSWER=1 exec python3 -u me4_voice_proxy.py'
     python3 -m sqlite3 "$HOME/voice-agent-tools/documents.db" "SELECT collection, count(*) FROM document_pages GROUP BY collection;"
     tail -n 30 "$HOME/me4-rag-bench/me4-smoke-citations.log"
     systemctl --user is-active me3-local-audio.service
