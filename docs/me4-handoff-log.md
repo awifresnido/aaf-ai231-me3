@@ -36,3 +36,65 @@ Run on the Pi:
     curl -fsS http://127.0.0.1:8000/health
     python3 -m sqlite3 "$HOME/voice-agent-tools/memory.db" "SELECT name FROM sqlite_schema WHERE name IN ('facts','turns');"
     systemctl --user is-active me3-local-audio.service
+
+## 2026-11-28 — Pi adapter and voice integration
+
+### 1. STATE SNAPSHOT
+
+Implementation commit f9200cd on memory-layer. Pi tmux session me4-adapter
+serves 127.0.0.1:8000. Adapter, intake and index file hashes match the
+committed files. The voice MCP server and VCM launcher also match the
+committed files. The live bot.py and orchestration.py already differed from
+the repository before this session. Deployed only the ME4 hunks on top of
+the live files, retaining earlier changes. Voice service active, Laya plus
+GLM configured, tun0 route pin verified. Backups use .bak-me4- timestamps.
+
+Shared database ~/voice-agent-tools/documents.db has FTS5 document_pages.
+dev_vidore has 12 pages. demo holds a synthetic Tamarind ferry rehearsal
+page. Voice config enables ME4_SEARCH_DOCUMENTS, ME4_MIXED_INTAKE and
+ME4_ADAPTER, and selects demo via ME4_VOICE_COLLECTION. Existing memory
+tables were untouched. CRB reads the provisioned key from its mode-0600
+configuration. Baseline and smoke logs live in ~/me4-rag-bench.
+
+### 2. DECISIONS & MEASUREMENTS
+
+Dev pack and benchmark ran via system Python and requests while the
+install_pi.sh dependency download was slow. Reference smoke 20261128-140338
+completed with 0 endpoint errors and 3.904 s p90 TTFT. Initial ME4 check
+passed 10/10. First ME4 smoke 20261128-140630 completed with 12 endpoint
+errors, 33.251 s p90 TTFT. Some HTTP 200 completions consumed 512 tokens
+without producing answer text. Follow-up 20261128-141556 changed only GLM
+reasoning effort to none and passed 10/10 preflight. It reached the E2E
+axis with 0 errors in the first two axes at the observed checkpoint.
+Adapter LLM calls passed through the CRB token proxy with usage recorded.
+Voice GLM still uses its existing endpoint. The MCP stdio test returned
+five pages from the same dev_vidore index. Local ZIP Markdown/CSV ingest,
+search, and collection isolation passed. Local Unstructured still needs
+format-specific system dependencies. Hosted processing was not used.
+
+### 3. OPEN ITEMS
+
+1. Finish the revised smoke and use its four-axis metrics to choose the
+   GLM configuration. Implement actual source IDs in the SSE terminal event
+   and verify the 120 s budget in pi/me4_adapter.py:39 (answer).
+2. Install or provide converters for Office, PDF, and page images, then
+   verify mixed archives and chart/table questions on the Pi. Intake is in
+   pi/document_intake.py:24 (ocr) and pi/document_intake.py:44 (directory_pages).
+   Evaluate Unstructured on WSL as an optional parser if desired.
+3. Verify an actual spoken question and fast-path timings, then plan
+   the full runs and rehearsal in the Dec 3–5 window. Reconcile prior live
+   bot/router drift and integrate the voice document generation path with
+   the token proxy if measuring voice calls. Start with pi/bot.py
+   (run_bot) and pi/orchestration.py (TwoBrainRouter.process_frame).
+
+### 4. VERIFICATION COMMANDS
+
+On the Pi:
+    curl -fsS http://127.0.0.1:8000/health
+    curl -fsS -H 'Content-Type: application/json' -d "{\"collection\":\"dev_vidore\",\"dir\":\"$HOME/crb-data/packs/dev_vidore/pages\"}" http://127.0.0.1:8000/ingest
+    curl -fsS -H 'Content-Type: application/json' -d '{"collection":"demo","question":"Tamarind ferry","k":3}' http://127.0.0.1:8000/retrieve
+    cd "$HOME/me4-rag-bench" && python3 -m crb check --smoke
+    python3 -m sqlite3 "$HOME/voice-agent-tools/documents.db" "SELECT collection, count(*) FROM document_pages GROUP BY collection;"
+    tail -n 30 "$HOME/me4-rag-bench/me4-smoke-reasoning-off.log"
+    systemctl --user is-active me3-local-audio.service
+    ip route show 10.153.60.0/24
