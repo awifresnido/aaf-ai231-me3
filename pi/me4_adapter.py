@@ -73,7 +73,7 @@ def stream_with_citations(pieces, allowed_sources):
     ))
 
 
-def answer(req, timing, trace):
+def answer(req, timing, trace, *, speech_input=False):
     mode, question = req["mode"], req["question"]
     if mode == "e2e":
         started = time.perf_counter()
@@ -105,6 +105,12 @@ def answer(req, timing, trace):
         "Give only the shortest sufficient answer. Say I don't know when evidence is insufficient "
         "and invalid question when evidence shows a false premise."
     )
+    if speech_input:
+        system += (
+            " The question was transcribed from speech. Resolve a likely homophone only"
+            " when a named entity and the requested fact clearly match one item in the evidence."
+            " If the name or fact is ambiguous or unsupported, abstain."
+        )
     if mode != "web":
         system += (
             " After the answer, add a newline followed by Sources: and a comma-separated"
@@ -238,7 +244,7 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(b"data: " + json.dumps(obj).encode("utf-8") + b"\n\n")
             self.wfile.flush()
 
-        gen = answer(req, timing, trace)
+        gen = answer(req, timing, trace, speech_input=label.startswith("voice-"))
         stage = "before_first_delta"
         trace("request_started")
         rehearsal_trace = (
