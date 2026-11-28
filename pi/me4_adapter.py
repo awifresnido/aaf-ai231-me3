@@ -1,5 +1,6 @@
 """ME4 benchmark adapter, based on the MIT-licensed crb adapter template."""
 import argparse
+from base64 import b64encode
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -88,6 +89,42 @@ def normalize_spoken_question(question, evidence):
     return question, False
 
 
+def page_images(pages, root, artifact_url=None, artifact_token=None):
+    """Attach bounded PNG evidence from the configured artifact store."""
+    image_parts = []
+    remaining = 4 * 1024 * 1024
+    for page in pages[:2]:
+        if not page.get("image_path"):
+            continue
+        reference = page["image_path"]
+        try:
+            if artifact_url and artifact_token and re.fullmatch(r"artifact:[0-9a-f]{64}\.png", reference):
+                artifact = reference.removeprefix("artifact:")
+                request = Request(f"{artifact_url.rstrip('/')}/{artifact}", headers={
+                    "Authorization": f"Bearer {artifact_token}",
+                })
+                with urlopen(request, timeout=2) as image:
+                    data = image.read(remaining + 1)
+            else:
+                path = Path(reference).resolve()
+                if path.parent != root or path.suffix != ".png":
+                    continue
+                with path.open("rb") as image:
+                    data = image.read(remaining + 1)
+        except OSError:
+            continue
+        if len(data) > remaining or not data.startswith(b"\x89PNG\r\n\x1a\n"):
+            continue
+        remaining -= len(data)
+        image_parts.extend([
+            {"type": "text", "text": f"Page image for source {page['page_id']}"},
+            {"type": "image_url", "image_url": {
+                "url": "data:image/png;base64," + b64encode(data).decode("ascii"),
+            }},
+        ])
+    return image_parts
+
+
 def answer(req, timing, trace, *, speech_input=False):
     mode, question = req["mode"], req["question"]
     if mode == "e2e":
@@ -111,7 +148,15 @@ def answer(req, timing, trace, *, speech_input=False):
         {"source": p["page_id"], "text": (p.get("markdown") or "")[:6000]}
         for p in pages if p.get("markdown")
     ]
-    if not evidence:
+    vision_model = os.getenv("ME4_VISION_MODEL")
+    evidence_directory = os.getenv("ME4_EVIDENCE_DIR")
+    images = []
+    if mode == "e2e" and vision_model:
+        root = Path(evidence_directory).expanduser().resolve() if evidence_directory else None
+        images = page_images(
+            pages, root, os.getenv("ME4_ARTIFACT_URL"), os.getenv("ME4_ARTIFACT_TOKEN"),
+        )
+    if not evidence and not images:
         yield "I don't know"
         return []
 
@@ -136,19 +181,24 @@ def answer(req, timing, trace, *, speech_input=False):
             " list of exact source IDs that directly support the answer. Leave the list"
             " empty for an abstention."
         )
+    user_content = json.dumps({
+        "question": question, "query_time": req.get("query_time"), "evidence": evidence,
+    }, ensure_ascii=False)
+    if images:
+        user_content = [{"type": "text", "text": user_content}, *images]
     payload = {
-        "model": os.getenv("ME4_GLM_MODEL", "z-ai/glm-4.7-flash"),
+        "model": vision_model if images else os.getenv("ME4_GLM_MODEL", "z-ai/glm-4.7-flash"),
         "stream": True,
         "temperature": 0,
         "max_tokens": 512,
         "reasoning": {"effort": "none"},
         "messages": [
             {"role": "system", "content": system},
-            {"role": "user", "content": json.dumps({
-                "question": question, "query_time": req.get("query_time"), "evidence": evidence,
-            }, ensure_ascii=False)},
+            {"role": "user", "content": user_content},
         ],
     }
+    if images:
+        payload.pop("reasoning")
     key = os.environ["OPENROUTER_API_KEY"]
     request = Request(
         "http://127.0.0.1:8790/v1/chat/completions",
@@ -156,6 +206,9 @@ def answer(req, timing, trace, *, speech_input=False):
         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
     )
     sources = {entry["source"] for entry in evidence} if mode != "web" else set()
+    if images:
+        sources.update(part["text"].removeprefix("Page image for source ")
+                       for part in images if part["type"] == "text")
     return (yield from stream_with_citations(model_deltas(request), sources))
 
 

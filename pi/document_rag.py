@@ -1,5 +1,6 @@
 """Shared, page-level document index for benchmark and voice QA."""
 from contextlib import closing
+import json
 import os
 from pathlib import Path
 import re
@@ -38,9 +39,18 @@ def database(timing=None):
 
 def ingest(collection, directory):
     mixed = os.getenv("ME4_MIXED_INTAKE") == "1"
-    pages = read_pages(directory, mixed)
+    evidence_directory = os.getenv("ME4_EVIDENCE_DIR")
+    evidence_root = Path(evidence_directory).expanduser().resolve() if evidence_directory else None
+    pages = read_pages(directory, mixed, evidence_root)
     if not pages:
         raise ValueError("No supported document pages found")
+    if os.getenv("ME4_ARTIFACT_URL") and directory.is_dir():
+        manifest = directory / "artifacts.json"
+        if manifest.is_file():
+            for page_id, artifact in json.loads(manifest.read_text()).items():
+                if page_id not in pages or not re.fullmatch(r"[0-9a-f]{64}\.png", artifact):
+                    raise ValueError("Invalid page artifact manifest")
+                pages[page_id][1] = f"artifact:{artifact}"
     with closing(database()) as db, db:
         db.execute("DELETE FROM document_pages WHERE collection = ?", (collection,))
         db.executemany(
