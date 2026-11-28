@@ -713,3 +713,47 @@ test (say anything) should produce a transcript again.
   "no transcript for N spoken turns with VAD audio" detector.
 - Consider nova-3 keepalive interval tuning or an ambient-noise
   heartbeat utterance. Out of scope for Phase A.
+
+## 2026-11-28 21:18-21:35 - Extended spoken evaluation (run 3b84986964)
+
+### What was exercised
+~50 user turns: chitchat, weather (New York), time, title/page-count/
+section metadata, executive-summary background, limitations+future
+work, objectives enumeration, operational mask, data-period question,
+physics baseline equation, residual characterization, Figure 2 on
+page 8 (twice), figure colors, ADF p-value, figures 7/9, unsupervised
+findings, uptime question, multiple stop/interrupt/fragment turns.
+
+### Results
+Zero pipeline errors, zero tool errors across 27 tool calls
+(21x search_documents, 2x get_weather, 2x get_time, 1 bash,
+1 list_reminders). 28 finalized ASR transcripts; 3 bc_no_transcript
+turns were low-mic-level fragments (rms 0-707), not STT failure.
+
+Document QA: every content question answered correctly from the
+report, including honest abstention-adjacent answers (figure colors:
+pages do not name the palette; purchase date: not in documents).
+Metadata path served title/page-count/toc in 3-45 ms end to end.
+Citation follow-up ("are you listening" -> page of author) worked.
+
+### Issues observed (ranked)
+1. t50: 112 s user->audio. A long GLM answer with repeated backchannel
+   interrupt cycles ended in bc_timeout; user-interrupted turn then
+   cancelled the TTS. Speech kept working; the turn just dragged.
+2. One stale GLM answer: after "Okay. Stop." (t28) a Figure-23
+   paragraph from an in-flight GLM context streamed at 21:28:33
+   before being interrupted. Harmless but the stop did not cancel
+   the already-generating response. Known interruption race.
+3. t09: one page_count metadata lookup took 2646 ms server-side
+   (cold sqlite open after idle); all others 3 ms. Non-recurring.
+4. GLM routed 33/50 turns (active_cloud_task lease) - content
+   follow-ups dominated the session, which is the lease working as
+   designed, though it keeps the ~2.4-3 s generation latency on the
+   path for most content questions.
+5. ASR garbles ("executive himself", "physics received") were
+   recovered by GLM context or retry; no false answers resulted.
+
+### Deepgram stability
+Two 1011 keepalive errors (21:19:13, 21:20:47) both auto-reconnected
+without losing a turn. The 20:37 connect-timeout incident did not
+recur after the 21:18 restart. No watchdog strikes during the eval.
