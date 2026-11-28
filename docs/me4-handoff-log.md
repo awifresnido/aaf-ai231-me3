@@ -790,3 +790,47 @@ systemctl --user restart me3-local-audio.service at 21:58. New run
 3. The pipeline-setup timeout (~60 s) blocks during Deepgram connect;
    with degraded WAN this guarantees a boot failure loop until the
    network recovers.
+
+## AI221 shadow retrieval comparison and parallel smoke tests
+
+The 42-page AI221 LightRAG build completed with 335 graph nodes and
+297 edges. It used GPT-4o mini for extraction after the previous hosted
+route hit rate limits and gateway errors, and text-embedding-3-small for
+1,536-dimensional vectors. The shadow runner retries transient transport
+and provider failures. BM25 still serves the live voice route.
+
+The six-question typed baseline returned all labeled pages in the top 10
+for each of BM25, LightRAG vector-only, and LightRAG graph plus vectors.
+Their nDCG@10 scores were 0.873, 0.749, and 0.752. Their median retrieval
+times were 17 ms, 967 ms, and 2,650 ms. See
+~/.local/share/me4-lightrag/ai221-full.LregAD/comparison.json in WSL.
+
+The new pi/me4_compare_retrieval.py runner supports those three controls
+plus BM25 with query rewrites and reciprocal rank fusion, BM25 with
+listwise reranking, and BM25 with both. It uses a separate query and
+gold-page manifest and logs ranks, Recall and nDCG at 1/5/10, all-evidence
+coverage, stage timings, and errors as JSON Lines. Use --jobs 1 for
+isolated latency and --jobs 2 for bounded parallel smoke tests.
+
+Two AI221 questions were tested with two configurations at a time:
+
+| Configuration | Physics equation rank / ms | Recommendations rank / ms |
+| --- | ---: | ---: |
+| BM25 | 1 / 16 | 1 / 13 |
+| BM25 + rewrites + fusion | 1 / 2,378 | 1 / 2,797 |
+| BM25 + reranking | 1 / 2,883 | 1 / 2,700 |
+| BM25 + rewrites + fusion + reranking | 1 / 3,618 | 1 / 4,133 |
+| LightRAG vector-only | 1 / 949 | 2 / 1,041 |
+| LightRAG graph + vectors | 1 / 3,920 | 2 / 2,686 |
+
+The physics equation is on report-08. Recommendations are on report-40
+in Section 8.4. Both LightRAG modes ranked the contents page report-03
+first for recommendations. All six included the source in their top five
+on both questions. These are concurrent retrieval smoke timings.
+Use repeated isolated runs for latency comparisons. Raw JSONL is in the
+WSL config-smoke.BSwCsY and config-smoke.aN3H6B directories under
+~/.local/share/me4-lightrag.
+
+The live voice service was switched back to ai221-enriched and verified
+active before these tests. The PDS collection remains indexed. No shadow
+configuration was put into the live spoken answer path.

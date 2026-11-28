@@ -2,8 +2,10 @@
 import argparse
 import asyncio
 import json
+from http.client import RemoteDisconnected
 import os
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from lightrag import LightRAG, QueryParam
@@ -23,19 +25,31 @@ async def proxy(endpoint, payload):
         )
         with urlopen(request, timeout=60) as response:
             return json.load(response)
-    return await asyncio.to_thread(read)
+    for attempt in range(4):
+        try:
+            return await asyncio.to_thread(read)
+        except HTTPError as error:
+            if error.code not in {429, 502, 503, 504} or attempt == 3:
+                raise
+            retry_after = error.headers.get("Retry-After", "")
+            error.close()
+            delay = min(30, int(retry_after)) if retry_after.isdecimal() else 2 ** (attempt + 1)
+        except (URLError, TimeoutError, RemoteDisconnected):
+            if attempt == 3:
+                raise
+            delay = 2 ** (attempt + 1)
+        await asyncio.sleep(delay)
 
 
 async def complete(prompt, system_prompt=None, history_messages=None, **kwargs):
     messages = [{"role": "system", "content": system_prompt}] if system_prompt else []
     messages.extend(history_messages or [])
     messages.append({"role": "user", "content": prompt})
-    response = await proxy("chat/completions", {
-        "model": os.environ["ME4_SHADOW_TEXT_MODEL"],
-        "messages": messages,
-        "reasoning": {"effort": "none"},
-        "temperature": 0,
-    })
+    model = os.environ["ME4_SHADOW_TEXT_MODEL"]
+    payload = {"model": model, "messages": messages, "temperature": 0}
+    if model.startswith("z-ai/"):
+        payload["reasoning"] = {"effort": "none"}
+    response = await proxy("chat/completions", payload)
     return response["choices"][0]["message"]["content"]
 
 
@@ -58,7 +72,7 @@ async def run(args):
         working_dir=str(args.workspace), llm_model_func=complete,
         llm_model_name=os.environ["ME4_SHADOW_TEXT_MODEL"],
         embedding_func=EmbeddingFunc(embedding_dim=1536, max_token_size=8191, func=embed),
-        llm_model_max_async=2, max_parallel_insert=1, entity_extract_max_gleaning=0,
+        llm_model_max_async=3, max_parallel_insert=3, entity_extract_max_gleaning=0,
     )
     await rag.initialize_storages()
     try:
