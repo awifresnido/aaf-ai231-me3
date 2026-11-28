@@ -351,3 +351,35 @@ content and the physical interruption are awaiting user confirmation.
     systemctl --user show me3-local-audio.service -p ActiveState -p ActiveEnterTimestamp
     grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(document_vad_start_deferred|route_document_answer|document_answer_ready|document_answer_cancelled)"' | tail -n 20
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | tail -n 20
+
+## 2026-11-28 — Labeled SQLite stage timings
+
+### 1. STATE SNAPSHOT
+Deployed 247b47b to the Pi adapter and shared document module. Hosted
+model and voice service were left running. Adapter restarted and health
+passed. The adapter traces BM25 as soon as it completes, before generation.
+Explicit API test labels use X-ME4-Test-Label. Microphone traces receive
+a voice- label based on their shared trace ID, which joins to run and turn
+in the voice log.
+
+### 2. DECISIONS & MEASUREMENTS
+Test labels and BM25 wall time:
+- sqlite-hosted-match, c296ebad77ce4de884e07bdbf5df8e44, 4.14 ms.
+- sqlite-warm-no-match-01, dff24207ffaf4bbcb67f77de3a2fd629, 3.15 ms.
+- sqlite-warm-no-match-02, c9a93b525c9a40b0828623c22c40b0c3, 2.81 ms.
+- sqlite-after-20s-idle, 94c2a80421014283a02eeb7848da7a3c, 4.59 ms.
+The idle request reached the BM25-completed event at 96.56 ms, so about
+92 ms occurred outside measured retrieval. The earlier 4.73 s SQLite
+spike was not reproduced. New fields measure path setup, connection,
+WAL, schema, query, close, and thread CPU. No query or answer text is logged.
+
+### 3. OPEN ITEMS
+1. Join the next three microphone probes by trace ID and compare SQLite
+   phase times, model first text, and playback. See pi/me4_adapter.py
+   (Handler._stream_answer) and pi/document_rag.py (search_documents).
+2. Reproduce a slow lookup before changing storage, WAL setup, or pooling.
+
+### 4. VERIFICATION COMMANDS
+    curl -fsS http://127.0.0.1:8000/health
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep '"event": "bm25_completed"' | tail -n 20
+    grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|document_answer_cancelled)"' | tail -n 20
