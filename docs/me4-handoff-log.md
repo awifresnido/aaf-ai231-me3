@@ -533,3 +533,34 @@ to end controls passed: 6:45 PM, Banaba, 20 minutes, and abstention.
     curl -fsS http://127.0.0.1:8000/health
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep 'four-table-fix' | tail -n 30
     grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep 'document_question_continued' | tail -n 10
+
+## 2026-11-28 — Latest four spoken question traces
+
+### 1. STATE SNAPSHOT
+Read-only investigation. No service or model changes. Latest four
+logical attempts appear in voice run f6d06b96e0, turns 33–39.
+
+### 2. DECISIONS & MEASUREMENTS
+Attempt 1, turns 33–34, fragmented then recovered, BM25 4.62 ms,
+generation 6.962 s, non-abstention with no schedule citation. A citation
+to operations could be valid for a check-in question; exact spoken
+wording and other citations are unavailable. Attempt 2, turn 35,
+completed in 0.965 s with 5.65 ms BM25 and abstained. Attempt 3, turns
+36–37, fragmented then recovered; all three synthetic departure markers
+present, cited schedule, BM25 4.56 ms, answer ready in 2.322 s.
+Attempt 4, turns 38–39, cancelled in 151 ms after a new user turn; no
+document continuation or completed answer observed. The preceding
+logged attempt at 16:20:11 also cited schedule. These records cannot
+establish the wording heard or assign a score to an abstention unless
+we know which question was asked.
+
+### 3. OPEN ITEMS
+1. Confirm question-to-attempt mapping and reported answers before
+   tuning. Compare exact-text baseline with each spoken result.
+2. Trace the cancellation successor conditions in
+   pi/orchestration.py::TwoBrainRouter.process_frame, especially when
+   a next user turn starts without an eligible document continuation.
+
+### 4. VERIFICATION COMMANDS
+    grep -a '"run":"f6d06b96e0"' ~/voice-agent/me3-local-audio.log | grep -E 'document_answer_ready|document_answer_cancelled|document_question_continued' | tail -n 20
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep -E 'voice-62f32a8dcb4a|voice-855780522553|voice-0e8f24dc67fd|voice-d2b7fe6e1516'
