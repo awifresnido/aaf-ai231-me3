@@ -124,3 +124,42 @@ On the Pi:
     tail -n 30 "$HOME/me4-rag-bench/me4-smoke-citations.log"
     systemctl --user is-active me3-local-audio.service
     ip route show 10.153.60.0/24
+
+## 2026-11-28 — Document route priority and latency trace
+
+### 1. STATE SNAPSHOT
+
+Timing instrumentation committed at e9d3ff1 and deployed to the Pi adapter
+and live router. The live router has the older active-cloud-task feature;
+the explicit ME4 document block was moved above that feature on the Pi.
+The other pre-existing live router differences were preserved. Adapter and
+voice service restarted, health passed, and the tun0 route was present.
+
+### 2. DECISIONS & MEASUREMENTS
+
+Earlier physical tests made four successful search_documents calls from
+the regular GLM route. The direct route was bypassed because the cloud
+task lease was checked first. The new adapter sends X-ME4-BM25-Ms and the
+router records first_delta_ms, elapsed_s and document_tts_enqueue without
+question text. Synthetic live helper probe returned the expected answer:
+2272.81 ms BM25, 14331.29 ms first delta, 14419.61 ms total. Six isolated
+SQLite lookups were 694.38 ms first, then 2.46–2.96 ms. The database is on
+/dev/sda2 ext4. The slow first lookup needs more samples to attribute.
+Most of the measured helper latency was after BM25 and before first delta.
+
+### 3. OPEN ITEMS
+
+1. Match the user's next spoken test to route_document_answer and compare
+   vad_stop, ASR, document_answer_ready, TTS enqueue and playback.
+2. Sample cold/warm SQLite and model timing on a representative bundle.
+   See pi/document_rag.py::database and search_documents.
+3. Evaluate local answer generation separately from BM25 and measure
+   contention before sharing Jetson inference with the voice path.
+
+### 4. VERIFICATION COMMANDS
+
+On the Pi:
+    curl -fsS http://127.0.0.1:8000/health
+    grep -nE 'route_document_answer|reason="active_cloud_task"' ~/voice-agent/orchestration.py
+    grep -a 'TURN_TIMING ' ~/voice-agent/me3-local-audio.log | grep -E '"event":"(route_document_answer|document_answer_ready|document_answer_error|document_tts_enqueue)"' | tail -n 12
+    findmnt -T ~/voice-agent-tools/documents.db -no SOURCE,FSTYPE
