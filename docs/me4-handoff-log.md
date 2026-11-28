@@ -467,3 +467,36 @@ after speech end. Log records actions and playback, not spoken wording.
 ### 4. VERIFICATION COMMANDS
     grep -a '"run":"f6d06b96e0"' ~/voice-agent/me3-local-audio.log | grep -E 'document_question_continued|document_answer_ready|route_tool'
     grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep -E 'voice-59ce421cd8c4|voice-daa7480448f5'
+
+## 2026-11-28 — Ferry answer accuracy and narrow speech correction
+
+### 1. STATE SNAPSHOT
+Pi adapter runs 3e2d3ac with rehearsal diagnostics 5a9c932 enabled only
+for the synthetic comparison collection. Hosted GLM and the voice bot
+were unchanged. Only the adapter restarted. The speech-only repair can
+normalize a ferry homophone when a distinctive name and ferry evidence
+occur in the same retrieved page. Benchmark requests keep the original
+question. The rehearsal logs record booleans and source flags only.
+
+### 2. DECISIONS & MEASUREMENTS
+The user heard “I don't know” on repeated microphone attempts. Exact
+text e2e and gold controls returned 6:45 PM and cited schedule. Voice
+trace voice-6ddfd4832bd3 showed Tamarind and departure present, ferry
+absent, and an abstention. The exact misrecognized word is unknown.
+A synthetic fairy substitution reproduced the failure; omitting ferry
+entirely did not. Broad prompt 363c8b2 answered the homophone but gave
+an adult fare for the unsupported child-fare question. Tighter prompt
+d5fd9af abstained correctly but lost the homophone. Both prompts were
+superseded. Live narrow repair passed voice-homophone-narrow (6:45 PM)
+and abstained on voice-child-fare-narrow, voice-wrong-date-narrow and
+voice-unknown-name-narrow.
+
+### 3. OPEN ITEMS
+1. Verify actual spoken answer and check whether the live trace hits
+   speech_homophone_corrected. See pi/me4_adapter.py::normalize_spoken_question.
+2. Consider ASR term hints or a larger pronunciation-aware approach
+   using more representative terms after testing accuracy.
+
+### 4. VERIFICATION COMMANDS
+    curl -fsS http://127.0.0.1:8000/health
+    grep '^ME4_TRACE ' ~/me4-rag-bench/me4-adapter.log | grep -E 'rehearsal_input_check|rehearsal_answer_check|speech_homophone_corrected' | tail -n 20
