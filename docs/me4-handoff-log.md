@@ -1036,3 +1036,42 @@ to the AI221 setup, and vice versa.
 3. Web citation failure: the MODEL:online route returns annotations with
    content; verify W-ids survive response formatting (the known failure
    stage is response formatting, not lookup).
+
+## 2026-11-29 15:00 — Non-RAG smoothness regression diagnosed (vs Nov 14 baseline)
+
+### Symptoms
+Bot replies feel less smooth than Nov 14 testing. Fast-route turns
+(control_lights etc.) total 2.1-2.2 s today vs 0.13-0.14 s on Nov 14.
+
+### Root cause: storage write stalls blocking the event loop
+The Pi's root device (/dev/sda2, "Storage Media", 57.7 G) shows wildly
+variable fsync latency today: bare `sync` took 28.8 s this morning,
+3.8-14 s at 15:00 (healthy card: <0.1 s). Measured per-turn:
+- classifier->route_tool gap on fast turns: Nov 14 p50=24 ms
+  (82% of turns under 500 ms). Nov 29 p50=3.7 s (16% under 500 ms),
+  max 18.1 s.
+- The gap sits inside _execute_tool between the classifier result and
+  the MCP call, i.e. the synchronous SQLite turn-memory commit
+  (_tm_log -> turns table, synchronous=FULL) blocks the event loop
+  while the device stalls. Reproduced directly: one INSERT+commit took
+  1105 ms on the same DB.
+- Deepgram TTFB is similar both days (Nov 14 p50 0.61 s / p90 1.25 s;
+  Nov 29 p50 0.73 s / p90 1.96 s) — STT is NOT the cause.
+- Additional STT instability today: two bc_no_transcript turns (4.6 s
+  waits, zero interim frames, loud mic) and one asr_transcript arriving
+  5.5 s after speech end. Same half-open-WS mode as last night;
+  service restart fixed it (new run 7ff6c07a3e).
+
+### Turn breakdown today (fast route)
+vad_stop -> transcript ~0.2-0.7 s, classifier 0.11 s, mcp 0.02-0.03 s,
+TTS first audio 0.25-0.5 s — but +0.5-18 s of event-loop stall on the
+SQLite commit, which is why replies sound sluggish and sometimes
+overlapping.
+
+### Fix options (ranked)
+1. Make turn-memory writes non-blocking: queue rows, flush from a
+   background thread (or WAL + synchronous=NORMAL). Smallest change,
+   removes the stall from the hot path entirely.
+2. Move voice-agent-tools/memory.db (and pilot.db) off the stalling
+   device (USB SSD or tmpfs + periodic flush).
+3. Replace the storage if stalls persist after (1).
