@@ -949,3 +949,48 @@ reranking is revisited.
 ### Verification
     grep -a rerank_ms ~/me4-ai221-pilot.qn5sot/pilot-adapter.log | tail -5
     curl -sS http://127.0.0.1:8012/retrieve -H 'Content-Type: application/json' -d '{"collection":"ai221-enriched","question":"What does Figure 2 on page 8 show?","k":10}'
+
+## 2026-11-29 — Rec #2+#3: figure recall + deterministic table comparison
+
+### Setup
+pi/document_rag.py gained figure_evidence_pages() (gated ME4_FIGURE_RECALL=1):
+when the question names "figure/table N", it scans the collection for the
+exact caption prefix ("Figure 2.") and returns those pages; the adapter
+prepends them to the BM25 evidence so the right PNG attaches.
+pi/me4_adapter.py gained deterministic_comparison(): when the question is a
+superlative (cheapest/highest/...) and the evidence holds exactly one
+markdown table, the row is resolved by parsing the table directly
+(column matched against question words, else the last all-numeric column;
+min/max per direction) instead of trusting the model. Both deployed to the
+isolated 8012 adapter only. First attempt had a group-index bug
+(match.group(2) on a one-capture regex) that crashed a20 with IndexError;
+fixed with named groups kind/num.
+
+### Root-cause finding for f02 (measured)
+The "cheapest" failure is GLM nondeterminism, not evidence order: identical
+gold prompts answered "Banaba, PHP 160" 2/5 and "I don't know" 3/5 across
+repeats, in BOTH evidence orders. Rerank made it 0/5. Hence the
+deterministic table resolver.
+
+### Results (same 24-case battery, rerun twice)
+- a20 Figure 2: FIXED - cites report-08, correct description, 2.7-5.3 s
+  with image attached. Was Figure 14/report-18.
+- f02 cheapest: FIXED and stable - 5/5 "Banaba, PHP 160" in 9 ms
+  (deterministic path, no model call). f07 still correct, f05 child fare
+  still abstains correctly (no superlative keyword -> model path).
+- No regressions: a01-a04, a11-a16, a21, a22, a30-a32, f03/f04/f06 all
+  unchanged. a10 physics-eq stays rank-limited (report-08 not in BM25
+  top-5; the equation wording matched rerank only).
+- a05 title follow-up still wrong ("35. report-35") - generation stage,
+  ambiguous question, unchanged by design this round.
+
+### State
+8012 adapter env now: ME4_FIGURE_RECALL=1, ME4_BM25_RERANK removed
+(unset), everything else per baseline. Live 8000 voice path untouched.
+Commit follows. Open: propagate both fixes to the live voice adapter
+after a spoken pass; one-adapter cutover still pending.
+
+### Verification
+    curl -sS http://127.0.0.1:8012/retrieve -H 'Content-Type: application/json' -d '{"collection":"ai221-enriched","question":"What does Figure 2 on page 8 show?","k":5}'
+    grep -a "deterministic_comparison\|figure_recall_completed" ~/me4-ai221-pilot.qn5sot/pilot-adapter.log | tail -5
+    python3 /home/aldlinux/.hermes/projects/me3/docs/me4-eval/answer_battery.py

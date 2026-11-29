@@ -289,6 +289,38 @@ def find_document_title(collection, question):
     return None
 
 
+FIGURE_QUERY = re.compile(r"\b(?P<kind>figure|table|fig\.?)\s+(?P<num>\d+)", re.IGNORECASE)
+
+
+def figure_evidence_pages(collection, question, timing=None):
+    """Pages whose markdown names the figure/table asked about (ME4_FIGURE_RECALL).
+
+    BM25 ranks pages by term frequency, so a page containing "Figure 2." can
+    sit outside the top-10 for a figure question. When the question names a
+    figure or table, scan the collection for the exact caption prefix and
+    return those pages so the answer path can promote them into evidence.
+    """
+    started = perf_counter()
+    match = FIGURE_QUERY.search(question)
+    if not match or os.getenv("ME4_FIGURE_RECALL") != "1":
+        return []
+    needle = re.compile(
+        rf"\b{match.group('kind')}\.?\s+{match.group('num')}\s*[\.:]", re.IGNORECASE)
+    with closing(database(timing)) as db:
+        rows = db.execute(
+            """SELECT page_id, markdown, image_path FROM document_pages
+               WHERE collection = ? AND document_pages MATCH ?""",
+            (collection, f'"{match.group('kind')}" OR "{match.group('num')}"'),
+        ).fetchall()
+    pages = [
+        dict(page_id=page, markdown=text, image_path=image)
+        for page, text, image in rows if needle.search(text or "")
+    ]
+    if timing is not None:
+        timing["figure_recall_ms"] = round((perf_counter() - started) * 1000, 2)
+    return pages
+
+
 def search_documents(collection, question, k=10, *, timing=None):
     started = perf_counter()
     cpu_started = thread_time()

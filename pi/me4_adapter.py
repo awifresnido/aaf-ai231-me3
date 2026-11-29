@@ -12,7 +12,8 @@ import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from document_rag import find_document_metadata_answer, find_document_title, ingest, search_documents
+from document_rag import (figure_evidence_pages, find_document_metadata_answer,
+                          find_document_title, ingest, search_documents)
 
 NAME = "me4-pi-bm25-glm"
 VERSION = "0.2"
@@ -116,6 +117,54 @@ def rerank_pages(question, pages):
         return None
 
 
+SUPERLATIVE_QUERY = re.compile(
+    r"\b(?P<dir>cheapest|most expensive|lowest|highest|earliest|latest)\b", re.IGNORECASE)
+DIRECTION = {"cheapest": "min", "lowest": "min", "earliest": "min",
+             "most expensive": "max", "highest": "max", "latest": "max"}
+VALUE_RE = re.compile(r"(?P<num>\d+(?:\.\d+)?)")
+
+
+def deterministic_comparison(question, pages):
+    """Answer a superlative question from a markdown table without the model.
+
+    GLM 4.7 Flash answered the ferry cheapest-fare question unstably (measured
+    2/5 gold, 0/5 e2e). When the question asks a superlative and the evidence
+    holds exactly one markdown table, resolve it directly: pick the column the
+    question implies, take the min/max row, and return "Row, value".
+    Returns (answer_text, source_page_id) or None to fall back to the model.
+    """
+    direction = DIRECTION.get(SUPERLATIVE_QUERY.search(question).group("dir").lower())
+    tables = []
+    for page in pages:
+        rows = [line for line in (page.get("markdown") or "").splitlines()
+                if line.strip().startswith("|")]
+        if len(rows) >= 3:
+            tables.append((page, rows))
+    if len(tables) != 1:
+        return None
+    page, rows = tables[0]
+    header = [cell.strip().lower() for cell in rows[0].strip("|").split("|")]
+    data = [line.strip().strip("|").split("|") for line in rows[2:]]
+    if not data:
+        return None
+    # Column preference: the question's noun (fare/time/etc.) if present, else
+    # the last column with a numeric value in every row (fare columns sit last).
+    question_words = set(re.findall(r"[a-z]+", question.lower()))
+    numeric_cols = [
+        i for i in range(len(header))
+        if all(VALUE_RE.search(cell) for cells in data if (cell := cells[i].strip()))
+    ]
+    if not numeric_cols:
+        return None
+    chosen = next((i for i in numeric_cols
+                   if any(word in header[i] for word in question_words)), numeric_cols[-1])
+    def key(row):
+        match = VALUE_RE.search(row[chosen])
+        return float(match["num"]) if match else float("inf")
+    best = (min if direction == "min" else max)(data, key=key)
+    return f"{best[0].strip()}, {best[chosen].strip()}", page["page_id"]
+
+
 def normalize_spoken_question(question, evidence):
     """Repair a ferry homophone only for a named item in ferry evidence."""
     if not re.search(r"\b(?:depart(?:s|ure)?|leave(?:s)?|arriv(?:e|es|al))\b", question, re.I):
@@ -190,6 +239,13 @@ def answer(req, timing, trace, *, speech_input=False):
         pages = search_documents(req["collection"], question, k, timing=sqlite_timing)
         timing["bm25_ms"] = round((time.perf_counter() - started) * 1000, 2)
         trace("bm25_completed", pages=len(pages), **timing, **sqlite_timing)
+        figure_pages = figure_evidence_pages(req["collection"], question, timing)
+        if figure_pages:
+            trace("figure_recall_completed",
+                  pages=len([p for p in figure_pages if p["page_id"] not in {q["page_id"] for q in pages}]))
+            known = {p["page_id"] for p in pages}
+            figure_pages = [p for p in figure_pages if p["page_id"] not in known]
+            pages = figure_pages + pages[:max(0, 5 - len(figure_pages))]
         if k > 5 and len(pages) > 1:
             rerank_started = time.perf_counter()
             order = rerank_pages(question, pages)
@@ -236,6 +292,12 @@ def answer(req, timing, trace, *, speech_input=False):
         if corrected:
             trace("speech_homophone_corrected", rule="named_ferry")
     if re.search(r"\b(?:cheapest|most expensive|lowest|highest|earliest|latest)\b", question, re.I):
+        resolved = deterministic_comparison(question, pages)
+        if resolved:
+            answer_text, source_page = resolved
+            trace("deterministic_comparison", page_selected=True)
+            yield answer_text
+            return [source_page]
         system += (
             " For comparisons, compare every eligible row using the requested column."
             " Return the selected row name and value. Do not substitute a value from"
