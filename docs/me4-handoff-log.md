@@ -1274,3 +1274,13 @@ pending a service restart at the operator's convenience - the running
 process still has the old BACKCHANNEL_NO_TRANSCRIPT_S default of 5 s
 for the bail deadline; the vad_stop_secs 0.5 change IS live since the
 service was restarted after the env was updated).
+
+### Correction (16:55): BOTH changes are live
+The running voice process has both VAD_STOP_SECS=0.5 AND
+BACKCHANNEL_NO_TRANSCRIPT_S=8 (bail deadline raised 5 s -> 8 s). The
+service restart at 16:46 picked up both; the earlier "pending restart"
+note was wrong. All three battery-driven fixes are now live:
+1. STT no-frames auto-reconnect (STT_RECONNECT_NO_TX=1, code default)
+2. vad_stop_secs 0.5 (observation 1: filler cut off speech during pauses)
+3. BACKCHANNEL_NO_TRANSCRIPT_S 8 (observation 2: premature apologies)
+No further restarts needed.
