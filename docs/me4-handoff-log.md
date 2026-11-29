@@ -1167,3 +1167,11 @@ SHARC-pool subnet again — default route is via 192.168.100.83 wlan0,
 not eth0). This is the known WAN instability; fixes are tracked
 separately (pin default route to eth0). Test turns were still
 processed between flaps.
+
+### Verification of the no-frames fix (15:38)
+backchannel.py + bot.py parse clean. force_reconnect() exists,
+stt_service is wired into the backchannel, streak logic present
+(6 references), service active. Live: when a loud turn produces zero
+frames, the bot now apologizes ("I didn't catch that") AND immediately
+reconnects the Deepgram stream — the next utterance is captured by a
+fresh connection instead of failing into the 45 s watchdog window.
