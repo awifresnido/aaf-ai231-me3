@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ME4 Phase A — AI221 Document QA Pilot Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: #020617;
+      min-height: 100vh;
+      padding: 2rem;
+      color: white;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .header { margin-bottom: 2rem; }
+    .header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .pulse-dot { width: 12px; height: 12px; background: #22d3ee; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; }
+    .subtitle { color: #94a3b8; font-size: 0.875rem; margin-left: 1.75rem; }
+    .diagram-container {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 1rem;
+      border: 1px solid #1e293b;
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .card { background: rgba(15, 23, 42, 0.5); border-radius: 0.75rem; border: 1px solid #1e293b; padding: 1.25rem; }
+    .card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .card-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .card-dot.cyan { background: #22d3ee; }
+    .card-dot.emerald { background: #34d399; }
+    .card-dot.rose { background: #fb7185; }
+    .card h3 { font-size: 0.875rem; font-weight: 600; }
+    .card ul { list-style: none; color: #94a3b8; font-size: 0.75rem; }
+    .card li { margin-bottom: 0.375rem; line-height: 1.35; }
+    .footer { text-align: center; margin-top: 1.5rem; color: #475569; font-size: 0.75rem; }
+      .retrieval-overview { margin-bottom: 2rem; }
+    .retrieval-overview h2, .snapshot-heading { font-size: 1.2rem; margin-bottom: .75rem; }
+    .retrieval-overview h3 { font-size: 1rem; }
+    .retrieval-overview p, .memory-lane li { font-size: .87rem; line-height: 1.65; }
+    .retrieval-overview p { margin-top: .5rem; color: #cbd5e1; }
+    .memory-input, .memory-lane { background: #0f172a; border: 1px solid #334155; border-radius: .75rem; padding: 1rem; }
+    .memory-input { margin-top: 1rem; }
+    .memory-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .memory-lane { border-top: 3px solid #22d3ee; }
+    .memory-lane.graph { border-top-color: #a78bfa; }
+    .memory-lane ul { list-style: none; margin-top: .75rem; }
+    .memory-lane li { border-top: 1px solid #334155; padding: .6rem 0; }
+    .memory-lane li span { display: block; color: #cbd5e1; }
+    .memory-lane code { font-weight: 700; color: #a5f3fc; overflow-wrap: anywhere; }
+    .graph code { color: #ddd6fe; }
+    .retrieval-overview .memory-source { color: #94a3b8; font-size: .75rem; }
+    @media (max-width: 720px) { .memory-lanes { grid-template-columns: 1fr; } }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-row">
+        <div class="pulse-dot"></div>
+        <h1>ME4 Phase A — AI221 Document QA Pilot</h1>
+      </div>
+      <p class="subtitle">Unstructured / Poppler ingestion → BM25 + page-image retrieval → hosted vision generation (isolated :8012 pilot)</p>
+    </div>
+
+    <!-- Main Diagram -->
+    <section class="retrieval-overview" aria-labelledby="retrieval-heading">
+      <h2 id="retrieval-heading">Memory layer · six retrieval configurations</h2>
+      <p class="memory-summary">Four BM25 configurations share one SQLite index. Two LightRAG modes share one shadow index. The latest repository handoff records live voice using BM25 with <code>ai221-enriched</code> on <code>:8012</code>.</p>
+      <div class="memory-input">
+        <strong>AI221 PDF and graphical abstract → page Markdown with stable page IDs</strong>
+        <p>Unstructured produced the 42-page <code>ai221-enriched</code> collection. Poppler produced the separate <code>ai221-pilot</code> control collection.</p>
+      </div>
+      <div class="memory-lanes">
+        <section class="memory-lane lexical">
+          <h3>SQLite FTS5 / BM25</h3>
+          <p><b>Ingest.</b> Store page Markdown and artifact references in <code>pilot.db</code>. The adapter searches a selected collection via <code>/retrieve</code>. All four configurations reuse that index.</p>
+          <ul>
+            <li><code>bm25</code><span>Original question → BM25 → ranked page IDs.</span></li>
+            <li><code>bm25_multi_rrf</code><span>Original question + up to two rewrites → concurrent BM25 searches → reciprocal rank fusion (RRF).</span></li>
+            <li><code>bm25_rerank</code><span>Original question → BM25 → model reranks candidate page excerpts against the question.</span></li>
+            <li><code>bm25_multi_rrf_rerank</code><span>Concurrent BM25 searches over original + rewrites → RRF → model reranks the fused candidates.</span></li>
+          </ul>
+        </section>
+        <section class="memory-lane graph">
+          <h3>LightRAG shadow index</h3>
+          <p><b>Ingest.</b> Insert the Markdown page pack into one LightRAG workspace. Each filename stem becomes the document ID and source reference. LightRAG builds chunk embeddings and extracts entities and relationships into a graph.</p>
+          <ul>
+            <li><code>naive</code><span>Question → vector chunk search → deduplicate results by source page ID.</span></li>
+            <li><code>mix</code><span>Question → graph and vector retrieval → deduplicate results by source page ID.</span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="memory-input">
+        <h3>When they run in parallel</h3>
+        <p><b>Benchmark.</b> Each labeled question goes to the selected configurations and gets a separate ranked result for each. <code>--jobs 1</code> runs one configuration at a time by default. <code>--jobs 2</code> ran up to two at once in the recorded smoke test. The runner waits for the current question before starting the next. Rewrite configurations also run their BM25 searches concurrently within a single configuration.</p>
+        <p><b>Live voice.</b> The documented voice route uses the adapter’s BM25 answer path, with a title-metadata shortcut for explicit title questions. The benchmark scores ranked page IDs independently. Page PNGs are fetched separately for pilot vision generation after retrieval.</p>
+      </div>
+      <p class="memory-source">Source checkout <code>14704e5</code> · <code>pi/me4_compare_retrieval.py</code> · <code>pi/me4_lightrag_shadow.py</code> · <code>docs/me4-handoff-log.md</code></p>
+    </section>
+    <h2 class="snapshot-heading">Original Phase A pilot · historical deployment snapshot</h2>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1240 960">
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+          </marker>
+          <marker id="arrowhead-rose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fb7185" />
+          </marker>
+          <marker id="arrowhead-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#22d3ee" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <!-- Background Grid -->
+        <rect width="100%" height="100%" fill="url(#grid)" />
+
+        <!-- ================= ARROWS (drawn first, behind boxes) ================= -->
+
+        <!-- ① source -> partitioner -->
+        <line x1="540" y1="128" x2="540" y2="158" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="552" y="148" fill="#94a3b8" font-size="8">① partition</text>
+
+        <!-- ② partitioner -> pilot.db -->
+        <line x1="540" y1="224" x2="540" y2="278" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="552" y="256" fill="#94a3b8" font-size="8">② page markdown</text>
+
+        <!-- ③ partitioner -> Orin NVMe (page PNGs) -->
+        <path d="M 445 192 L 290 192 L 290 478" fill="none" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="310" y="186" fill="#fbbf24" font-size="8">③ page PNGs → artifact IDs (SHA-256)</text>
+
+        <!-- NVMe -> artifact service (local read) -->
+        <line x1="215" y1="520" x2="199" y2="520" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+        <!-- ④ typed client -> 8012 -->
+        <line x1="770" y1="640" x2="770" y2="532" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="780" y="596" fill="#94a3b8" font-size="8">④ typed question</text>
+        <text x="780" y="608" fill="#94a3b8" font-size="7">X-ME4-Trace-ID</text>
+
+        <!-- voice bot -> 8000 (live, rose = kept on production) -->
+        <line x1="540" y1="640" x2="540" y2="512" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5,5" marker-end="url(#arrowhead-rose)"/>
+        <text x="550" y="590" fill="#fb7185" font-size="8">spoken question</text>
+        <text x="550" y="602" fill="#fb7185" font-size="7">live voice svc — NOT switched to :8012</text>
+
+        <!-- ⑤ 8012 -> pilot.db (BM25 top-5) -->
+        <path d="M 700 420 L 700 384 L 540 384 L 540 346" fill="none" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="612" y="376" fill="#a78bfa" font-size="8">⑤ BM25 top-5</text>
+
+        <!-- ⑥ 8012 -> artifact service (fetch top-2 PNGs) -->
+        <path d="M 680 460 L 197 460 L 197 478" fill="none" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="360" y="452" fill="#fbbf24" font-size="8">⑥ fetch top-2 page PNGs (Bearer pilot-token · timeout 10 s)</text>
+
+        <!-- ⑦ 8012 -> token proxy -->
+        <line x1="860" y1="460" x2="888" y2="460" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="868" y="450" fill="#fb923c" font-size="7">⑦ vision req</text>
+
+        <!-- token proxy <-> OpenRouter -->
+        <line x1="980" y1="460" x2="1018" y2="460" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <line x1="1018" y1="490" x2="982" y2="490" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrowhead)"/>
+        <text x="984" y="508" fill="#94a3b8" font-size="7">⑧ SSE deltas + citations</text>
+
+        <!-- ================= REGION BOUNDARIES ================= -->
+
+        <!-- Pi region -->
+        <rect x="420" y="50" width="580" height="770" rx="12" fill="rgba(34, 211, 238, 0.03)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
+        <text x="434" y="70" fill="#22d3ee" font-size="10" font-weight="600">RASPBERRY PI 4 — 192.168.5.12 · voice agent host (tmux)</text>
+
+        <!-- Orin region -->
+        <rect x="20" y="420" width="360" height="380" rx="12" fill="rgba(251, 191, 36, 0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
+        <text x="34" y="440" fill="#fbbf24" font-size="10" font-weight="600">JETSON ORIN 8GB — 192.168.5.11 · read-only evidence store</text>
+
+        <!-- ================= COMPONENTS (opaque bg + styled fill) ================= -->
+
+        <!-- Source document -->
+        <rect x="445" y="84" width="190" height="44" rx="6" fill="#0f172a"/>
+        <rect x="445" y="84" width="190" height="44" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="540" y="102" fill="white" font-size="11" font-weight="600" text-anchor="middle">AI221 Report PDF</text>
+        <text x="540" y="118" fill="#94a3b8" font-size="8" text-anchor="middle">42 pages + graphical abstract</text>
+
+        <!-- Partitioner -->
+        <rect x="445" y="160" width="190" height="64" rx="6" fill="#0f172a"/>
+        <rect x="445" y="160" width="190" height="64" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="540" y="178" fill="white" font-size="11" font-weight="600" text-anchor="middle">me4_partition_pdf</text>
+        <text x="540" y="194" fill="#94a3b8" font-size="8" text-anchor="middle">Unstructured → ai221-enriched</text>
+        <text x="540" y="207" fill="#94a3b8" font-size="8" text-anchor="middle">Poppler → ai221-pilot (control)</text>
+
+        <!-- pilot.db -->
+        <rect x="445" y="280" width="190" height="64" rx="6" fill="#0f172a"/>
+        <rect x="445" y="280" width="190" height="64" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="540" y="298" fill="white" font-size="11" font-weight="600" text-anchor="middle">pilot.db</text>
+        <text x="540" y="314" fill="#94a3b8" font-size="8" text-anchor="middle">SQLite + FTS5 · document_pages</text>
+        <text x="540" y="327" fill="#94a3b8" font-size="8" text-anchor="middle">collections: enriched · pilot (42 ea)</text>
+
+        <!-- Production adapter 8000 -->
+        <rect x="445" y="420" width="180" height="90" rx="6" fill="#0f172a"/>
+        <rect x="445" y="420" width="180" height="90" rx="6" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+        <text x="535" y="438" fill="white" font-size="11" font-weight="600" text-anchor="middle">Production adapter :8000</text>
+        <text x="535" y="454" fill="#94a3b8" font-size="8" text-anchor="middle">tmux me4-adapter · v0.2 text-only</text>
+        <text x="535" y="468" fill="#94a3b8" font-size="8" text-anchor="middle">documents.db · voice_model_comparison</text>
+        <text x="535" y="481" fill="#94a3b8" font-size="8" text-anchor="middle">(2 ferry rehearsal pages)</text>
+        <text x="535" y="498" fill="#fb7185" font-size="7" text-anchor="middle">no vision block — kept in place by design</text>
+
+        <!-- Isolated A adapter 8012 -->
+        <rect x="680" y="420" width="180" height="110" rx="6" fill="#0f172a"/>
+        <rect x="680" y="420" width="180" height="110" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="2"/>
+        <text x="770" y="438" fill="white" font-size="11" font-weight="600" text-anchor="middle">Isolated A adapter :8012</text>
+        <text x="770" y="454" fill="#94a3b8" font-size="8" text-anchor="middle">tmux me4-ai221-adapter · pilot.db</text>
+        <text x="770" y="468" fill="#94a3b8" font-size="8" text-anchor="middle">/health · /ingest · /retrieve (k=10)</text>
+        <text x="770" y="481" fill="#94a3b8" font-size="8" text-anchor="middle">/answer e2e | gold | web · SSE</text>
+        <text x="770" y="498" fill="#34d399" font-size="7" text-anchor="middle">top-5 text + top-2 page PNGs per e2e answer</text>
+        <text x="770" y="511" fill="#34d399" font-size="7" text-anchor="middle">→ short answer + Sources: page IDs</text>
+
+        <!-- Token proxy -->
+        <rect x="890" y="430" width="90" height="90" rx="6" fill="#0f172a"/>
+        <rect x="890" y="430" width="90" height="90" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="935" y="450" fill="white" font-size="10" font-weight="600" text-anchor="middle">Token proxy</text>
+        <text x="935" y="464" fill="#94a3b8" font-size="8" text-anchor="middle">:8790</text>
+        <text x="935" y="478" fill="#94a3b8" font-size="7" text-anchor="middle">me4-voice-proxy</text>
+        <text x="935" y="492" fill="#94a3b8" font-size="7" text-anchor="middle">OpenAI-compatible</text>
+        <text x="935" y="506" fill="#fb923c" font-size="7" text-anchor="middle">cost measured</text>
+
+        <!-- Voice bot -->
+        <rect x="445" y="640" width="190" height="110" rx="6" fill="#0f172a"/>
+        <rect x="445" y="640" width="190" height="110" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="540" y="660" fill="white" font-size="12" font-weight="600" text-anchor="middle">Voice bot (Pipecat)</text>
+        <text x="540" y="678" fill="#94a3b8" font-size="8" text-anchor="middle">Deepgram STT · Silero VAD</text>
+        <text x="540" y="691" fill="#94a3b8" font-size="8" text-anchor="middle">Laya v2 router (Jetson :8083)</text>
+        <text x="540" y="704" fill="#94a3b8" font-size="8" text-anchor="middle">orchestration.py · doc turns</text>
+        <text x="540" y="717" fill="#94a3b8" font-size="8" text-anchor="middle">MCP search_documents</text>
+        <text x="540" y="736" fill="#22d3ee" font-size="7" text-anchor="middle">→ POST 127.0.0.1:8000/answer</text>
+
+        <!-- Typed clients -->
+        <rect x="680" y="640" width="180" height="80" rx="6" fill="#0f172a"/>
+        <rect x="680" y="640" width="180" height="80" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="770" y="660" fill="white" font-size="11" font-weight="600" text-anchor="middle">Typed clients</text>
+        <text x="770" y="676" fill="#94a3b8" font-size="8" text-anchor="middle">curl / crb e2e tests</text>
+        <text x="770" y="690" fill="#94a3b8" font-size="8" text-anchor="middle">ME4_TRACE spans → pilot log</text>
+        <text x="770" y="708" fill="#94a3b8" font-size="7" text-anchor="middle">← streamed answer + cited page IDs</text>
+
+        <!-- LightRAG shadow -->
+        <rect x="890" y="640" width="90" height="80" rx="6" fill="#0f172a"/>
+        <rect x="890" y="640" width="90" height="80" rx="6" fill="rgba(30, 41, 59, 0.3)" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="935" y="662" fill="white" font-size="10" font-weight="600" text-anchor="middle">LightRAG</text>
+        <text x="935" y="678" fill="#94a3b8" font-size="7" text-anchor="middle">shadow mode</text>
+        <text x="935" y="691" fill="#94a3b8" font-size="7" text-anchor="middle">off answer path</text>
+        <text x="935" y="708" fill="#64748b" font-size="7" text-anchor="middle">BM25 closeout preserved</text>
+
+        <!-- ================= ORIN INTERNALS ================= -->
+
+        <!-- Artifact service -->
+        <rect x="45" y="480" width="150" height="90" rx="6" fill="#0f172a"/>
+        <rect x="45" y="480" width="150" height="90" rx="6" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="120" y="498" fill="white" font-size="10" font-weight="600" text-anchor="middle">Artifact service :8765</text>
+        <text x="120" y="514" fill="#94a3b8" font-size="7" text-anchor="middle">tmux me4-ai221-artifacts</text>
+        <text x="120" y="528" fill="#94a3b8" font-size="7" text-anchor="middle">GET /&lt;sha256&gt;.png</text>
+        <text x="120" y="541" fill="#94a3b8" font-size="7" text-anchor="middle">Bearer pilot-token</text>
+        <text x="120" y="558" fill="#fbbf24" font-size="7" text-anchor="middle">serves original page PNGs</text>
+
+        <!-- NVMe evidence store -->
+        <rect x="215" y="480" width="150" height="90" rx="6" fill="#0f172a"/>
+        <rect x="215" y="480" width="150" height="90" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="290" y="498" fill="white" font-size="10" font-weight="600" text-anchor="middle">NVMe evidence store</text>
+        <text x="290" y="514" fill="#94a3b8" font-size="7" text-anchor="middle">~/me4-evidence/ai221-pilot.I86L9L</text>
+        <text x="290" y="528" fill="#94a3b8" font-size="7" text-anchor="middle">42 page PNGs</text>
+        <text x="290" y="541" fill="#94a3b8" font-size="7" text-anchor="middle">Unstructured table/figure crops</text>
+        <text x="290" y="558" fill="#a78bfa" font-size="7" text-anchor="middle">addressed by artifact ID</text>
+
+        <!-- ================= EXTERNAL ================= -->
+
+        <!-- OpenRouter -->
+        <rect x="1020" y="430" width="200" height="100" rx="6" fill="#0f172a"/>
+        <rect x="1020" y="430" width="200" height="100" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="1120" y="452" fill="white" font-size="11" font-weight="600" text-anchor="middle">OpenRouter (hosted)</text>
+        <text x="1120" y="470" fill="#94a3b8" font-size="8" text-anchor="middle">google/gemini-2.5-flash-lite</text>
+        <text x="1120" y="484" fill="#94a3b8" font-size="8" text-anchor="middle">z-ai/glm-4.7-flash (text fallback)</text>
+        <text x="1120" y="502" fill="#94a3b8" font-size="7" text-anchor="middle">AI221 text + selected images approved</text>
+        <text x="1120" y="514" fill="#94a3b8" font-size="7" text-anchor="middle">for this pilot · Pi token proxy route</text>
+
+        <!-- Root-cause callout -->
+        <rect x="1020" y="560" width="200" height="170" rx="8" fill="rgba(136, 19, 55, 0.25)" stroke="#fb7185" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="1032" y="580" fill="#fb7185" font-size="9" font-weight="600">TITLE-Q ROOT CAUSE</text>
+        <text x="1032" y="598" fill="#94a3b8" font-size="7">• answer stage fails first:</text>
+        <text x="1040" y="610" fill="#94a3b8" font-size="7">BM25 OR-query ranks</text>
+        <text x="1040" y="622" fill="#94a3b8" font-size="7">report-01 #36 of 38</text>
+        <text x="1032" y="640" fill="#94a3b8" font-size="7">• top-5 e2e context misses it</text>
+        <text x="1040" y="652" fill="#94a3b8" font-size="7">→ "I don't know" (repro'd)</text>
+        <text x="1032" y="670" fill="#94a3b8" font-size="7">• title text IS indexed fine</text>
+        <text x="1040" y="682" fill="#94a3b8" font-size="7">(both Unstructured + Poppler)</text>
+        <text x="1032" y="700" fill="#94a3b8" font-size="7">• vision control (report-01 PNG)</text>
+        <text x="1040" y="712" fill="#94a3b8" font-size="7">returns exact title, cites</text>
+        <text x="1040" y="724" fill="#94a3b8" font-size="7">report-01 + abstract-1 · 2.2 s</text>
+
+        <!-- ================= LEGEND (outside all boundaries) ================= -->
+        <text x="440" y="846" fill="white" font-size="10" font-weight="600">Legend</text>
+
+        <rect x="440" y="858" width="16" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+        <text x="462" y="866" fill="#94a3b8" font-size="8">Voice / user-facing</text>
+
+        <rect x="440" y="876" width="16" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+        <text x="462" y="884" fill="#94a3b8" font-size="8">Service / adapter</text>
+
+        <rect x="440" y="894" width="16" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+        <text x="462" y="902" fill="#94a3b8" font-size="8">Database / store</text>
+
+        <rect x="640" y="858" width="16" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+        <text x="662" y="866" fill="#94a3b8" font-size="8">Evidence / infra service</text>
+
+        <rect x="640" y="876" width="16" height="10" rx="2" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1"/>
+        <text x="662" y="884" fill="#94a3b8" font-size="8">Token proxy / bus</text>
+
+        <rect x="640" y="894" width="16" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+        <text x="662" y="902" fill="#94a3b8" font-size="8">External / client</text>
+
+        <rect x="840" y="858" width="16" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
+        <text x="862" y="866" fill="#94a3b8" font-size="8">Production (not on pilot)</text>
+
+        <line x1="840" y1="881" x2="856" y2="881" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="862" y="884" fill="#94a3b8" font-size="8">Data flow (①–⑧ order)</text>
+
+        <line x1="840" y1="899" x2="856" y2="899" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="5,5"/>
+        <text x="862" y="902" fill="#94a3b8" font-size="8">Live voice path (kept on :8000)</text>
+      </svg>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot cyan"></div>
+          <h3>Ingestion</h3>
+        </div>
+        <ul>
+          <li>• <b>me4_partition_pdf</b> — Unstructured → <b>ai221-enriched</b> (42 pages, report-01…41 + abstract-1); Poppler → <b>ai221-pilot</b> (42-page control)</li>
+          <li>• Page markdown indexed into <b>pilot.db</b> (SQLite FTS5, porter tokenizer) with per-page artifact reference</li>
+          <li>• Original page PNGs stored on <b>Orin NVMe</b> (~/me4-evidence/ai221-pilot.I86L9L), addressed by SHA-256 artifact ID</li>
+          <li>• Read-only <b>artifact service :8765</b> serves PNGs (Bearer pilot-token); Unstructured table/figure crops staged alongside</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot emerald"></div>
+          <h3>Serving &amp; generation (:8012 pilot)</h3>
+        </div>
+        <ul>
+          <li>• <b>Isolated A adapter :8012</b> (tmux me4-ai221-adapter) — /health, /ingest, /retrieve (page IDs best-first, k=10), /answer e2e|gold|web</li>
+          <li>• e2e path: BM25 top-5 markdown + <b>top-2 page PNGs</b> fetched from Orin :8765 → multimodal generation</li>
+          <li>• LLM calls routed through <b>token proxy :8790</b> → OpenRouter gemini-2.5-flash-lite (cost measured); SSE streaming, 120 s answer / 30 s retrieval budget</li>
+          <li>• Tracing: X-ME4-Trace-ID → ME4_TRACE spans in pilot-adapter.log; LightRAG held in shadow mode</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-dot rose"></div>
+          <h3>Outputs &amp; known issue</h3>
+        </div>
+        <ul>
+          <li>• Output contract: short streamed answer + <b>"Sources:" exact page IDs</b>; abstention = "I don't know"</li>
+          <li>• Live voice service still POSTs <b>:8000</b> with <b>voice_model_comparison</b> (2 ferry pages) — kept in place by handover instruction</li>
+          <li>• Title question: <b>report-01 ranks #36/38</b> under the OR-query → never enters the top-5 answer context → "I don't know" (reproduced typed)</li>
+          <li>• Fixed-page vision control answers <b>exactly</b> and cites report-01 + abstract-1 — retrieval fix, not ingestion, is the pending change</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <p class="footer">
+      ME4 Phase A pilot • commit 6f66b2e on memory-layer • isolated :8012 vs production :8000 • 2026-11-28
+    </p>
+  </div>
+</body>
+</html>
+

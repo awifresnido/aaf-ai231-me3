@@ -1,0 +1,1986 @@
+{
+  "metrics": {
+    "baseline": {
+      "2": {
+        "recall": 0.231,
+        "ndcg": 0.202,
+        "all_evidence": 3,
+        "labeled": 13
+      },
+      "5": {
+        "recall": 0.231,
+        "ndcg": 0.202,
+        "all_evidence": 3,
+        "labeled": 13
+      },
+      "10": {
+        "recall": 0.346,
+        "ndcg": 0.242,
+        "all_evidence": 4,
+        "labeled": 13
+      }
+    },
+    "hybrid": {
+      "2": {
+        "recall": 0.154,
+        "ndcg": 0.125,
+        "all_evidence": 2,
+        "labeled": 13
+      },
+      "5": {
+        "recall": 0.423,
+        "ndcg": 0.245,
+        "all_evidence": 5,
+        "labeled": 13
+      },
+      "10": {
+        "recall": 0.462,
+        "ndcg": 0.262,
+        "all_evidence": 5,
+        "labeled": 13
+      }
+    },
+    "deep_bm25": {
+      "5": {
+        "recall": 0.231,
+        "ndcg": 0.202,
+        "all_evidence": 3,
+        "labeled": 13
+      },
+      "10": {
+        "recall": 0.346,
+        "ndcg": 0.244,
+        "all_evidence": 4,
+        "labeled": 13
+      },
+      "25": {
+        "recall": 0.808,
+        "ndcg": 0.354,
+        "all_evidence": 10,
+        "labeled": 13
+      }
+    },
+    "improved": {
+      "2": {
+        "recall": 0.192,
+        "ndcg": 0.155,
+        "all_evidence": 2,
+        "labeled": 13
+      },
+      "5": {
+        "recall": 0.423,
+        "ndcg": 0.257,
+        "all_evidence": 5,
+        "labeled": 13
+      },
+      "10": {
+        "recall": 0.615,
+        "ndcg": 0.326,
+        "all_evidence": 7,
+        "labeled": 13
+      }
+    },
+    "baseline_text": {
+      "5": {
+        "recall": 0.308,
+        "ndcg": 0.279,
+        "all_evidence": 4,
+        "labeled": 13
+      }
+    },
+    "hybrid_text": {
+      "5": {
+        "recall": 0.5,
+        "ndcg": 0.322,
+        "all_evidence": 6,
+        "labeled": 13
+      }
+    },
+    "improved_text": {
+      "5": {
+        "recall": 0.5,
+        "ndcg": 0.333,
+        "all_evidence": 6,
+        "labeled": 13
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "a01-title",
+      "gold": [
+        "report-01"
+      ],
+      "baseline": [
+        "report-01"
+      ],
+      "hybrid": [
+        "report-01"
+      ],
+      "deep_bm25": [
+        "report-01"
+      ],
+      "improved": [
+        "report-01",
+        "report-06",
+        "report-02",
+        "report-03",
+        "report-40",
+        "report-39",
+        "report-04",
+        "report-28",
+        "abstract-1",
+        "report-20",
+        "report-05"
+      ],
+      "baseline_text": [
+        "report-01"
+      ],
+      "baseline_images": [
+        "report-01"
+      ],
+      "hybrid_text": [
+        "report-01"
+      ],
+      "hybrid_images": [
+        "report-01"
+      ],
+      "improved_text": [
+        "report-01",
+        "report-06",
+        "report-02",
+        "report-03",
+        "report-40"
+      ],
+      "improved_images": [
+        "report-01",
+        "report-06"
+      ],
+      "candidate_local_ms": 0.494,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a02-author",
+      "gold": [
+        "report-01"
+      ],
+      "baseline": [
+        "report-40",
+        "report-06",
+        "report-22",
+        "report-02",
+        "report-39",
+        "report-17",
+        "report-08",
+        "report-10",
+        "report-15",
+        "report-23"
+      ],
+      "hybrid": [
+        "report-06",
+        "report-40",
+        "report-02",
+        "report-03",
+        "report-22",
+        "report-39",
+        "report-17",
+        "report-08",
+        "report-10",
+        "report-15",
+        "report-23"
+      ],
+      "deep_bm25": [
+        "report-40",
+        "report-06",
+        "report-02",
+        "report-22",
+        "report-39",
+        "report-08",
+        "report-17",
+        "report-10",
+        "report-15",
+        "report-18",
+        "report-23",
+        "report-21",
+        "report-29",
+        "report-20",
+        "report-36",
+        "report-12",
+        "report-30",
+        "report-38",
+        "report-24",
+        "report-28",
+        "report-09",
+        "report-14",
+        "report-35",
+        "report-07",
+        "report-31"
+      ],
+      "improved": [
+        "report-06",
+        "report-40",
+        "report-02",
+        "report-03",
+        "report-22",
+        "report-39",
+        "report-08",
+        "report-17",
+        "report-10",
+        "report-15",
+        "report-18",
+        "report-23",
+        "report-21",
+        "report-29",
+        "report-20",
+        "report-36",
+        "report-12",
+        "report-30",
+        "report-38",
+        "report-24",
+        "report-28",
+        "report-09",
+        "report-14",
+        "report-35",
+        "report-07",
+        "report-31"
+      ],
+      "baseline_text": [
+        "report-40",
+        "report-06",
+        "report-22",
+        "report-02",
+        "report-39"
+      ],
+      "baseline_images": [
+        "report-40",
+        "report-06"
+      ],
+      "hybrid_text": [
+        "report-06",
+        "report-40",
+        "report-02",
+        "report-03",
+        "report-22"
+      ],
+      "hybrid_images": [
+        "report-06",
+        "report-40"
+      ],
+      "improved_text": [
+        "report-06",
+        "report-40",
+        "report-02",
+        "report-03",
+        "report-22"
+      ],
+      "improved_images": [
+        "report-06",
+        "report-40"
+      ],
+      "candidate_local_ms": 0.121,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a04-section3",
+      "gold": [
+        "report-03"
+      ],
+      "baseline": [
+        "report-06",
+        "report-18",
+        "report-07",
+        "report-36",
+        "report-20",
+        "report-05",
+        "report-37",
+        "report-21",
+        "report-10",
+        "report-22"
+      ],
+      "hybrid": [
+        "report-06",
+        "report-05",
+        "report-02",
+        "report-03",
+        "report-18",
+        "report-07",
+        "report-36",
+        "report-20",
+        "report-37",
+        "report-21",
+        "report-10",
+        "report-22"
+      ],
+      "deep_bm25": [
+        "report-18",
+        "report-06",
+        "report-36",
+        "report-07",
+        "report-20",
+        "report-05",
+        "report-37",
+        "report-21",
+        "report-10",
+        "report-28",
+        "report-22",
+        "report-30",
+        "report-11",
+        "report-17",
+        "report-12",
+        "report-40",
+        "report-39",
+        "report-08",
+        "report-23",
+        "report-24",
+        "report-35",
+        "report-25",
+        "report-15",
+        "report-09",
+        "report-14"
+      ],
+      "improved": [
+        "report-06",
+        "report-05",
+        "report-02",
+        "report-18",
+        "report-03",
+        "report-36",
+        "report-07",
+        "report-20",
+        "report-37",
+        "report-21",
+        "report-10",
+        "report-28",
+        "report-22",
+        "report-30",
+        "report-11",
+        "report-17",
+        "report-12",
+        "report-40",
+        "report-39",
+        "report-08",
+        "report-23",
+        "report-24",
+        "report-35",
+        "report-25",
+        "report-15",
+        "report-09",
+        "report-14"
+      ],
+      "baseline_text": [
+        "report-06",
+        "report-18",
+        "report-07",
+        "report-36",
+        "report-20"
+      ],
+      "baseline_images": [
+        "report-06",
+        "report-18"
+      ],
+      "hybrid_text": [
+        "report-06",
+        "report-05",
+        "report-02",
+        "report-03",
+        "report-18"
+      ],
+      "hybrid_images": [
+        "report-06",
+        "report-05"
+      ],
+      "improved_text": [
+        "report-06",
+        "report-05",
+        "report-02",
+        "report-18",
+        "report-03"
+      ],
+      "improved_images": [
+        "report-06",
+        "report-05"
+      ],
+      "candidate_local_ms": 0.069,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a10-physics-eq",
+      "gold": [
+        "report-08"
+      ],
+      "baseline": [
+        "report-06",
+        "report-22",
+        "report-02",
+        "report-18",
+        "report-40",
+        "report-21",
+        "report-30",
+        "report-08",
+        "abstract-1",
+        "report-04"
+      ],
+      "hybrid": [
+        "report-06",
+        "report-02",
+        "report-21",
+        "report-08",
+        "report-22",
+        "report-40",
+        "report-30",
+        "abstract-1",
+        "report-18",
+        "report-28",
+        "report-05",
+        "report-04"
+      ],
+      "deep_bm25": [
+        "report-06",
+        "report-02",
+        "report-18",
+        "report-22",
+        "report-40",
+        "report-21",
+        "report-08",
+        "abstract-1",
+        "report-04",
+        "report-31",
+        "report-38",
+        "report-05",
+        "report-30",
+        "report-23",
+        "report-26",
+        "report-39",
+        "report-28",
+        "report-12",
+        "report-15",
+        "report-20",
+        "report-35",
+        "report-36",
+        "report-07",
+        "report-17",
+        "report-24"
+      ],
+      "improved": [
+        "report-06",
+        "report-02",
+        "report-08",
+        "report-21",
+        "report-40",
+        "report-22",
+        "abstract-1",
+        "report-05",
+        "report-28",
+        "report-30",
+        "report-18",
+        "report-04",
+        "report-31",
+        "report-38",
+        "report-23",
+        "report-26",
+        "report-39",
+        "report-12",
+        "report-15",
+        "report-20",
+        "report-35",
+        "report-36",
+        "report-07",
+        "report-17",
+        "report-24"
+      ],
+      "baseline_text": [
+        "report-06",
+        "report-22",
+        "report-02",
+        "report-18",
+        "report-40"
+      ],
+      "baseline_images": [
+        "report-06",
+        "report-22"
+      ],
+      "hybrid_text": [
+        "report-06",
+        "report-02",
+        "report-21",
+        "report-08",
+        "report-22"
+      ],
+      "hybrid_images": [
+        "report-06",
+        "report-02"
+      ],
+      "improved_text": [
+        "report-06",
+        "report-02",
+        "report-08",
+        "report-21",
+        "report-40"
+      ],
+      "improved_images": [
+        "report-06",
+        "report-02"
+      ],
+      "candidate_local_ms": 0.098,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a11-abstract-paraphrase",
+      "gold": [
+        "abstract-1"
+      ],
+      "baseline": [
+        "report-01",
+        "abstract-1",
+        "report-04",
+        "report-40",
+        "report-05",
+        "report-07",
+        "report-39",
+        "report-31",
+        "report-32",
+        "report-17"
+      ],
+      "hybrid": [
+        "report-04",
+        "report-31",
+        "report-40",
+        "report-07",
+        "abstract-1",
+        "report-05",
+        "report-32",
+        "report-01",
+        "report-12",
+        "report-39",
+        "report-23",
+        "report-17",
+        "report-20"
+      ],
+      "deep_bm25": [
+        "report-01",
+        "abstract-1",
+        "report-04",
+        "report-40",
+        "report-05",
+        "report-31",
+        "report-07",
+        "report-39",
+        "report-17",
+        "report-32",
+        "report-30",
+        "report-41",
+        "report-03",
+        "report-29",
+        "report-22",
+        "report-28",
+        "report-36",
+        "report-25",
+        "report-35",
+        "report-18",
+        "report-10",
+        "report-15",
+        "report-13",
+        "report-09",
+        "report-14"
+      ],
+      "improved": [
+        "report-04",
+        "report-31",
+        "report-40",
+        "abstract-1",
+        "report-07",
+        "report-05",
+        "report-32",
+        "report-01",
+        "report-12",
+        "report-23",
+        "report-39",
+        "report-17",
+        "report-20",
+        "report-30",
+        "report-41",
+        "report-03",
+        "report-29",
+        "report-22",
+        "report-28",
+        "report-36",
+        "report-25",
+        "report-35",
+        "report-18",
+        "report-10",
+        "report-15",
+        "report-13",
+        "report-09",
+        "report-14"
+      ],
+      "baseline_text": [
+        "report-01",
+        "abstract-1",
+        "report-04",
+        "report-40",
+        "report-05"
+      ],
+      "baseline_images": [
+        "report-01",
+        "abstract-1"
+      ],
+      "hybrid_text": [
+        "report-04",
+        "report-31",
+        "report-40",
+        "report-07",
+        "abstract-1"
+      ],
+      "hybrid_images": [
+        "report-04",
+        "report-31"
+      ],
+      "improved_text": [
+        "report-04",
+        "report-31",
+        "report-40",
+        "abstract-1",
+        "report-07"
+      ],
+      "improved_images": [
+        "report-04",
+        "report-31"
+      ],
+      "candidate_local_ms": 0.103,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a12-operational-mask",
+      "gold": [
+        "report-10"
+      ],
+      "baseline": [
+        "report-07",
+        "report-08",
+        "report-05",
+        "report-02",
+        "report-18",
+        "report-40",
+        "report-35",
+        "report-14",
+        "report-09",
+        "report-01"
+      ],
+      "hybrid": [
+        "report-07",
+        "report-02",
+        "report-05",
+        "report-14",
+        "report-08",
+        "report-34",
+        "report-26",
+        "report-18",
+        "report-33",
+        "report-40",
+        "report-35",
+        "report-23",
+        "report-09",
+        "report-10",
+        "report-01",
+        "report-03"
+      ],
+      "deep_bm25": [
+        "report-07",
+        "report-08",
+        "report-02",
+        "report-05",
+        "report-18",
+        "report-35",
+        "report-40",
+        "report-09",
+        "report-14",
+        "report-13",
+        "report-01",
+        "abstract-1",
+        "report-28",
+        "report-39",
+        "report-25",
+        "report-12",
+        "report-04",
+        "report-29",
+        "report-26",
+        "report-20",
+        "report-15",
+        "report-37",
+        "report-10",
+        "report-11",
+        "report-22"
+      ],
+      "improved": [
+        "report-07",
+        "report-02",
+        "report-05",
+        "report-14",
+        "report-26",
+        "report-10",
+        "report-08",
+        "report-34",
+        "report-18",
+        "report-33",
+        "report-35",
+        "report-40",
+        "report-09",
+        "report-23",
+        "report-03",
+        "report-13",
+        "report-01",
+        "abstract-1",
+        "report-28",
+        "report-39",
+        "report-25",
+        "report-12",
+        "report-04",
+        "report-29",
+        "report-20",
+        "report-15",
+        "report-37",
+        "report-11",
+        "report-22"
+      ],
+      "baseline_text": [
+        "report-07",
+        "report-08",
+        "report-05",
+        "report-02",
+        "report-18"
+      ],
+      "baseline_images": [
+        "report-07",
+        "report-08"
+      ],
+      "hybrid_text": [
+        "report-07",
+        "report-02",
+        "report-05",
+        "report-14",
+        "report-08"
+      ],
+      "hybrid_images": [
+        "report-07",
+        "report-02"
+      ],
+      "improved_text": [
+        "report-07",
+        "report-02",
+        "report-05",
+        "report-14",
+        "report-26"
+      ],
+      "improved_images": [
+        "report-07",
+        "report-02"
+      ],
+      "candidate_local_ms": 0.098,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a13-data-period",
+      "gold": [
+        "report-09"
+      ],
+      "baseline": [
+        "report-07",
+        "report-28",
+        "report-10",
+        "report-18",
+        "report-03",
+        "report-14",
+        "report-21",
+        "report-29",
+        "report-25",
+        "report-22"
+      ],
+      "hybrid": [
+        "report-07",
+        "report-14",
+        "report-10",
+        "report-28",
+        "report-34",
+        "report-18",
+        "report-26",
+        "report-02",
+        "report-03",
+        "report-33",
+        "report-11",
+        "report-21",
+        "report-27",
+        "report-29",
+        "report-25",
+        "report-37",
+        "report-22"
+      ],
+      "deep_bm25": [
+        "report-07",
+        "report-28",
+        "report-18",
+        "report-03",
+        "report-14",
+        "report-29",
+        "report-21",
+        "report-25",
+        "report-39",
+        "report-22",
+        "report-04",
+        "report-10",
+        "abstract-1",
+        "report-33",
+        "report-34",
+        "report-02",
+        "report-06",
+        "report-24",
+        "report-09",
+        "report-08",
+        "report-15",
+        "report-11",
+        "report-26",
+        "report-40",
+        "report-30"
+      ],
+      "improved": [
+        "report-07",
+        "report-14",
+        "report-34",
+        "report-33",
+        "report-02",
+        "report-10",
+        "report-26",
+        "report-11",
+        "report-28",
+        "report-18",
+        "report-03",
+        "report-29",
+        "report-21",
+        "report-25",
+        "report-27",
+        "report-37",
+        "report-39",
+        "report-22",
+        "report-04",
+        "abstract-1",
+        "report-06",
+        "report-24",
+        "report-09",
+        "report-08",
+        "report-15",
+        "report-40",
+        "report-30"
+      ],
+      "baseline_text": [
+        "report-07",
+        "report-28",
+        "report-10",
+        "report-18",
+        "report-03"
+      ],
+      "baseline_images": [
+        "report-07",
+        "report-28"
+      ],
+      "hybrid_text": [
+        "report-07",
+        "report-14",
+        "report-10",
+        "report-28",
+        "report-34"
+      ],
+      "hybrid_images": [
+        "report-07",
+        "report-14"
+      ],
+      "improved_text": [
+        "report-07",
+        "report-14",
+        "report-34",
+        "report-33",
+        "report-02"
+      ],
+      "improved_images": [
+        "report-07",
+        "report-14"
+      ],
+      "candidate_local_ms": 0.081,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a14-limitations",
+      "gold": [
+        "report-41",
+        "report-40"
+      ],
+      "baseline": [
+        "report-06",
+        "report-04",
+        "report-05",
+        "report-39",
+        "report-18",
+        "report-21",
+        "report-35",
+        "report-29",
+        "report-03",
+        "report-25"
+      ],
+      "hybrid": [
+        "report-06",
+        "report-39",
+        "report-04",
+        "report-03",
+        "report-05",
+        "report-40",
+        "report-18",
+        "report-02",
+        "report-21",
+        "report-20",
+        "report-35",
+        "report-28",
+        "report-29",
+        "report-13",
+        "report-25"
+      ],
+      "deep_bm25": [
+        "report-06",
+        "report-04",
+        "report-18",
+        "report-05",
+        "report-39",
+        "report-35",
+        "report-21",
+        "report-29",
+        "report-03",
+        "report-25",
+        "report-13",
+        "report-01",
+        "report-24",
+        "abstract-1",
+        "report-40",
+        "report-07",
+        "report-02",
+        "report-12",
+        "report-26",
+        "report-36",
+        "report-20",
+        "report-15",
+        "report-08",
+        "report-17",
+        "report-22"
+      ],
+      "improved": [
+        "report-06",
+        "report-39",
+        "report-04",
+        "report-03",
+        "report-05",
+        "report-40",
+        "report-13",
+        "report-02",
+        "report-20",
+        "report-18",
+        "report-35",
+        "report-21",
+        "report-28",
+        "report-29",
+        "report-25",
+        "report-01",
+        "report-24",
+        "abstract-1",
+        "report-07",
+        "report-12",
+        "report-26",
+        "report-36",
+        "report-15",
+        "report-08",
+        "report-17",
+        "report-22"
+      ],
+      "baseline_text": [
+        "report-06",
+        "report-04",
+        "report-05",
+        "report-39",
+        "report-18"
+      ],
+      "baseline_images": [
+        "report-06",
+        "report-04"
+      ],
+      "hybrid_text": [
+        "report-06",
+        "report-39",
+        "report-04",
+        "report-03",
+        "report-05"
+      ],
+      "hybrid_images": [
+        "report-06",
+        "report-39"
+      ],
+      "improved_text": [
+        "report-06",
+        "report-39",
+        "report-04",
+        "report-03",
+        "report-05"
+      ],
+      "improved_images": [
+        "report-06",
+        "report-39"
+      ],
+      "candidate_local_ms": 0.101,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a15-objectives",
+      "gold": [
+        "report-05"
+      ],
+      "baseline": [
+        "report-05",
+        "report-13",
+        "report-02",
+        "report-06",
+        "report-25",
+        "report-01",
+        "abstract-1",
+        "report-40",
+        "report-39",
+        "report-07"
+      ],
+      "hybrid": [
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-13",
+        "report-39",
+        "report-07",
+        "report-03",
+        "report-25",
+        "report-01",
+        "abstract-1",
+        "report-20",
+        "report-40",
+        "report-26",
+        "report-23"
+      ],
+      "deep_bm25": [
+        "report-05",
+        "report-13",
+        "report-02",
+        "report-06",
+        "report-25",
+        "report-01",
+        "abstract-1",
+        "report-40",
+        "report-39",
+        "report-07",
+        "report-12",
+        "report-35",
+        "report-04",
+        "report-29",
+        "report-26",
+        "report-38",
+        "report-36",
+        "report-10",
+        "report-15",
+        "report-08",
+        "report-17",
+        "report-22",
+        "report-11",
+        "report-18",
+        "report-20"
+      ],
+      "improved": [
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-13",
+        "report-39",
+        "report-07",
+        "report-26",
+        "report-20",
+        "report-03",
+        "report-25",
+        "report-01",
+        "abstract-1",
+        "report-40",
+        "report-23",
+        "report-12",
+        "report-35",
+        "report-04",
+        "report-29",
+        "report-38",
+        "report-36",
+        "report-10",
+        "report-15",
+        "report-08",
+        "report-17",
+        "report-22",
+        "report-11",
+        "report-18"
+      ],
+      "baseline_text": [
+        "report-05",
+        "report-13",
+        "report-02",
+        "report-06",
+        "report-25"
+      ],
+      "baseline_images": [
+        "report-05",
+        "report-13"
+      ],
+      "hybrid_text": [
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-13",
+        "report-39"
+      ],
+      "hybrid_images": [
+        "report-02",
+        "report-05"
+      ],
+      "improved_text": [
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-13",
+        "report-39"
+      ],
+      "improved_images": [
+        "report-02",
+        "report-05"
+      ],
+      "candidate_local_ms": 0.102,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a16-toc-outrank",
+      "gold": [
+        "report-06",
+        "report-07"
+      ],
+      "baseline": [
+        "report-01",
+        "abstract-1",
+        "report-35",
+        "report-18",
+        "report-25",
+        "report-32",
+        "report-04",
+        "report-06",
+        "report-28",
+        "report-10"
+      ],
+      "hybrid": [
+        "abstract-1",
+        "report-25",
+        "report-06",
+        "report-35",
+        "report-01",
+        "report-26",
+        "report-23",
+        "report-18",
+        "report-03",
+        "report-32",
+        "report-04",
+        "report-13",
+        "report-29",
+        "report-28",
+        "report-10",
+        "report-40"
+      ],
+      "deep_bm25": [
+        "report-01",
+        "abstract-1",
+        "report-35",
+        "report-18",
+        "report-32",
+        "report-25",
+        "report-06",
+        "report-04",
+        "report-28",
+        "report-05",
+        "report-36",
+        "report-13",
+        "report-40",
+        "report-39",
+        "report-07",
+        "report-02",
+        "report-12",
+        "report-29",
+        "report-26",
+        "report-20",
+        "report-22",
+        "report-15",
+        "report-23",
+        "report-37",
+        "report-17"
+      ],
+      "improved": [
+        "abstract-1",
+        "report-06",
+        "report-25",
+        "report-35",
+        "report-26",
+        "report-13",
+        "report-40",
+        "report-23",
+        "report-29",
+        "report-01",
+        "report-18",
+        "report-32",
+        "report-03",
+        "report-04",
+        "report-28",
+        "report-05",
+        "report-36",
+        "report-39",
+        "report-07",
+        "report-02",
+        "report-12",
+        "report-20",
+        "report-22",
+        "report-15",
+        "report-37",
+        "report-17"
+      ],
+      "baseline_text": [
+        "report-01",
+        "abstract-1",
+        "report-35",
+        "report-18",
+        "report-25"
+      ],
+      "baseline_images": [
+        "report-01",
+        "abstract-1"
+      ],
+      "hybrid_text": [
+        "abstract-1",
+        "report-25",
+        "report-06",
+        "report-35",
+        "report-01"
+      ],
+      "hybrid_images": [
+        "abstract-1",
+        "report-25"
+      ],
+      "improved_text": [
+        "abstract-1",
+        "report-06",
+        "report-25",
+        "report-35",
+        "report-26"
+      ],
+      "improved_images": [
+        "abstract-1",
+        "report-06"
+      ],
+      "candidate_local_ms": 0.092,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a20-fig2",
+      "gold": [
+        "report-08"
+      ],
+      "baseline": [
+        "report-18",
+        "report-28",
+        "report-03",
+        "report-15",
+        "report-10",
+        "report-37",
+        "report-29",
+        "report-17",
+        "report-22",
+        "report-21"
+      ],
+      "hybrid": [
+        "report-03",
+        "report-37",
+        "report-16",
+        "report-18",
+        "report-02",
+        "report-28",
+        "report-14",
+        "report-15",
+        "report-10",
+        "report-19",
+        "report-11",
+        "report-29",
+        "report-17",
+        "report-36",
+        "report-07",
+        "report-22",
+        "report-21",
+        "report-34"
+      ],
+      "deep_bm25": [
+        "report-18",
+        "report-03",
+        "report-28",
+        "report-29",
+        "report-15",
+        "report-37",
+        "report-17",
+        "report-22",
+        "report-21",
+        "report-13",
+        "report-39",
+        "report-16",
+        "report-19",
+        "report-27",
+        "report-32",
+        "report-33",
+        "report-34",
+        "report-10",
+        "report-09",
+        "report-14",
+        "report-05",
+        "report-36",
+        "report-08",
+        "report-12",
+        "report-35"
+      ],
+      "improved": [
+        "report-03",
+        "report-37",
+        "report-16",
+        "report-19",
+        "report-14",
+        "report-34",
+        "report-36",
+        "report-18",
+        "report-02",
+        "report-28",
+        "report-29",
+        "report-15",
+        "report-11",
+        "report-17",
+        "report-22",
+        "report-07",
+        "report-21",
+        "report-13",
+        "report-39",
+        "report-27",
+        "report-32",
+        "report-33",
+        "report-10",
+        "report-09",
+        "report-05",
+        "report-08",
+        "report-12",
+        "report-35"
+      ],
+      "baseline_text": [
+        "report-08",
+        "report-18",
+        "report-28",
+        "report-03",
+        "report-15"
+      ],
+      "baseline_images": [
+        "report-08",
+        "report-18"
+      ],
+      "hybrid_text": [
+        "report-08",
+        "report-03",
+        "report-37",
+        "report-16",
+        "report-18"
+      ],
+      "hybrid_images": [
+        "report-08",
+        "report-03"
+      ],
+      "improved_text": [
+        "report-08",
+        "report-03",
+        "report-37",
+        "report-16",
+        "report-19"
+      ],
+      "improved_images": [
+        "report-08",
+        "report-03"
+      ],
+      "candidate_local_ms": 0.09,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a21-table",
+      "gold": [
+        "report-30"
+      ],
+      "baseline": [
+        "report-29",
+        "report-28",
+        "abstract-1",
+        "report-06",
+        "report-40",
+        "report-18",
+        "report-03",
+        "report-24",
+        "report-10",
+        "report-22"
+      ],
+      "hybrid": [
+        "report-29",
+        "report-06",
+        "report-22",
+        "report-28",
+        "abstract-1",
+        "report-31",
+        "report-26",
+        "report-38",
+        "report-40",
+        "report-18",
+        "report-03",
+        "report-30",
+        "report-24",
+        "report-25",
+        "report-10",
+        "report-21",
+        "report-35"
+      ],
+      "deep_bm25": [
+        "report-29",
+        "report-28",
+        "abstract-1",
+        "report-18",
+        "report-06",
+        "report-03",
+        "report-40",
+        "report-24",
+        "report-02",
+        "report-22",
+        "report-33",
+        "report-34",
+        "report-38",
+        "report-21",
+        "report-04",
+        "report-07",
+        "report-39",
+        "report-25",
+        "report-20",
+        "report-13",
+        "report-35",
+        "report-09",
+        "report-30",
+        "report-23",
+        "report-36"
+      ],
+      "improved": [
+        "report-29",
+        "report-06",
+        "report-22",
+        "report-38",
+        "report-21",
+        "report-25",
+        "report-30",
+        "report-35",
+        "report-28",
+        "abstract-1",
+        "report-31",
+        "report-18",
+        "report-26",
+        "report-03",
+        "report-40",
+        "report-24",
+        "report-02",
+        "report-33",
+        "report-34",
+        "report-04",
+        "report-07",
+        "report-39",
+        "report-20",
+        "report-13",
+        "report-09",
+        "report-23",
+        "report-36"
+      ],
+      "baseline_text": [
+        "report-29",
+        "report-28",
+        "abstract-1",
+        "report-06",
+        "report-40"
+      ],
+      "baseline_images": [
+        "report-29",
+        "report-28"
+      ],
+      "hybrid_text": [
+        "report-29",
+        "report-06",
+        "report-22",
+        "report-28",
+        "abstract-1"
+      ],
+      "hybrid_images": [
+        "report-29",
+        "report-06"
+      ],
+      "improved_text": [
+        "report-29",
+        "report-06",
+        "report-22",
+        "report-38",
+        "report-21"
+      ],
+      "improved_images": [
+        "report-29",
+        "report-06"
+      ],
+      "candidate_local_ms": 0.126,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a22-model-toc-risk",
+      "gold": [
+        "report-12"
+      ],
+      "baseline": [
+        "report-06",
+        "report-18",
+        "report-22",
+        "report-02",
+        "report-40",
+        "report-20",
+        "report-39",
+        "report-15",
+        "report-28",
+        "report-17"
+      ],
+      "hybrid": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-20",
+        "report-28",
+        "report-18",
+        "report-22",
+        "report-38",
+        "report-21",
+        "report-03",
+        "report-39",
+        "report-15",
+        "report-30",
+        "report-07",
+        "report-17"
+      ],
+      "deep_bm25": [
+        "report-18",
+        "report-06",
+        "report-02",
+        "report-22",
+        "report-40",
+        "report-20",
+        "report-15",
+        "report-39",
+        "report-28",
+        "report-17",
+        "report-10",
+        "report-21",
+        "report-23",
+        "report-35",
+        "report-14",
+        "report-12",
+        "report-05",
+        "report-07",
+        "report-31",
+        "report-38",
+        "report-24",
+        "report-29",
+        "report-25",
+        "report-30",
+        "report-26"
+      ],
+      "improved": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-20",
+        "report-21",
+        "report-28",
+        "report-38",
+        "report-07",
+        "report-30",
+        "report-18",
+        "report-22",
+        "report-03",
+        "report-15",
+        "report-39",
+        "report-17",
+        "report-10",
+        "report-23",
+        "report-35",
+        "report-14",
+        "report-12",
+        "report-05",
+        "report-31",
+        "report-24",
+        "report-29",
+        "report-25",
+        "report-26"
+      ],
+      "baseline_text": [
+        "report-06",
+        "report-18",
+        "report-22",
+        "report-02",
+        "report-40"
+      ],
+      "baseline_images": [
+        "report-06",
+        "report-18"
+      ],
+      "hybrid_text": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-20",
+        "report-28"
+      ],
+      "hybrid_images": [
+        "report-06",
+        "report-02"
+      ],
+      "improved_text": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-20",
+        "report-21"
+      ],
+      "improved_images": [
+        "report-06",
+        "report-02"
+      ],
+      "candidate_local_ms": 0.098,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a31-false-premise",
+      "gold": [],
+      "baseline": [
+        "report-18",
+        "report-07",
+        "report-40",
+        "report-06",
+        "report-05",
+        "abstract-1",
+        "report-22",
+        "report-01",
+        "report-02",
+        "report-39"
+      ],
+      "hybrid": [
+        "report-07",
+        "report-05",
+        "report-40",
+        "report-39",
+        "report-18",
+        "report-14",
+        "report-04",
+        "report-06",
+        "abstract-1",
+        "report-34",
+        "report-22",
+        "report-33",
+        "report-01",
+        "report-02"
+      ],
+      "deep_bm25": [
+        "report-18",
+        "report-07",
+        "report-40",
+        "report-06",
+        "report-02",
+        "report-22",
+        "report-05",
+        "report-01",
+        "abstract-1",
+        "report-39",
+        "report-04",
+        "report-31",
+        "report-14",
+        "report-15",
+        "report-20",
+        "report-28",
+        "report-37",
+        "report-36",
+        "report-09",
+        "report-26",
+        "report-29",
+        "report-10",
+        "report-24",
+        "report-17",
+        "report-38"
+      ],
+      "improved": [
+        "report-07",
+        "report-40",
+        "report-05",
+        "report-04",
+        "report-14",
+        "report-39",
+        "report-18",
+        "report-06",
+        "report-02",
+        "report-22",
+        "report-34",
+        "report-33",
+        "report-01",
+        "abstract-1",
+        "report-31",
+        "report-15",
+        "report-20",
+        "report-28",
+        "report-37",
+        "report-36",
+        "report-09",
+        "report-26",
+        "report-29",
+        "report-10",
+        "report-24",
+        "report-17",
+        "report-38"
+      ],
+      "baseline_text": [
+        "report-18",
+        "report-07",
+        "report-40",
+        "report-06",
+        "report-05"
+      ],
+      "baseline_images": [
+        "report-18",
+        "report-07"
+      ],
+      "hybrid_text": [
+        "report-07",
+        "report-05",
+        "report-40",
+        "report-39",
+        "report-18"
+      ],
+      "hybrid_images": [
+        "report-07",
+        "report-05"
+      ],
+      "improved_text": [
+        "report-07",
+        "report-40",
+        "report-05",
+        "report-04",
+        "report-14"
+      ],
+      "improved_images": [
+        "report-07",
+        "report-40"
+      ],
+      "candidate_local_ms": 0.085,
+      "vector_branch_error": null
+    },
+    {
+      "case": "a32-other-corpus",
+      "gold": [],
+      "baseline": [
+        "report-21",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-40",
+        "report-39",
+        "report-20",
+        "report-25"
+      ],
+      "hybrid": [
+        "report-21",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-40",
+        "report-39",
+        "report-20",
+        "report-25"
+      ],
+      "deep_bm25": [
+        "report-21",
+        "report-35",
+        "report-36",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-40",
+        "report-39",
+        "report-20",
+        "report-25",
+        "report-30",
+        "report-09",
+        "report-08",
+        "report-12",
+        "report-15",
+        "report-14",
+        "report-29",
+        "report-31",
+        "report-26",
+        "report-13",
+        "report-38",
+        "report-17",
+        "report-18",
+        "report-10",
+        "report-07"
+      ],
+      "improved": [
+        "report-21",
+        "report-35",
+        "report-36",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-40",
+        "report-39",
+        "report-20",
+        "report-25",
+        "report-30",
+        "report-09",
+        "report-08",
+        "report-12",
+        "report-15",
+        "report-14",
+        "report-29",
+        "report-31",
+        "report-26",
+        "report-13",
+        "report-38",
+        "report-17",
+        "report-18",
+        "report-10",
+        "report-07"
+      ],
+      "baseline_text": [
+        "report-21",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24"
+      ],
+      "baseline_images": [
+        "report-21",
+        "report-36"
+      ],
+      "hybrid_text": [
+        "report-21",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24"
+      ],
+      "hybrid_images": [
+        "report-21",
+        "report-36"
+      ],
+      "improved_text": [
+        "report-21",
+        "report-35",
+        "report-36",
+        "report-28",
+        "report-24"
+      ],
+      "improved_images": [
+        "report-21",
+        "report-35"
+      ],
+      "candidate_local_ms": 0.08,
+      "vector_branch_error": "RuntimeError"
+    }
+  ],
+  "fresh_lexical_checks": [
+    {
+      "question": "Where is the \"operational mask\" defined?",
+      "expected": "report-10",
+      "raw_top5": [
+        "report-07",
+        "report-08",
+        "report-02",
+        "report-05",
+        "report-25"
+      ],
+      "text": [
+        "report-07",
+        "report-08",
+        "report-02",
+        "report-05",
+        "report-25"
+      ],
+      "images": [
+        "report-07",
+        "report-08"
+      ]
+    },
+    {
+      "question": "Where does the report describe \"Model A\"?",
+      "expected": "report-12",
+      "raw_top5": [
+        "report-06",
+        "report-22",
+        "report-03",
+        "report-28",
+        "report-07"
+      ],
+      "text": [
+        "report-06",
+        "report-22",
+        "report-03",
+        "report-28",
+        "report-07"
+      ],
+      "images": [
+        "report-06",
+        "report-22"
+      ]
+    },
+    {
+      "question": "What does Fig. 2 on page 8 illustrate?",
+      "expected": "report-08",
+      "raw_top5": [
+        "report-18",
+        "report-03",
+        "report-28",
+        "report-29",
+        "report-21"
+      ],
+      "text": [
+        "report-08",
+        "report-18",
+        "report-03",
+        "report-28",
+        "report-29"
+      ],
+      "images": [
+        "report-08",
+        "report-18"
+      ]
+    }
+  ],
+  "followup": {
+    "answer": "The title is on report-01.",
+    "cited": [
+      "report-01"
+    ]
+  },
+  "cross_corpus_followup": null
+}

@@ -1,0 +1,36 @@
+{
+  "status": {
+    "collection": "be400c5402cf463fa9bf17a9d1dc2788",
+    "state": "offline-ready",
+    "seconds_since_upload": {
+      "uploaded": 0.0,
+      "first_searchable": 0.037,
+      "extraction_finished": 0.107
+    },
+    "records": 2,
+    "embedded": 0,
+    "files": [
+      {
+        "name": "limits.md",
+        "state": "indexed",
+        "detail": "1"
+      },
+      {
+        "name": "actual.csv",
+        "state": "indexed",
+        "detail": "1"
+      }
+    ]
+  },
+  "result": {
+    "answer": "[limits.md L1-2 Allocations] # Allocations\nCedar spending cap is USD 4,200.\n\n[actual.csv row 2] Name: Cedar | Spent USD: 4780",
+    "route": "bm25+tfidf (offline excerpts)",
+    "cited": [],
+    "evidence": [
+      "limits.md L1-2 Allocations",
+      "actual.csv row 2"
+    ],
+    "web_sources": [],
+    "images": []
+  }
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=ME4 mixed-document demo
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/me4-demo
+EnvironmentFile=-%h/.config/crb/env
+Environment=PYTHONPATH=%h/me4-ai221-pilot.qn5sot
+ExecStart=%h/me4-demo/venv/bin/python %h/me4-demo/me4_demo_server.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target

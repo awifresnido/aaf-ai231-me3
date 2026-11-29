@@ -1,0 +1,1 @@
+{"route": "bm25+vectors+second-pass", "query_vector_fixture": "roster.csv row 2", "records": ["roster.csv row 2", "roster.csv row 3", "roster.csv row 5", "roster.csv row 4", "roster.csv row 6"]}

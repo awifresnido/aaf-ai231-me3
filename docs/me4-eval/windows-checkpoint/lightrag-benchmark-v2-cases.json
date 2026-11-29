@@ -1,0 +1,319 @@
+[
+  {
+    "id": "ai221-01",
+    "question": "What is the full title and subtitle on the report cover?",
+    "gold": [
+      "report-01"
+    ]
+  },
+  {
+    "id": "ai221-02",
+    "question": "How did the researchers identify records that represented normal running conditions, and how many survived?",
+    "gold": [
+      "report-07"
+    ]
+  },
+  {
+    "id": "ai221-03",
+    "question": "What did the team do with verified extreme residuals versus negative SO\u2082 concentration and load readings?",
+    "gold": [
+      "report-07"
+    ]
+  },
+  {
+    "id": "ai221-04",
+    "question": "How is \u03b5(t) defined, including the formula for its physics term?",
+    "gold": [
+      "report-08"
+    ]
+  },
+  {
+    "id": "ai221-05",
+    "question": "What p-value does Table 1 give for the ADF test, and what null does it reject?",
+    "gold": [
+      "report-09"
+    ]
+  },
+  {
+    "id": "ai221-06",
+    "question": "Give the training, validation and test date ranges, pairing each split with its reported mean \u03b5.",
+    "gold": [
+      "report-14"
+    ]
+  },
+  {
+    "id": "ai221-07",
+    "question": "From Table 2, how many Gas Flow features are there, and which outlet temperature lags are listed under T_obs Lags?",
+    "gold": [
+      "report-11"
+    ]
+  },
+  {
+    "id": "ai221-08",
+    "question": "Under Table 3\u2019s thresholds, how would a hypothetical VIF of exactly 10 be classified?",
+    "gold": [
+      "report-13"
+    ]
+  },
+  {
+    "id": "ai221-09",
+    "question": "Did the UMAP embeddings support treating the residual as discrete operating classes? Give the observed evidence.",
+    "gold": [
+      "report-17"
+    ]
+  },
+  {
+    "id": "ai221-10",
+    "question": "In the body of the report, where is Model A formally introduced, and what does it estimate?",
+    "gold": [
+      "report-21"
+    ]
+  },
+  {
+    "id": "ai221-11",
+    "question": "Which two quantities does B_eps hold at their forecast-origin values across all eight forecast steps?",
+    "gold": [
+      "report-21"
+    ]
+  },
+  {
+    "id": "ai221-12",
+    "question": "In Table 5, which variant uses recursive stacking and a residual target, and which uses independent horizon models and an observed-temperature target?",
+    "gold": [
+      "report-23"
+    ]
+  },
+  {
+    "id": "ai221-13",
+    "question": "Why can a bad early recursive prediction degrade later forecasts, and how does DMS avoid that path?",
+    "gold": [
+      "report-24"
+    ]
+  },
+  {
+    "id": "ai221-14",
+    "question": "In Table 6, why is the k=2 CV RMSE for D_dms unsuitable for a direct comparison with the k=2 CV RMSE for C_dms?",
+    "gold": [
+      "report-25"
+    ]
+  },
+  {
+    "id": "ai221-15",
+    "question": "What restart guard and refit schedules are specified for the ML models in the walk-forward evaluation?",
+    "gold": [
+      "report-26"
+    ]
+  },
+  {
+    "id": "ai221-16",
+    "question": "Using Table 9\u2019s January test values, how much lower is ARIMAX-\u03b5 RMSE than C_dms at 105 minutes? Show the two inputs.",
+    "gold": [
+      "report-29"
+    ]
+  },
+  {
+    "id": "ai221-17",
+    "question": "In Figure 20\u2019s left panel, what do the solid blue and solid orange lines indicate, and between which steps is the dashed vertical switch marker?",
+    "gold": [
+      "report-32"
+    ]
+  },
+  {
+    "id": "ai221-18",
+    "question": "On the graphical abstract, what are the four methodology boxes in reading order?",
+    "gold": [
+      "abstract-1"
+    ]
+  },
+  {
+    "id": "ai221-19",
+    "question": "What computational cycle time does the report give for the hybrid forecasting system, and how are its two models scheduled?",
+    "gold": [
+      "report-31"
+    ]
+  },
+  {
+    "id": "ai221-21",
+    "question": "For arry max epsilon, which latent driver is used as the sole exogenous input and what value is used at prediction time?",
+    "gold": [
+      "report-21"
+    ]
+  },
+  {
+    "id": "ai221-22",
+    "question": "According to the PCA discussion, about how many components reach 80% and 90% explained variance, and was PCA compression applied?",
+    "gold": [
+      "report-15"
+    ]
+  },
+  {
+    "id": "ai221-23",
+    "question": "What does the report say about target leakage in FastICA, and what separate evaluation concern arises from the way it was fitted?",
+    "gold": [
+      "report-18",
+      "report-40"
+    ]
+  },
+  {
+    "id": "ai221-24",
+    "question": "What physics baseline RMSE does Table 8 print in its test RMSE row, and what denominator does its skill footnote specify?",
+    "gold": [
+      "report-28"
+    ]
+  },
+  {
+    "id": "ai221-25",
+    "question": "If a deployment used C_dms one step longer than specified, what test RMSE penalty would it incur at that extra step? Use Table 10.",
+    "gold": [
+      "report-31"
+    ]
+  },
+  {
+    "id": "ai221-26",
+    "question": "What hybrid skill figure do the graphical abstract Results panel and report Table 11 both give, and what mean RMSE does the table add?",
+    "gold": [
+      "abstract-1",
+      "report-31"
+    ]
+  },
+  {
+    "id": "ai221-27",
+    "question": "How does the report connect the per-horizon crossover to changing feature importance between 15 and 120 minutes?",
+    "gold": [
+      "report-30",
+      "report-35",
+      "report-36"
+    ]
+  },
+  {
+    "id": "ai221-28",
+    "question": "Which figure actually carries the caption 'Feature Importance Shift \u2013 C_dms vs D_dms', and what page is it on? Cite the caption itself.",
+    "gold": [
+      "report-37"
+    ]
+  },
+  {
+    "id": "ai221-29",
+    "question": "What plant historian server hostname does the report give for the dataset export?",
+    "gold": []
+  },
+  {
+    "id": "ai221-30",
+    "question": "What test RMSE did the study report for the deployed LSTM forecaster?",
+    "gold": [
+      "report-40"
+    ]
+  },
+  {
+    "id": "ai221-31",
+    "question": "How many raw historian observations were collected, how many survived the operational mask, and how many were assigned to the January test split?",
+    "gold": [
+      "report-07",
+      "report-14"
+    ]
+  },
+  {
+    "id": "ai221-32",
+    "question": "Which four process features had strong positive IC4 mixing weights, and how did B_eps supply IC4 for the eight-step forecast?",
+    "gold": [
+      "report-18",
+      "report-21"
+    ]
+  },
+  {
+    "id": "ai221-33",
+    "question": "Give C_dms\u2019s January test RMSE and test R\u00b2 from Table 8, and its mean per-step RMSE from Table 11.",
+    "gold": [
+      "report-28",
+      "report-31"
+    ]
+  },
+  {
+    "id": "ai221-34",
+    "question": "What gamma search range did DMS use for Nystr\u00f6m GPR, and at which C_dms steps did that family win in Table 6?",
+    "gold": [
+      "report-25",
+      "report-26"
+    ]
+  },
+  {
+    "id": "ai221-35",
+    "question": "What industry heuristic rate appears in the graphical abstract\u2019s Background, and how does Section 2.4 derive the site-specific rate?",
+    "gold": [
+      "abstract-1",
+      "report-08"
+    ]
+  },
+  {
+    "id": "ai221-36",
+    "question": "How far does the training window advance at each walk-forward step, and what experiment does the report propose to isolate the architecture effect from refit frequency?",
+    "gold": [
+      "report-26",
+      "report-40"
+    ]
+  },
+  {
+    "id": "ai221-37",
+    "question": "At 120 minutes, which family did Optuna select for C_dms and D_dms, and what January test RMSE did each variant achieve?",
+    "gold": [
+      "report-25",
+      "report-29"
+    ]
+  },
+  {
+    "id": "ai221-38",
+    "question": "Identify the plot that marks the hybrid forecast switch, the test-table row where ARIMAX-\u03b5 first beats C_dms, and the hybrid mean RMSE in the system performance table.",
+    "gold": [
+      "report-32",
+      "report-29",
+      "report-31"
+    ]
+  },
+  {
+    "id": "ai221-39",
+    "question": "What residual-history behavior motivated p=2, and what AR1 and AR2 coefficients does the fitted coefficient table give? Use Section 2.5 and Table 12.",
+    "gold": [
+      "report-09",
+      "report-38"
+    ]
+  },
+  {
+    "id": "ai221-45",
+    "question": "What are the exact lower and upper 95% confidence bounds for the IC4 coefficient in Table 12?",
+    "gold": [
+      "report-38"
+    ]
+  },
+  {
+    "id": "ai221-46",
+    "question": "According to Section 8.3, how many test windows came from Beds 2\u20134, and what RMSE did the hybrid achieve separately on each?",
+    "gold": [
+      "report-39"
+    ]
+  },
+  {
+    "id": "ai221-47",
+    "question": "What p95 hybrid forecast cycle time does the report give, and what cycle-time figure does it give instead?",
+    "gold": [
+      "report-31"
+    ]
+  },
+  {
+    "id": "ai221-48",
+    "question": "What numeric random seed did the authors set for the Optuna TPE sampler?",
+    "gold": []
+  },
+  {
+    "id": "ai221-49",
+    "question": "What exact residual value did the deleted temperature-dropout record have?",
+    "gold": [
+      "report-07"
+    ]
+  },
+  {
+    "id": "ai221-50",
+    "question": "What direct download URL does the corpus give for the raw 38-tag PI historian export?",
+    "gold": []
+  }
+]
+
