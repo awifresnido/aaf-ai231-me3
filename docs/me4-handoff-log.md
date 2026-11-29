@@ -1139,3 +1139,31 @@ vs p50 296 ms / p90 12,678 ms / max 17,108 ms before the tmpfs fix.
 The multi-second storage stalls are gone. Tool turn smoothness
 (set_thermostat/set_timer 1.37-1.41 s user->audio) is back at the
 pre-stall level.
+
+### Turn-5 fix implemented (2026-11-29 15:35): STT no-frames auto-reconnect
+Deployed to the Pi voice-agent (backchannel.py + bot.py, backups
+.bak-20261129-notx):
+1. ResilientDeepgramSTT gains force_reconnect() — closes the live
+   websocket; the existing connect loop re-establishes the stream.
+2. BackchannelProcessor gains stt_service + _no_tx_streak tracking:
+   when a turn ends with loud audio (rms>1000) and ZERO transcription/
+   interim frames, after the "I didn't catch that" apology it calls
+   force_reconnect() (threshold env STT_RECONNECT_NO_TX, default 1).
+   Quiet turns (rms<1000) reset the streak — those are just silence.
+3. Wired in bot.py: bc_processor.stt_service = stt when the hook exists.
+
+### Root cause of turn-5 (and the 5 loud no-transcript turns today)
+Deepgram silently stops returning frames on a live websocket —
+keepalives continue so the existing 45 s watchdog does NOT fire. The
+server-side stream dies while the socket looks healthy. Today's 5
+real-speech failures (rms 4.7k-12.1k) clustered at 14:46 (3 turns),
+14:51, and 15:18. This is distinct from the WAN flapping (NET-0001,
+1011 errors): at 15:18 the WS was freshly connected and TTFB was
+normal, yet zero frames came back for a loud utterance.
+
+### NET-0001 also active during testing
+28 Deepgram 1011 errors 15:20-15:27 (20% packet loss on wlan0 via the
+SHARC-pool subnet again — default route is via 192.168.100.83 wlan0,
+not eth0). This is the known WAN instability; fixes are tracked
+separately (pin default route to eth0). Test turns were still
+processed between flaps.
