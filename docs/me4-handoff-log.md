@@ -1264,3 +1264,13 @@ Restart at 16:46; run 4287fbb682; Deepgram connected; zero errors.
 The remaining open item is the deferred BACKCHANNEL_NO_TRANSCRIPT_S
 bump (4.6 s -> 7 s) to reduce apology-then-answer races; deferred by
 operator decision.
+
+### Service env confirmed at 16:50
+Running process has MEMORY_DB_DIR=/dev/shm/turn-memory (tmpfs active).
+STT_RECONNECT_NO_TX is unset in env - the code default of 1 turn is
+active, which is correct for the silent-drop fix. VAD_STOP_SECS=0.5
+and BACKCHANNEL_NO_TRANSCRIPT_S=8 are in the env file (second change
+pending a service restart at the operator's convenience - the running
+process still has the old BACKCHANNEL_NO_TRANSCRIPT_S default of 5 s
+for the bail deadline; the vad_stop_secs 0.5 change IS live since the
+service was restarted after the env was updated).
