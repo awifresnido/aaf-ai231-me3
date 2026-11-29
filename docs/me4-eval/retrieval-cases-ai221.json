@@ -1,0 +1,17 @@
+[
+  {"id":"a01-title","question":"Based on the report, what is the title of the paper?","gold":["report-01"]},
+  {"id":"a02-author","question":"Who is the author of the report?","gold":["report-01"]},
+  {"id":"a04-section3","question":"What is section three?","gold":["report-03"]},
+  {"id":"a10-physics-eq","question":"What is the physics baseline equation in the report?","gold":["report-08"]},
+  {"id":"a11-abstract-paraphrase","question":"Why was a hybrid approach needed for the plant?","gold":["abstract-1"]},
+  {"id":"a12-operational-mask","question":"What conditions define the operational mask in the study?","gold":["report-10"]},
+  {"id":"a13-data-period","question":"What period does the data cover?","gold":["report-09"]},
+  {"id":"a14-limitations","question":"What are the limitations and future work of the study?","gold":["report-41","report-40"]},
+  {"id":"a15-objectives","question":"Enumerate the objectives of the study.","gold":["report-05"]},
+  {"id":"a16-toc-outrank","question":"What methods are compared in the study?","gold":["report-06","report-07"]},
+  {"id":"a20-fig2","question":"What does Figure 2 on page 8 show?","gold":["report-08"]},
+  {"id":"a21-table","question":"What error metrics does the report report for the best model?","gold":["report-30"]},
+  {"id":"a22-model-toc-risk","question":"What is model A in the report?","gold":["report-12"]},
+  {"id":"a31-false-premise","question":"According to the report, what year did the plant shut down?","gold":[]},
+  {"id":"a32-other-corpus","question":"How much is the adult fare for the Tamarind ferry?","gold":[]}
+]

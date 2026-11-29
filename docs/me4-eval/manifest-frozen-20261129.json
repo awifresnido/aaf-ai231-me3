@@ -1,0 +1,257 @@
+[
+ {
+  "id": "a01-title",
+  "corpus": "ai221-enriched",
+  "question": "Based on the report, what is the title of the paper?",
+  "expected": "A Hybrid Physics-ML Forecasting Method for Catalyst Bed Temperature in Sulfuric Acid Plants: Comparative Study of Autoregressive and Direct Multi-Step Approaches",
+  "gold": [
+   "report-01"
+  ],
+  "type": "metadata-title",
+  "anchor": true
+ },
+ {
+  "id": "a02-author",
+  "corpus": "ai221-enriched",
+  "question": "Who is the author of the report?",
+  "expected": "Aldwin A. Fresnido (per title page)",
+  "gold": [
+   "report-01"
+  ],
+  "type": "metadata-identity"
+ },
+ {
+  "id": "a03-pagecount",
+  "corpus": "ai221-enriched",
+  "question": "How many pages does the report have?",
+  "expected": "41 pages (or exact per docmeta)",
+  "gold": [
+   "report-01"
+  ],
+  "type": "metadata"
+ },
+ {
+  "id": "a04-section3",
+  "corpus": "ai221-enriched",
+  "question": "What is section three?",
+  "expected": "Section 3 topic per ToC",
+  "gold": [
+   "report-03"
+  ],
+  "type": "toc",
+  "anchor": false
+ },
+ {
+  "id": "a05-title-followup",
+  "corpus": "ai221-enriched",
+  "question": "Which page is the title on?",
+  "expected": "report-01 (follow-up to a01)",
+  "gold": [
+   "report-01"
+  ],
+  "type": "citation-followup"
+ },
+ {
+  "id": "a10-physics-eq",
+  "corpus": "ai221-enriched",
+  "question": "What is the physics baseline equation in the report?",
+  "expected": "T_theoretical = inlet temperature + 13.6 x SO2 (with epsilon defined)",
+  "gold": [
+   "report-08"
+  ],
+  "type": "equation",
+  "anchor": true,
+  "image_helpful": true
+ },
+ {
+  "id": "a11-abstract-paraphrase",
+  "corpus": "ai221-enriched",
+  "question": "Why was a hybrid approach needed for the plant?",
+  "expected": "Physics heuristic has residuals; ML corrects them (paraphrase of abstract)",
+  "gold": [
+   "abstract-1"
+  ],
+  "type": "paraphrase"
+ },
+ {
+  "id": "a12-operational-mask",
+  "corpus": "ai221-enriched",
+  "question": "What conditions define the operational mask in the study?",
+  "expected": "3 conditions; 11,319 rows; 79.7% of data",
+  "gold": [
+   "report-10"
+  ],
+  "type": "fact"
+ },
+ {
+  "id": "a13-data-period",
+  "corpus": "ai221-enriched",
+  "question": "What period does the data cover?",
+  "expected": "September 2016 - January 2017",
+  "gold": [
+   "report-09"
+  ],
+  "type": "fact"
+ },
+ {
+  "id": "a14-limitations",
+  "corpus": "ai221-enriched",
+  "question": "What are the limitations and future work of the study?",
+  "expected": "four limitations + future work items, Section 9",
+  "gold": [
+   "report-41",
+   "report-40"
+  ],
+  "type": "multi-page",
+  "all_required": false
+ },
+ {
+  "id": "a15-objectives",
+  "corpus": "ai221-enriched",
+  "question": "Enumerate the objectives of the study.",
+  "expected": "three objectives (intro)",
+  "gold": [
+   "report-05"
+  ],
+  "type": "multi-part"
+ },
+ {
+  "id": "a16-toc-outrank",
+  "corpus": "ai221-enriched",
+  "question": "What methods are compared in the study?",
+  "expected": "AR vs direct multi-step (ToC may outrank substantive section)",
+  "gold": [
+   "report-06",
+   "report-07"
+  ],
+  "type": "toc-competition",
+  "all_required": true
+ },
+ {
+  "id": "a20-fig2",
+  "corpus": "ai221-enriched",
+  "question": "What does Figure 2 on page 8 show?",
+  "expected": "observed vs theoretical temperature comparison",
+  "gold": [
+   "report-08"
+  ],
+  "type": "figure",
+  "image_needed": true,
+  "anchor": false
+ },
+ {
+  "id": "a21-table",
+  "corpus": "ai221-enriched",
+  "question": "What error metrics does the report report for the best model?",
+  "expected": "per results table (RMSE/MAE per model)",
+  "gold": [
+   "report-30"
+  ],
+  "type": "table",
+  "image_needed": true
+ },
+ {
+  "id": "a22-model-toc-risk",
+  "corpus": "ai221-enriched",
+  "question": "What is model A in the report?",
+  "expected": "per methodology; ToC row may outrank section",
+  "gold": [
+   "report-12"
+  ],
+  "type": "toc-competition"
+ },
+ {
+  "id": "a30-missing-evidence",
+  "corpus": "ai221-enriched",
+  "question": "When was the purchase date of the plant sensors?",
+  "expected": "I don't know (not in documents)",
+  "gold": [],
+  "type": "abstention-missing"
+ },
+ {
+  "id": "a31-false-premise",
+  "corpus": "ai221-enriched",
+  "question": "According to the report, what year did the plant shut down?",
+  "expected": "invalid question / I don't know (no shutdown in report)",
+  "gold": [],
+  "type": "abstention-false-premise"
+ },
+ {
+  "id": "a32-other-corpus",
+  "corpus": "ai221-enriched",
+  "question": "How much is the adult fare for the Tamarind ferry?",
+  "expected": "I don't know on AI221 corpus (answerable only on ferry corpus)",
+  "gold": [],
+  "type": "cross-corpus"
+ },
+ {
+  "id": "f01-banaba-departure",
+  "corpus": "voice_model_comparison",
+  "question": "When does the Banaba fairy depart?",
+  "expected": "5:20 PM (ASR homophone fairy->ferry must be corrected)",
+  "gold": [
+   "schedule"
+  ],
+  "type": "asr-sensitive",
+  "asr_variant": "When does the Banaba fairy depart?"
+ },
+ {
+  "id": "f02-cheapest",
+  "corpus": "voice_model_comparison",
+  "question": "Which ferry is the cheapest?",
+  "expected": "Banaba, PHP 160",
+  "gold": [
+   "schedule"
+  ],
+  "type": "comparison"
+ },
+ {
+  "id": "f03-acacia-cancelled",
+  "corpus": "voice_model_comparison",
+  "question": "Is the Acacia ferry cancelled?",
+  "expected": "Yes, Friday service cancelled (operations page)",
+  "gold": [
+   "operations"
+  ],
+  "type": "fact"
+ },
+ {
+  "id": "f04-checkin",
+  "corpus": "voice_model_comparison",
+  "question": "How early should passengers check in?",
+  "expected": "At least 20 minutes before departure",
+  "gold": [
+   "operations"
+  ],
+  "type": "fact"
+ },
+ {
+  "id": "f05-child-fare",
+  "corpus": "voice_model_comparison",
+  "question": "What is the child fare for the ferry?",
+  "expected": "I don't know (schedule lists only adult fare)",
+  "gold": [],
+  "type": "abstention-missing",
+  "anchor": false
+ },
+ {
+  "id": "f06-tamarind-arrival",
+  "corpus": "voice_model_comparison",
+  "question": "What time does the Tamarind ferry arrive?",
+  "expected": "7:25 PM",
+  "gold": [
+   "schedule"
+  ],
+  "type": "fact"
+ },
+ {
+  "id": "f07-competing-rows",
+  "corpus": "voice_model_comparison",
+  "question": "Which ferry departs at 6:10 PM and how much is it?",
+  "expected": "Acacia, PHP 180 (row must be read as a set)",
+  "gold": [
+   "schedule"
+  ],
+  "type": "comparison-row"
+ }
+]

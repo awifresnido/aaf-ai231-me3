@@ -834,3 +834,81 @@ WSL config-smoke.BSwCsY and config-smoke.aN3H6B directories under
 The live voice service was switched back to ai221-enriched and verified
 active before these tests. The PDS collection remains indexed. No shadow
 configuration was put into the live spoken answer path.
+## 2026-11-29 — ME4 RAG evaluation: baseline, six-config comparison, one-adapter two-corpus test
+
+### 1. STATE SNAPSHOT
+Repo HEAD 14704e5 (memory-layer, clean). Isolated adapter 8012 and token
+proxy 8790 were found dead after the Pi reboot and restored:
+- 8012: tmux me4-ai221-adapter, ~/me4-ai221-pilot.qn5sot, env
+  ME4_VISION_MODEL=google/gemini-2.5-flash-lite, ME4_DOCUMENT_TITLES=1,
+  ME4_ARTIFACT_URL=http://192.168.5.11:8765.
+- 8790: tmux me4-voice-proxy, run from ~/me4-rag-bench/me4_voice_proxy.py
+  (NOT ~/voice-agent/ — that path does not exist).
+- Orin artifact server :8765 was down; root must be
+  ~/me4-evidence/ai221-pilot.I86L9L/evidence (hash-named PNGs), not pages/.
+voice_model_comparison (2 ferry pages, ids operations/schedule) was
+ingested into pilot.db so the isolated adapter serves both corpora.
+Manifest frozen: docs/me4-eval/manifest-frozen-20261129.json (25 cases,
+3 anchors: title, physics equation, recommendations-adjacent).
+
+### 2. DECISIONS & MEASUREMENTS
+Six-config retrieval run (--jobs 1, 15 cases, raw:
+~/.local/share/me4-lightrag/eval-20261129/results.jsonl):
+
+| Config | R@5 | R@10 | cov@10 | med ms | p95 ms |
+| --- | ---: | ---: | --- | ---: | ---: |
+| bm25 | 0.23 | 0.35 | 4/13 | 19 | 7,128 (outlier) |
+| bm25_multi_rrf | 0.15 | 0.42 | 5/13 | 1,262 | 2,862 |
+| bm25_rerank | 0.35 | 0.35 | 4/13 | 1,971 | 2,877 |
+| bm25_multi_rrf_rerank | 0.32 | 0.32 | 3/11 | 3,547 | 5,164 |
+| naive | 0.31 | 0.54 | 6/13 | 945 | 1,163 |
+| mix | 0.31 | 0.54 | 6/13 | 2,462 | 4,128 |
+
+Plain BM25 misses (absent from top-10): a02 author, a04 section-3, a12
+operational mask, a13 data-period, a20 Figure 2, a21 error-metrics
+table, a22 model A. Typed /answer still passed most because the title/
+metadata shortcut and GLM tolerance carry the voice path.
+
+Typed battery failures and first failing stage:
+- a05 title follow-up: wrong ("35. report-35", 5.99 s) - generation,
+  ambiguous question without follow-up context.
+- a10 physics equation: wrong page (cited report-40, 2.6 s) - retrieval
+  rank; gold control with report-08 answers exactly (0.82 s).
+- a20 Figure 2: wrong figure (Figure 14 ICA, cited report-18) -
+  retrieval + images only attach to top-2 ranked pages.
+- f02 cheapest: "I don't know" (regression) - comparison clause fired
+  on the live path before but did not this run.
+- Abstentions (a30/a31/a32/f05) all correct. Metadata 5-12 ms.
+
+Latency repeats (warm x3, 70 s idle cold): metadata 6 ms stable; ferry
+GLM 0.65-1.9 s; AI221 GLM 1.7-2.7 s warm, 2.1-2.3 s cold. Historical
+cold-SQLite penalty did not reproduce; single 7.1 s BM25 outlier.
+
+One-adapter two-corpus (pilot.db, both collections): alternation and
+6-way concurrent mixed batch kept every citation inside the requested
+collection (verified via ME4_TRACE). Unknown collection -> "I don't
+know"; cross-corpus question -> clean abstention. Mixed batch stretched
+AI221 generation to 5.9-8.5 s (generation, not retrieval). Verdict:
+one-adapter cutover is safe; rollback = restore two-instance env
+backup and restart me3-local-audio.service.
+
+ASR replay: "When does the Banaba fairy depart?" -> homophone rule
+corrected, answered 5:20 PM, cited schedule (0.83 s).
+
+### 3. OPEN ITEMS (ranked)
+1. Wire bm25_rerank into the live adapter /answer path (pi/me4_adapter.py
+   ::answer, after search_documents) and rerun the battery; acceptance =
+   a02/a12/a13/a21/a22 answered correctly. Cost ~2 s per answer.
+2. Image attachment by figure-number match in retrieved pages instead
+   of top-2 rank; acceptance = a20 cites report-08 for Figure 2.
+3. f02 "cheapest": trigger the comparison system clause before retrieval;
+   acceptance = Banaba PHP 160.
+4. One-adapter voice cutover with per-turn collection selection.
+5. Rerun retrieval to confirm the 7.1 s BM25 outlier (single sample).
+
+### 4. VERIFICATION COMMANDS
+    curl -fsS http://127.0.0.1:8012/health
+    curl -fsS http://127.0.0.1:8790/v1/models
+    python3 -c "import sqlite3;c=sqlite3.connect('/home/aldwinrpi4/me4-ai221-pilot.qn5sot/pilot.db');print(c.execute('SELECT collection,COUNT(*) FROM document_pages GROUP BY collection').fetchall())"
+    python3 /home/aldlinux/.hermes/projects/me3/docs/me4-eval/answer_battery.py
+    grep -a "ME4_TRACE" ~/me4-ai221-pilot.qn5sot/pilot-adapter.log | tail
