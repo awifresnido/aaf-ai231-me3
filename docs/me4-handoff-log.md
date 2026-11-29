@@ -1075,3 +1075,11 @@ overlapping.
 2. Move voice-agent-tools/memory.db (and pilot.db) off the stalling
    device (USB SSD or tmpfs + periodic flush).
 3. Replace the storage if stalls persist after (1).
+
+### Storage stall quantified in-run (2026-11-29 15:10)
+Run 7ff6c07a3e event-loop lag: n=22, p50=296ms, p90=12.7s, max=17.1s;
+14 of 22 heartbeats exceeded 200ms. Cause unchanged: sync SQLite commits
+on a stalling root device. RAM is not full (2.2 GB available of 3.8 GB);
+disk is 25% used. Fix direction confirmed: move turn-memory writes off
+the Pi root device — Jetson NVMe (339G free, sync <10ms) via the
+existing vcm_state SSH forced-command pattern is the candidate.
