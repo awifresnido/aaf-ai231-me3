@@ -1,7 +1,7 @@
 #!/bin/bash
 # ME4 50-Question Speech Battery - reading script for the operator.
-# Print this or read from a phone. Ask each question out loud, one at a
-# time, and WAIT for the bot to finish speaking before moving on.
+# Print this or read from a phone. Ask each question out loud, one at
+# a time, and WAIT for the bot to finish speaking before moving on.
 # Lines starting with '#' are your cues - do NOT read them aloud.
 
 echo "================================================================"
@@ -58,7 +58,7 @@ echo " Q32 When did the plant purchase its sensors?"
 echo " Q33 What year did the plant shut down?"
 echo " Q34 How much does the study cost to reproduce?"
 echo " Q35 What is the author's middle name?"
-echo " Q36 What is the capital of France?"    # chitchat control (not doc)
+echo " Q36 What is the capital of France?    (chitchat control, not doc)"
 echo ""
 echo "================================================================"
 echo " SECTION 6: FERRY CORPUS (6 questions) - switch collection if needed"

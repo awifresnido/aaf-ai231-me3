@@ -1206,3 +1206,21 @@ Session protocol: record the run id before starting (run=$(ls -t
 /dev/shm/voice-agent-diagnostics/ | head -1)); after the last question
 run bash ~/ai221-eval/50q_report.sh $run. Grade spoken replies against
 the expected answers in this script; latency comes from the report.
+
+### Speech battery ready for operator (15:55)
+Deployed to the Pi under ~/ai221-eval/: 50q_speech_script.sh (run to
+print all 50 questions by section), 50q_speech_script.txt (same text
+plain), and 50q_report.sh (turn-by-turn latency table from the run
+diagnostics: VAD->ASR delay, classifier, route, router/MCP, event-loop
+lag, user->audio totals; flags LATE ASR finals >2s and NO-TRANSCRIPT
+turns; verified against run 7ff6c07a3e).
+
+### Operator protocol for the battery
+1. Note the run id before the first question:
+   run=$(ls -t /dev/shm/voice-agent-diagnostics/ | head -1)
+2. Read each question aloud; wait for the bot to finish.
+3. Optionally note the expected answer next to each Q line as you go
+   (accuracy grading is by ear against the known AI221 answers).
+4. After Q50: bash ~/ai221-eval/50q_report.sh $run > results.txt
+5. Section 6 (ferry) requires switching the voice collection; section 7
+   exercises ASR homophone, deterministic comparison, interrupts, tools.
