@@ -1124,3 +1124,18 @@ script direction is Jetson-pulls; a push would need the reverse key).
 Add a restore step to the Pi boot sequence before demo day if turns
 written in the last 5 min matter (they are low-value summaries; losing
 them is acceptable per the 5000-row cap design).
+
+### Post-fix spoken test (run 9b4528e873, 15:15-15:20, tmpfs active)
+Turn-by-turn user->bot latency:
+- t1 smalltalk 2.59 s, t2 get_time 2.97 s (router 0.13, mcp 0.012),
+  t3 get_weather 2.68 s, t4 control_lights 4.02 s, t7 set_thermostat
+  1.37 s, t8 set_timer 1.41 s (both router 0.14 s, mcp 0.02 s).
+- t5 no-transcript (rms 11322, 4.6 s wait) -> 5.27 s; STT half-open
+  mode again, not storage.
+- t9 get_weather 15.76 s: mcp_s=12.1 s — the known geocode-API slow
+  path (up to ~8 s timeout + retry), NOT a storage or pipeline stall.
+Event-loop lag this run: n=8, p50=216 ms, p90=472 ms, max 472 ms —
+vs p50 296 ms / p90 12,678 ms / max 17,108 ms before the tmpfs fix.
+The multi-second storage stalls are gone. Tool turn smoothness
+(set_thermostat/set_timer 1.37-1.41 s user->audio) is back at the
+pre-stall level.
