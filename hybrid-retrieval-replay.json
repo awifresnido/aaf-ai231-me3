@@ -1,0 +1,2035 @@
+{
+  "source": "Hermes eval-20261129/results.jsonl",
+  "method": "Weighted page-level RRF, k=60, BM25 weight listed first; absent pages score zero; ties by page ID. On recorded branch error use surviving branch.",
+  "latency_estimate_note": "Median of per-case maximum saved branch times. Excludes failed pairs. No new endpoint timing.",
+  "estimates": {
+    "naive": {
+      "n": 14,
+      "median_ms": 945.45
+    },
+    "mix": {
+      "n": 15,
+      "median_ms": 2461.6
+    }
+  },
+  "summary": {
+    "bm25": {
+      "n": 13,
+      "errors": 0,
+      "R": [
+        0.231,
+        0.231,
+        0.346
+      ],
+      "N": [
+        0.202,
+        0.202,
+        0.242
+      ],
+      "A": [
+        3,
+        3,
+        4
+      ]
+    },
+    "bm25_multi_rrf": {
+      "n": 13,
+      "errors": 0,
+      "R": [
+        0.154,
+        0.154,
+        0.423
+      ],
+      "N": [
+        0.125,
+        0.125,
+        0.214
+      ],
+      "A": [
+        2,
+        2,
+        5
+      ]
+    },
+    "bm25_rerank": {
+      "n": 13,
+      "errors": 0,
+      "R": [
+        0.231,
+        0.346,
+        0.346
+      ],
+      "N": [
+        0.202,
+        0.256,
+        0.256
+      ],
+      "A": [
+        3,
+        4,
+        4
+      ]
+    },
+    "bm25_multi_rrf_rerank": {
+      "n": 11,
+      "errors": 2,
+      "R": [
+        0.182,
+        0.318,
+        0.318
+      ],
+      "N": [
+        0.148,
+        0.211,
+        0.211
+      ],
+      "A": [
+        2,
+        3,
+        3
+      ]
+    },
+    "naive": {
+      "n": 13,
+      "errors": 1,
+      "R": [
+        0.231,
+        0.308,
+        0.538
+      ],
+      "N": [
+        0.185,
+        0.223,
+        0.295
+      ],
+      "A": [
+        2,
+        3,
+        6
+      ]
+    },
+    "mix": {
+      "n": 13,
+      "errors": 0,
+      "R": [
+        0.231,
+        0.308,
+        0.538
+      ],
+      "N": [
+        0.185,
+        0.223,
+        0.3
+      ],
+      "A": [
+        2,
+        3,
+        6
+      ]
+    },
+    "bm25_naive_25_75": {
+      "n": 13,
+      "errors": 1,
+      "R": [
+        0.192,
+        0.269,
+        0.538
+      ],
+      "N": [
+        0.144,
+        0.177,
+        0.269
+      ],
+      "A": [
+        2,
+        3,
+        6
+      ]
+    },
+    "bm25_naive_50_50": {
+      "n": 13,
+      "errors": 1,
+      "R": [
+        0.154,
+        0.423,
+        0.462
+      ],
+      "N": [
+        0.125,
+        0.245,
+        0.262
+      ],
+      "A": [
+        2,
+        5,
+        5
+      ]
+    },
+    "bm25_naive_75_25": {
+      "n": 13,
+      "errors": 1,
+      "R": [
+        0.231,
+        0.269,
+        0.346
+      ],
+      "N": [
+        0.202,
+        0.223,
+        0.25
+      ],
+      "A": [
+        3,
+        3,
+        4
+      ]
+    },
+    "bm25_mix_25_75": {
+      "n": 13,
+      "errors": 0,
+      "R": [
+        0.192,
+        0.231,
+        0.538
+      ],
+      "N": [
+        0.144,
+        0.162,
+        0.266
+      ],
+      "A": [
+        2,
+        2,
+        6
+      ]
+    },
+    "bm25_mix_50_50": {
+      "n": 13,
+      "errors": 0,
+      "R": [
+        0.231,
+        0.385,
+        0.462
+      ],
+      "N": [
+        0.174,
+        0.249,
+        0.276
+      ],
+      "A": [
+        3,
+        4,
+        5
+      ]
+    },
+    "bm25_mix_75_25": {
+      "n": 13,
+      "errors": 0,
+      "R": [
+        0.231,
+        0.269,
+        0.346
+      ],
+      "N": [
+        0.202,
+        0.226,
+        0.253
+      ],
+      "A": [
+        3,
+        3,
+        4
+      ]
+    }
+  },
+  "rankings": [
+    {
+      "case": "a01-title",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-03",
+        "report-40",
+        "report-39",
+        "report-04",
+        "report-28",
+        "abstract-1",
+        "report-20",
+        "report-05"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a01-title",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-01",
+        "report-06",
+        "report-02",
+        "report-03",
+        "report-40",
+        "report-39",
+        "report-04",
+        "report-28",
+        "abstract-1",
+        "report-20"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a01-title",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-01",
+        "report-06",
+        "report-02",
+        "report-03",
+        "report-40",
+        "report-39",
+        "report-04",
+        "report-28",
+        "abstract-1",
+        "report-20"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a01-title",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-03",
+        "report-40",
+        "report-39",
+        "report-04",
+        "report-28",
+        "abstract-1",
+        "report-31",
+        "report-20"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a01-title",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-01",
+        "report-06",
+        "report-02",
+        "report-03",
+        "report-40",
+        "report-39",
+        "report-04",
+        "report-28",
+        "abstract-1",
+        "report-31"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a01-title",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-01",
+        "report-06",
+        "report-02",
+        "report-03",
+        "report-40",
+        "report-39",
+        "report-04",
+        "report-28",
+        "abstract-1",
+        "report-31"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a02-author",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-03",
+        "report-22",
+        "report-39",
+        "report-17",
+        "report-08",
+        "report-10",
+        "report-15"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a02-author",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-06",
+        "report-40",
+        "report-02",
+        "report-03",
+        "report-22",
+        "report-39",
+        "report-17",
+        "report-08",
+        "report-10",
+        "report-15"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a02-author",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-40",
+        "report-06",
+        "report-02",
+        "report-22",
+        "report-39",
+        "report-17",
+        "report-08",
+        "report-10",
+        "report-15",
+        "report-23"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a02-author",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-03",
+        "report-41",
+        "abstract-1",
+        "report-22",
+        "report-39",
+        "report-17",
+        "report-08"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a02-author",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-06",
+        "report-40",
+        "report-02",
+        "report-03",
+        "report-22",
+        "report-39",
+        "report-41",
+        "abstract-1",
+        "report-17",
+        "report-08"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a02-author",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-01"
+      ],
+      "pages": [
+        "report-40",
+        "report-06",
+        "report-02",
+        "report-22",
+        "report-39",
+        "report-17",
+        "report-08",
+        "report-10",
+        "report-15",
+        "report-23"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a04-section3",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-03"
+      ],
+      "pages": [
+        "report-06",
+        "report-05",
+        "report-02",
+        "report-03",
+        "report-18",
+        "report-07",
+        "report-36",
+        "report-20",
+        "report-37",
+        "report-21"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a04-section3",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-03"
+      ],
+      "pages": [
+        "report-06",
+        "report-05",
+        "report-02",
+        "report-03",
+        "report-18",
+        "report-07",
+        "report-36",
+        "report-20",
+        "report-37",
+        "report-21"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a04-section3",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-03"
+      ],
+      "pages": [
+        "report-06",
+        "report-05",
+        "report-18",
+        "report-07",
+        "report-36",
+        "report-20",
+        "report-37",
+        "report-21",
+        "report-10",
+        "report-22"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a04-section3",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-03"
+      ],
+      "pages": [
+        "report-06",
+        "report-05",
+        "report-18",
+        "report-07",
+        "report-02",
+        "report-03",
+        "report-15",
+        "report-19",
+        "report-11",
+        "report-23"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a04-section3",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-03"
+      ],
+      "pages": [
+        "report-06",
+        "report-18",
+        "report-07",
+        "report-05",
+        "report-02",
+        "report-03",
+        "report-36",
+        "report-15",
+        "report-20",
+        "report-37"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a04-section3",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-03"
+      ],
+      "pages": [
+        "report-06",
+        "report-18",
+        "report-07",
+        "report-05",
+        "report-36",
+        "report-20",
+        "report-37",
+        "report-21",
+        "report-10",
+        "report-22"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a10-physics-eq",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-06",
+        "report-08",
+        "report-21",
+        "report-02",
+        "report-40",
+        "report-22",
+        "report-30",
+        "abstract-1",
+        "report-28",
+        "report-05"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a10-physics-eq",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-21",
+        "report-08",
+        "report-22",
+        "report-40",
+        "report-30",
+        "abstract-1",
+        "report-18",
+        "report-28"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a10-physics-eq",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-22",
+        "report-21",
+        "report-40",
+        "report-08",
+        "report-30",
+        "abstract-1",
+        "report-18",
+        "report-04"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a10-physics-eq",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-06",
+        "report-08",
+        "report-21",
+        "report-02",
+        "report-40",
+        "report-22",
+        "report-30",
+        "report-28",
+        "report-05",
+        "report-32"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a10-physics-eq",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-21",
+        "report-08",
+        "report-22",
+        "report-40",
+        "report-30",
+        "report-18",
+        "report-28",
+        "report-05"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a10-physics-eq",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-22",
+        "report-21",
+        "report-40",
+        "report-08",
+        "report-30",
+        "report-18",
+        "abstract-1",
+        "report-04"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a11-abstract-paraphrase",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "abstract-1"
+      ],
+      "pages": [
+        "report-04",
+        "report-31",
+        "report-32",
+        "report-07",
+        "report-40",
+        "report-05",
+        "abstract-1",
+        "report-12",
+        "report-23",
+        "report-20"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a11-abstract-paraphrase",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "abstract-1"
+      ],
+      "pages": [
+        "report-04",
+        "report-31",
+        "report-40",
+        "report-07",
+        "abstract-1",
+        "report-05",
+        "report-32",
+        "report-01",
+        "report-12",
+        "report-39"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a11-abstract-paraphrase",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "abstract-1"
+      ],
+      "pages": [
+        "report-04",
+        "abstract-1",
+        "report-40",
+        "report-05",
+        "report-07",
+        "report-31",
+        "report-32",
+        "report-01",
+        "report-39",
+        "report-17"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a11-abstract-paraphrase",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "abstract-1"
+      ],
+      "pages": [
+        "report-04",
+        "report-31",
+        "report-32",
+        "report-07",
+        "report-40",
+        "abstract-1",
+        "report-05",
+        "report-39",
+        "report-30",
+        "report-12"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a11-abstract-paraphrase",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "abstract-1"
+      ],
+      "pages": [
+        "report-04",
+        "abstract-1",
+        "report-31",
+        "report-40",
+        "report-07",
+        "report-32",
+        "report-05",
+        "report-39",
+        "report-01",
+        "report-30"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a11-abstract-paraphrase",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "abstract-1"
+      ],
+      "pages": [
+        "report-04",
+        "abstract-1",
+        "report-40",
+        "report-07",
+        "report-05",
+        "report-31",
+        "report-32",
+        "report-39",
+        "report-01",
+        "report-17"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a12-operational-mask",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-10"
+      ],
+      "pages": [
+        "report-07",
+        "report-02",
+        "report-14",
+        "report-05",
+        "report-34",
+        "report-26",
+        "report-33",
+        "report-23",
+        "report-10",
+        "report-03"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a12-operational-mask",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-10"
+      ],
+      "pages": [
+        "report-07",
+        "report-02",
+        "report-05",
+        "report-14",
+        "report-08",
+        "report-34",
+        "report-26",
+        "report-18",
+        "report-33",
+        "report-40"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a12-operational-mask",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-10"
+      ],
+      "pages": [
+        "report-07",
+        "report-05",
+        "report-02",
+        "report-14",
+        "report-08",
+        "report-18",
+        "report-40",
+        "report-35",
+        "report-09",
+        "report-01"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a12-operational-mask",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-10"
+      ],
+      "pages": [
+        "report-07",
+        "report-02",
+        "report-14",
+        "report-05",
+        "report-34",
+        "report-26",
+        "report-33",
+        "report-23",
+        "report-10",
+        "report-06"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a12-operational-mask",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-10"
+      ],
+      "pages": [
+        "report-07",
+        "report-02",
+        "report-05",
+        "report-14",
+        "report-08",
+        "report-34",
+        "report-26",
+        "report-18",
+        "report-33",
+        "report-40"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a12-operational-mask",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-10"
+      ],
+      "pages": [
+        "report-07",
+        "report-05",
+        "report-02",
+        "report-14",
+        "report-08",
+        "report-18",
+        "report-40",
+        "report-35",
+        "report-09",
+        "report-01"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a13-data-period",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-09"
+      ],
+      "pages": [
+        "report-07",
+        "report-14",
+        "report-10",
+        "report-34",
+        "report-26",
+        "report-02",
+        "report-33",
+        "report-11",
+        "report-27",
+        "report-37"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a13-data-period",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-09"
+      ],
+      "pages": [
+        "report-07",
+        "report-14",
+        "report-10",
+        "report-28",
+        "report-34",
+        "report-18",
+        "report-26",
+        "report-02",
+        "report-03",
+        "report-33"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a13-data-period",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-09"
+      ],
+      "pages": [
+        "report-07",
+        "report-10",
+        "report-14",
+        "report-28",
+        "report-18",
+        "report-03",
+        "report-21",
+        "report-29",
+        "report-25",
+        "report-22"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a13-data-period",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-09"
+      ],
+      "pages": [
+        "report-07",
+        "report-14",
+        "report-34",
+        "report-26",
+        "report-02",
+        "report-33",
+        "report-11",
+        "report-30",
+        "report-27",
+        "report-17"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a13-data-period",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-09"
+      ],
+      "pages": [
+        "report-07",
+        "report-14",
+        "report-28",
+        "report-10",
+        "report-34",
+        "report-18",
+        "report-26",
+        "report-02",
+        "report-03",
+        "report-33"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a13-data-period",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-09"
+      ],
+      "pages": [
+        "report-07",
+        "report-14",
+        "report-28",
+        "report-10",
+        "report-18",
+        "report-03",
+        "report-21",
+        "report-29",
+        "report-25",
+        "report-22"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a14-limitations",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-40",
+        "report-41"
+      ],
+      "pages": [
+        "report-39",
+        "report-06",
+        "report-04",
+        "report-03",
+        "report-05",
+        "report-40",
+        "report-02",
+        "report-20",
+        "report-28",
+        "report-13"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a14-limitations",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-40",
+        "report-41"
+      ],
+      "pages": [
+        "report-06",
+        "report-39",
+        "report-04",
+        "report-03",
+        "report-05",
+        "report-40",
+        "report-18",
+        "report-02",
+        "report-21",
+        "report-20"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a14-limitations",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-40",
+        "report-41"
+      ],
+      "pages": [
+        "report-06",
+        "report-04",
+        "report-39",
+        "report-05",
+        "report-03",
+        "report-18",
+        "report-21",
+        "report-35",
+        "report-29",
+        "report-25"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a14-limitations",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-40",
+        "report-41"
+      ],
+      "pages": [
+        "report-39",
+        "report-06",
+        "report-04",
+        "report-03",
+        "report-40",
+        "report-02",
+        "report-28",
+        "report-20",
+        "report-13",
+        "report-26"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a14-limitations",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-40",
+        "report-41"
+      ],
+      "pages": [
+        "report-06",
+        "report-39",
+        "report-04",
+        "report-03",
+        "report-40",
+        "report-05",
+        "report-18",
+        "report-02",
+        "report-21",
+        "report-28"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a14-limitations",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-40",
+        "report-41"
+      ],
+      "pages": [
+        "report-06",
+        "report-04",
+        "report-39",
+        "report-03",
+        "report-05",
+        "report-18",
+        "report-21",
+        "report-35",
+        "report-29",
+        "report-25"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a15-objectives",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-05"
+      ],
+      "pages": [
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-13",
+        "report-39",
+        "report-07",
+        "report-03",
+        "report-20",
+        "report-26",
+        "report-23"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a15-objectives",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-05"
+      ],
+      "pages": [
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-13",
+        "report-39",
+        "report-07",
+        "report-03",
+        "report-25",
+        "report-01",
+        "abstract-1"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a15-objectives",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-05"
+      ],
+      "pages": [
+        "report-05",
+        "report-02",
+        "report-13",
+        "report-06",
+        "report-39",
+        "report-07",
+        "report-25",
+        "report-01",
+        "abstract-1",
+        "report-40"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a15-objectives",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-05"
+      ],
+      "pages": [
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-13",
+        "report-39",
+        "report-07",
+        "report-03",
+        "report-26",
+        "report-20",
+        "report-23"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a15-objectives",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-05"
+      ],
+      "pages": [
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-13",
+        "report-39",
+        "report-07",
+        "report-03",
+        "report-25",
+        "report-01",
+        "abstract-1"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a15-objectives",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-05"
+      ],
+      "pages": [
+        "report-05",
+        "report-02",
+        "report-13",
+        "report-06",
+        "report-39",
+        "report-07",
+        "report-25",
+        "report-01",
+        "abstract-1",
+        "report-40"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a16-toc-outrank",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-06",
+        "report-07"
+      ],
+      "pages": [
+        "report-06",
+        "abstract-1",
+        "report-25",
+        "report-35",
+        "report-26",
+        "report-23",
+        "report-03",
+        "report-13",
+        "report-29",
+        "report-40"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a16-toc-outrank",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-06",
+        "report-07"
+      ],
+      "pages": [
+        "abstract-1",
+        "report-25",
+        "report-06",
+        "report-35",
+        "report-01",
+        "report-26",
+        "report-23",
+        "report-18",
+        "report-03",
+        "report-32"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a16-toc-outrank",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-06",
+        "report-07"
+      ],
+      "pages": [
+        "abstract-1",
+        "report-35",
+        "report-25",
+        "report-06",
+        "report-01",
+        "report-18",
+        "report-32",
+        "report-04",
+        "report-28",
+        "report-10"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a16-toc-outrank",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-06",
+        "report-07"
+      ],
+      "pages": [
+        "report-06",
+        "abstract-1",
+        "report-25",
+        "report-28",
+        "report-26",
+        "report-23",
+        "report-03",
+        "report-29",
+        "report-13",
+        "report-21"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a16-toc-outrank",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-06",
+        "report-07"
+      ],
+      "pages": [
+        "abstract-1",
+        "report-25",
+        "report-06",
+        "report-28",
+        "report-01",
+        "report-26",
+        "report-23",
+        "report-35",
+        "report-18",
+        "report-03"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a16-toc-outrank",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-06",
+        "report-07"
+      ],
+      "pages": [
+        "abstract-1",
+        "report-25",
+        "report-06",
+        "report-28",
+        "report-01",
+        "report-35",
+        "report-18",
+        "report-32",
+        "report-04",
+        "report-10"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a20-fig2",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-37",
+        "report-03",
+        "report-16",
+        "report-02",
+        "report-14",
+        "report-19",
+        "report-11",
+        "report-36",
+        "report-07",
+        "report-34"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a20-fig2",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-03",
+        "report-37",
+        "report-16",
+        "report-18",
+        "report-02",
+        "report-28",
+        "report-14",
+        "report-15",
+        "report-10",
+        "report-19"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a20-fig2",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-03",
+        "report-37",
+        "report-18",
+        "report-28",
+        "report-15",
+        "report-10",
+        "report-29",
+        "report-17",
+        "report-22",
+        "report-21"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a20-fig2",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-37",
+        "report-03",
+        "report-15",
+        "report-17",
+        "report-16",
+        "report-02",
+        "report-14",
+        "report-19",
+        "report-11",
+        "report-36"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a20-fig2",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-03",
+        "report-37",
+        "report-15",
+        "report-17",
+        "report-16",
+        "report-18",
+        "report-02",
+        "report-28",
+        "report-14",
+        "report-19"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a20-fig2",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-08"
+      ],
+      "pages": [
+        "report-03",
+        "report-15",
+        "report-37",
+        "report-17",
+        "report-18",
+        "report-28",
+        "report-10",
+        "report-29",
+        "report-22",
+        "report-21"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a21-table",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-30"
+      ],
+      "pages": [
+        "report-06",
+        "report-29",
+        "report-22",
+        "report-31",
+        "report-26",
+        "report-38",
+        "report-30",
+        "report-25",
+        "report-21",
+        "report-35"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a21-table",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-30"
+      ],
+      "pages": [
+        "report-29",
+        "report-06",
+        "report-22",
+        "report-28",
+        "abstract-1",
+        "report-31",
+        "report-26",
+        "report-38",
+        "report-40",
+        "report-18"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a21-table",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-30"
+      ],
+      "pages": [
+        "report-29",
+        "report-06",
+        "report-22",
+        "report-28",
+        "abstract-1",
+        "report-40",
+        "report-18",
+        "report-03",
+        "report-24",
+        "report-10"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a21-table",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-30"
+      ],
+      "pages": [
+        "report-06",
+        "report-29",
+        "report-22",
+        "report-31",
+        "report-26",
+        "report-38",
+        "report-30",
+        "report-25",
+        "report-21",
+        "report-35"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a21-table",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-30"
+      ],
+      "pages": [
+        "report-29",
+        "report-06",
+        "report-22",
+        "report-28",
+        "abstract-1",
+        "report-31",
+        "report-26",
+        "report-40",
+        "report-18",
+        "report-38"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a21-table",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-30"
+      ],
+      "pages": [
+        "report-29",
+        "report-06",
+        "report-22",
+        "report-28",
+        "abstract-1",
+        "report-40",
+        "report-18",
+        "report-03",
+        "report-24",
+        "report-10"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a22-model-toc-risk",
+      "config": "bm25_naive_25_75",
+      "gold": [
+        "report-12"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-20",
+        "report-40",
+        "report-28",
+        "report-38",
+        "report-21",
+        "report-03",
+        "report-30",
+        "report-07"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a22-model-toc-risk",
+      "config": "bm25_naive_50_50",
+      "gold": [
+        "report-12"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-20",
+        "report-28",
+        "report-18",
+        "report-22",
+        "report-38",
+        "report-21",
+        "report-03"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a22-model-toc-risk",
+      "config": "bm25_naive_75_25",
+      "gold": [
+        "report-12"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-20",
+        "report-28",
+        "report-18",
+        "report-22",
+        "report-39",
+        "report-15",
+        "report-17"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a22-model-toc-risk",
+      "config": "bm25_mix_25_75",
+      "gold": [
+        "report-12"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-20",
+        "report-40",
+        "report-28",
+        "report-38",
+        "report-21",
+        "report-03",
+        "report-30",
+        "report-07"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a22-model-toc-risk",
+      "config": "bm25_mix_50_50",
+      "gold": [
+        "report-12"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-20",
+        "report-28",
+        "report-18",
+        "report-22",
+        "report-38",
+        "report-21",
+        "report-03"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a22-model-toc-risk",
+      "config": "bm25_mix_75_25",
+      "gold": [
+        "report-12"
+      ],
+      "pages": [
+        "report-06",
+        "report-02",
+        "report-40",
+        "report-20",
+        "report-28",
+        "report-18",
+        "report-22",
+        "report-39",
+        "report-15",
+        "report-17"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a31-false-premise",
+      "config": "bm25_naive_25_75",
+      "gold": [],
+      "pages": [
+        "report-07",
+        "report-05",
+        "report-40",
+        "report-39",
+        "report-14",
+        "report-04",
+        "report-34",
+        "report-33",
+        "report-18",
+        "report-06"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a31-false-premise",
+      "config": "bm25_naive_50_50",
+      "gold": [],
+      "pages": [
+        "report-07",
+        "report-05",
+        "report-40",
+        "report-39",
+        "report-18",
+        "report-14",
+        "report-04",
+        "report-06",
+        "abstract-1",
+        "report-34"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a31-false-premise",
+      "config": "bm25_naive_75_25",
+      "gold": [],
+      "pages": [
+        "report-07",
+        "report-40",
+        "report-05",
+        "report-39",
+        "report-18",
+        "report-06",
+        "abstract-1",
+        "report-22",
+        "report-01",
+        "report-02"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a31-false-premise",
+      "config": "bm25_mix_25_75",
+      "gold": [],
+      "pages": [
+        "report-07",
+        "report-05",
+        "report-40",
+        "report-39",
+        "abstract-1",
+        "report-14",
+        "report-04",
+        "report-34",
+        "report-33",
+        "report-37"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a31-false-premise",
+      "config": "bm25_mix_50_50",
+      "gold": [],
+      "pages": [
+        "report-07",
+        "report-05",
+        "report-40",
+        "abstract-1",
+        "report-39",
+        "report-18",
+        "report-14",
+        "report-04",
+        "report-06",
+        "report-34"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a31-false-premise",
+      "config": "bm25_mix_75_25",
+      "gold": [],
+      "pages": [
+        "report-07",
+        "report-40",
+        "report-05",
+        "abstract-1",
+        "report-39",
+        "report-18",
+        "report-06",
+        "report-22",
+        "report-01",
+        "report-02"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a32-other-corpus",
+      "config": "bm25_naive_25_75",
+      "gold": [],
+      "pages": [
+        "report-21",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-40",
+        "report-39",
+        "report-20",
+        "report-25"
+      ],
+      "branch_error": "RuntimeError"
+    },
+    {
+      "case": "a32-other-corpus",
+      "config": "bm25_naive_50_50",
+      "gold": [],
+      "pages": [
+        "report-21",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-40",
+        "report-39",
+        "report-20",
+        "report-25"
+      ],
+      "branch_error": "RuntimeError"
+    },
+    {
+      "case": "a32-other-corpus",
+      "config": "bm25_naive_75_25",
+      "gold": [],
+      "pages": [
+        "report-21",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-40",
+        "report-39",
+        "report-20",
+        "report-25"
+      ],
+      "branch_error": "RuntimeError"
+    },
+    {
+      "case": "a32-other-corpus",
+      "config": "bm25_mix_25_75",
+      "gold": [],
+      "pages": [
+        "report-21",
+        "report-40",
+        "report-08",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-39",
+        "report-20"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a32-other-corpus",
+      "config": "bm25_mix_50_50",
+      "gold": [],
+      "pages": [
+        "report-21",
+        "report-40",
+        "report-08",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-39",
+        "report-20"
+      ],
+      "branch_error": null
+    },
+    {
+      "case": "a32-other-corpus",
+      "config": "bm25_mix_75_25",
+      "gold": [],
+      "pages": [
+        "report-21",
+        "report-40",
+        "report-36",
+        "report-35",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-39",
+        "report-20",
+        "report-25"
+      ],
+      "branch_error": null
+    }
+  ]
+}

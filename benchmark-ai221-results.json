@@ -1,0 +1,7932 @@
+{
+  "summaries": {
+    "bm25": {
+      "all": {
+        "ranked_at_2": {
+          "recall": 0.589,
+          "ndcg": 0.572,
+          "all_evidence": 16,
+          "labeled": 28
+        },
+        "ranked_at_5": {
+          "recall": 0.673,
+          "ndcg": 0.608,
+          "all_evidence": 18,
+          "labeled": 28
+        },
+        "ranked_at_10": {
+          "recall": 0.857,
+          "ndcg": 0.676,
+          "all_evidence": 24,
+          "labeled": 28
+        },
+        "text_at_5": {
+          "recall": 0.78,
+          "ndcg": 0.711,
+          "all_evidence": 21,
+          "labeled": 28
+        }
+      },
+      "development": {
+        "ranked_at_2": {
+          "recall": 0.632,
+          "ndcg": 0.632,
+          "all_evidence": 12,
+          "labeled": 19
+        },
+        "ranked_at_5": {
+          "recall": 0.632,
+          "ndcg": 0.632,
+          "all_evidence": 12,
+          "labeled": 19
+        },
+        "ranked_at_10": {
+          "recall": 0.789,
+          "ndcg": 0.688,
+          "all_evidence": 15,
+          "labeled": 19
+        },
+        "text_at_5": {
+          "recall": 0.737,
+          "ndcg": 0.737,
+          "all_evidence": 14,
+          "labeled": 19
+        }
+      },
+      "holdout": {
+        "ranked_at_2": {
+          "recall": 0.5,
+          "ndcg": 0.446,
+          "all_evidence": 4,
+          "labeled": 9
+        },
+        "ranked_at_5": {
+          "recall": 0.759,
+          "ndcg": 0.56,
+          "all_evidence": 6,
+          "labeled": 9
+        },
+        "ranked_at_10": {
+          "recall": 1.0,
+          "ndcg": 0.651,
+          "all_evidence": 9,
+          "labeled": 9
+        },
+        "text_at_5": {
+          "recall": 0.87,
+          "ndcg": 0.656,
+          "all_evidence": 7,
+          "labeled": 9
+        }
+      }
+    },
+    "bm25_depth25": {
+      "all": {
+        "ranked_at_2": {
+          "recall": 0.589,
+          "ndcg": 0.572,
+          "all_evidence": 16,
+          "labeled": 28
+        },
+        "ranked_at_5": {
+          "recall": 0.673,
+          "ndcg": 0.608,
+          "all_evidence": 18,
+          "labeled": 28
+        },
+        "ranked_at_10": {
+          "recall": 0.857,
+          "ndcg": 0.676,
+          "all_evidence": 24,
+          "labeled": 28
+        },
+        "text_at_5": {
+          "recall": 0.78,
+          "ndcg": 0.711,
+          "all_evidence": 21,
+          "labeled": 28
+        },
+        "ranked_at_25": {
+          "recall": 0.964,
+          "ndcg": 0.704,
+          "all_evidence": 27,
+          "labeled": 28
+        }
+      },
+      "development": {
+        "ranked_at_2": {
+          "recall": 0.632,
+          "ndcg": 0.632,
+          "all_evidence": 12,
+          "labeled": 19
+        },
+        "ranked_at_5": {
+          "recall": 0.632,
+          "ndcg": 0.632,
+          "all_evidence": 12,
+          "labeled": 19
+        },
+        "ranked_at_10": {
+          "recall": 0.789,
+          "ndcg": 0.688,
+          "all_evidence": 15,
+          "labeled": 19
+        },
+        "text_at_5": {
+          "recall": 0.737,
+          "ndcg": 0.737,
+          "all_evidence": 14,
+          "labeled": 19
+        }
+      },
+      "holdout": {
+        "ranked_at_2": {
+          "recall": 0.5,
+          "ndcg": 0.446,
+          "all_evidence": 4,
+          "labeled": 9
+        },
+        "ranked_at_5": {
+          "recall": 0.759,
+          "ndcg": 0.56,
+          "all_evidence": 6,
+          "labeled": 9
+        },
+        "ranked_at_10": {
+          "recall": 1.0,
+          "ndcg": 0.651,
+          "all_evidence": 9,
+          "labeled": 9
+        },
+        "text_at_5": {
+          "recall": 0.87,
+          "ndcg": 0.656,
+          "all_evidence": 7,
+          "labeled": 9
+        }
+      }
+    },
+    "tfidf": {
+      "all": {
+        "ranked_at_2": {
+          "recall": 0.72,
+          "ndcg": 0.697,
+          "all_evidence": 19,
+          "labeled": 28
+        },
+        "ranked_at_5": {
+          "recall": 0.827,
+          "ndcg": 0.739,
+          "all_evidence": 22,
+          "labeled": 28
+        },
+        "ranked_at_10": {
+          "recall": 0.875,
+          "ndcg": 0.756,
+          "all_evidence": 24,
+          "labeled": 28
+        },
+        "text_at_5": {
+          "recall": 0.863,
+          "ndcg": 0.775,
+          "all_evidence": 23,
+          "labeled": 28
+        }
+      },
+      "development": {
+        "ranked_at_2": {
+          "recall": 0.684,
+          "ndcg": 0.645,
+          "all_evidence": 13,
+          "labeled": 19
+        },
+        "ranked_at_5": {
+          "recall": 0.789,
+          "ndcg": 0.694,
+          "all_evidence": 15,
+          "labeled": 19
+        },
+        "ranked_at_10": {
+          "recall": 0.842,
+          "ndcg": 0.712,
+          "all_evidence": 16,
+          "labeled": 19
+        },
+        "text_at_5": {
+          "recall": 0.842,
+          "ndcg": 0.747,
+          "all_evidence": 16,
+          "labeled": 19
+        }
+      },
+      "holdout": {
+        "ranked_at_2": {
+          "recall": 0.796,
+          "ndcg": 0.805,
+          "all_evidence": 6,
+          "labeled": 9
+        },
+        "ranked_at_5": {
+          "recall": 0.907,
+          "ndcg": 0.834,
+          "all_evidence": 7,
+          "labeled": 9
+        },
+        "ranked_at_10": {
+          "recall": 0.944,
+          "ndcg": 0.85,
+          "all_evidence": 8,
+          "labeled": 9
+        },
+        "text_at_5": {
+          "recall": 0.907,
+          "ndcg": 0.834,
+          "all_evidence": 7,
+          "labeled": 9
+        }
+      }
+    },
+    "bm25_tfidf_25": {
+      "all": {
+        "ranked_at_2": {
+          "recall": 0.708,
+          "ndcg": 0.656,
+          "all_evidence": 19,
+          "labeled": 28
+        },
+        "ranked_at_5": {
+          "recall": 0.792,
+          "ndcg": 0.691,
+          "all_evidence": 21,
+          "labeled": 28
+        },
+        "ranked_at_10": {
+          "recall": 0.875,
+          "ndcg": 0.719,
+          "all_evidence": 24,
+          "labeled": 28
+        },
+        "text_at_5": {
+          "recall": 0.827,
+          "ndcg": 0.727,
+          "all_evidence": 22,
+          "labeled": 28
+        }
+      },
+      "development": {
+        "ranked_at_2": {
+          "recall": 0.632,
+          "ndcg": 0.612,
+          "all_evidence": 12,
+          "labeled": 19
+        },
+        "ranked_at_5": {
+          "recall": 0.737,
+          "ndcg": 0.659,
+          "all_evidence": 14,
+          "labeled": 19
+        },
+        "ranked_at_10": {
+          "recall": 0.842,
+          "ndcg": 0.691,
+          "all_evidence": 16,
+          "labeled": 19
+        },
+        "text_at_5": {
+          "recall": 0.789,
+          "ndcg": 0.711,
+          "all_evidence": 15,
+          "labeled": 19
+        }
+      },
+      "holdout": {
+        "ranked_at_2": {
+          "recall": 0.87,
+          "ndcg": 0.75,
+          "all_evidence": 7,
+          "labeled": 9
+        },
+        "ranked_at_5": {
+          "recall": 0.907,
+          "ndcg": 0.76,
+          "all_evidence": 7,
+          "labeled": 9
+        },
+        "ranked_at_10": {
+          "recall": 0.944,
+          "ndcg": 0.777,
+          "all_evidence": 8,
+          "labeled": 9
+        },
+        "text_at_5": {
+          "recall": 0.907,
+          "ndcg": 0.76,
+          "all_evidence": 7,
+          "labeled": 9
+        }
+      }
+    },
+    "bm25_tfidf_50": {
+      "all": {
+        "ranked_at_2": {
+          "recall": 0.708,
+          "ndcg": 0.64,
+          "all_evidence": 19,
+          "labeled": 28
+        },
+        "ranked_at_5": {
+          "recall": 0.756,
+          "ndcg": 0.661,
+          "all_evidence": 20,
+          "labeled": 28
+        },
+        "ranked_at_10": {
+          "recall": 0.929,
+          "ndcg": 0.718,
+          "all_evidence": 26,
+          "labeled": 28
+        },
+        "text_at_5": {
+          "recall": 0.827,
+          "ndcg": 0.733,
+          "all_evidence": 22,
+          "labeled": 28
+        }
+      },
+      "development": {
+        "ranked_at_2": {
+          "recall": 0.684,
+          "ndcg": 0.665,
+          "all_evidence": 13,
+          "labeled": 19
+        },
+        "ranked_at_5": {
+          "recall": 0.684,
+          "ndcg": 0.665,
+          "all_evidence": 13,
+          "labeled": 19
+        },
+        "ranked_at_10": {
+          "recall": 0.895,
+          "ndcg": 0.731,
+          "all_evidence": 17,
+          "labeled": 19
+        },
+        "text_at_5": {
+          "recall": 0.789,
+          "ndcg": 0.77,
+          "all_evidence": 15,
+          "labeled": 19
+        }
+      },
+      "holdout": {
+        "ranked_at_2": {
+          "recall": 0.759,
+          "ndcg": 0.589,
+          "all_evidence": 6,
+          "labeled": 9
+        },
+        "ranked_at_5": {
+          "recall": 0.907,
+          "ndcg": 0.654,
+          "all_evidence": 7,
+          "labeled": 9
+        },
+        "ranked_at_10": {
+          "recall": 1.0,
+          "ndcg": 0.69,
+          "all_evidence": 9,
+          "labeled": 9
+        },
+        "text_at_5": {
+          "recall": 0.907,
+          "ndcg": 0.654,
+          "all_evidence": 7,
+          "labeled": 9
+        }
+      }
+    },
+    "bm25_tfidf_75": {
+      "all": {
+        "ranked_at_2": {
+          "recall": 0.589,
+          "ndcg": 0.572,
+          "all_evidence": 16,
+          "labeled": 28
+        },
+        "ranked_at_5": {
+          "recall": 0.744,
+          "ndcg": 0.644,
+          "all_evidence": 20,
+          "labeled": 28
+        },
+        "ranked_at_10": {
+          "recall": 0.857,
+          "ndcg": 0.685,
+          "all_evidence": 24,
+          "labeled": 28
+        },
+        "text_at_5": {
+          "recall": 0.815,
+          "ndcg": 0.715,
+          "all_evidence": 22,
+          "labeled": 28
+        }
+      },
+      "development": {
+        "ranked_at_2": {
+          "recall": 0.632,
+          "ndcg": 0.632,
+          "all_evidence": 12,
+          "labeled": 19
+        },
+        "ranked_at_5": {
+          "recall": 0.684,
+          "ndcg": 0.658,
+          "all_evidence": 13,
+          "labeled": 19
+        },
+        "ranked_at_10": {
+          "recall": 0.789,
+          "ndcg": 0.692,
+          "all_evidence": 15,
+          "labeled": 19
+        },
+        "text_at_5": {
+          "recall": 0.789,
+          "ndcg": 0.763,
+          "all_evidence": 15,
+          "labeled": 19
+        }
+      },
+      "holdout": {
+        "ranked_at_2": {
+          "recall": 0.5,
+          "ndcg": 0.446,
+          "all_evidence": 4,
+          "labeled": 9
+        },
+        "ranked_at_5": {
+          "recall": 0.87,
+          "ndcg": 0.614,
+          "all_evidence": 7,
+          "labeled": 9
+        },
+        "ranked_at_10": {
+          "recall": 1.0,
+          "ndcg": 0.67,
+          "all_evidence": 9,
+          "labeled": 9
+        },
+        "text_at_5": {
+          "recall": 0.87,
+          "ndcg": 0.614,
+          "all_evidence": 7,
+          "labeled": 9
+        }
+      }
+    },
+    "bm25_depth25_tfidf_50": {
+      "all": {
+        "ranked_at_2": {
+          "recall": 0.708,
+          "ndcg": 0.64,
+          "all_evidence": 19,
+          "labeled": 28
+        },
+        "ranked_at_5": {
+          "recall": 0.792,
+          "ndcg": 0.675,
+          "all_evidence": 21,
+          "labeled": 28
+        },
+        "ranked_at_10": {
+          "recall": 0.875,
+          "ndcg": 0.705,
+          "all_evidence": 24,
+          "labeled": 28
+        },
+        "text_at_5": {
+          "recall": 0.863,
+          "ndcg": 0.747,
+          "all_evidence": 23,
+          "labeled": 28
+        }
+      },
+      "development": {
+        "ranked_at_2": {
+          "recall": 0.684,
+          "ndcg": 0.665,
+          "all_evidence": 13,
+          "labeled": 19
+        },
+        "ranked_at_5": {
+          "recall": 0.737,
+          "ndcg": 0.685,
+          "all_evidence": 14,
+          "labeled": 19
+        },
+        "ranked_at_10": {
+          "recall": 0.842,
+          "ndcg": 0.721,
+          "all_evidence": 16,
+          "labeled": 19
+        },
+        "text_at_5": {
+          "recall": 0.842,
+          "ndcg": 0.79,
+          "all_evidence": 16,
+          "labeled": 19
+        }
+      },
+      "holdout": {
+        "ranked_at_2": {
+          "recall": 0.759,
+          "ndcg": 0.589,
+          "all_evidence": 6,
+          "labeled": 9
+        },
+        "ranked_at_5": {
+          "recall": 0.907,
+          "ndcg": 0.654,
+          "all_evidence": 7,
+          "labeled": 9
+        },
+        "ranked_at_10": {
+          "recall": 0.944,
+          "ndcg": 0.671,
+          "all_evidence": 8,
+          "labeled": 9
+        },
+        "text_at_5": {
+          "recall": 0.907,
+          "ndcg": 0.654,
+          "all_evidence": 7,
+          "labeled": 9
+        }
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "case": "ai221-20",
+      "status": "requires conversation replay"
+    }
+  ],
+  "rows": [
+    {
+      "case": "ai221-01",
+      "split": "development",
+      "capability": "exact_title",
+      "gold": [
+        "report-01"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-02",
+        "report-07",
+        "report-22",
+        "report-25",
+        "report-38",
+        "report-13",
+        "report-30"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-02",
+        "report-07"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2613929973449558,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-01",
+      "split": "development",
+      "capability": "exact_title",
+      "gold": [
+        "report-01"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-02",
+        "report-07",
+        "report-22",
+        "report-25",
+        "report-38",
+        "report-13",
+        "report-30",
+        "report-28",
+        "report-24",
+        "report-35",
+        "report-39",
+        "report-15",
+        "report-12",
+        "report-08",
+        "report-21",
+        "report-36",
+        "report-09",
+        "report-05",
+        "report-26",
+        "report-23",
+        "report-17",
+        "report-14"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-02",
+        "report-07"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2613929973449558,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-01",
+      "split": "development",
+      "capability": "exact_title",
+      "gold": [
+        "report-01"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-30",
+        "report-13",
+        "report-24",
+        "report-28",
+        "report-06",
+        "report-35",
+        "report-08",
+        "report-38"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-30",
+        "report-13",
+        "report-24"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2613929973449558,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-01",
+      "split": "development",
+      "capability": "exact_title",
+      "gold": [
+        "report-01"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-30",
+        "report-13",
+        "report-06",
+        "report-38",
+        "report-24",
+        "report-28",
+        "report-35",
+        "report-08"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-30",
+        "report-13",
+        "report-06"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2613929973449558,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-01",
+      "split": "development",
+      "capability": "exact_title",
+      "gold": [
+        "report-01"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-30",
+        "report-13",
+        "report-38",
+        "report-02",
+        "report-07",
+        "report-24",
+        "report-22"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-30",
+        "report-13"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2613929973449558,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-01",
+      "split": "development",
+      "capability": "exact_title",
+      "gold": [
+        "report-01"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-13",
+        "report-30",
+        "report-38",
+        "report-02",
+        "report-07",
+        "report-22",
+        "report-25"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-13",
+        "report-30"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2613929973449558,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-01",
+      "split": "development",
+      "capability": "exact_title",
+      "gold": [
+        "report-01"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-30",
+        "report-13",
+        "report-24",
+        "report-28",
+        "report-38",
+        "report-35",
+        "report-08"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-06",
+        "report-30",
+        "report-13"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2613929973449558,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-02",
+      "split": "development",
+      "capability": "paraphrase",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-35",
+        "report-28",
+        "report-08",
+        "report-15",
+        "report-09",
+        "report-39",
+        "report-14",
+        "report-04"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-35",
+        "report-28",
+        "report-08"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.15745099517516792,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-02",
+      "split": "development",
+      "capability": "paraphrase",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-35",
+        "report-28",
+        "report-08",
+        "report-15",
+        "report-09",
+        "report-39",
+        "report-14",
+        "report-04",
+        "report-36",
+        "report-31",
+        "report-06",
+        "report-40",
+        "report-25",
+        "report-41",
+        "abstract-1",
+        "report-21",
+        "report-05",
+        "report-26",
+        "report-12",
+        "report-20",
+        "report-37",
+        "report-17",
+        "report-24"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-35",
+        "report-28",
+        "report-08"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.15745099517516792,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-02",
+      "split": "development",
+      "capability": "paraphrase",
+      "gold": [
+        "report-07"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-35",
+        "report-18",
+        "report-07",
+        "report-04",
+        "report-39",
+        "report-28",
+        "report-05",
+        "report-21",
+        "report-36",
+        "report-15"
+      ],
+      "text": [
+        "report-35",
+        "report-18",
+        "report-07",
+        "report-04",
+        "report-39"
+      ],
+      "images": [
+        "report-35",
+        "report-18"
+      ],
+      "lexical_ms": 0.15745099517516792,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-02",
+      "split": "development",
+      "capability": "paraphrase",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-35",
+        "report-18",
+        "report-07",
+        "report-04",
+        "report-28",
+        "report-39",
+        "report-15",
+        "report-05",
+        "report-21",
+        "report-36"
+      ],
+      "text": [
+        "report-35",
+        "report-18",
+        "report-07",
+        "report-04",
+        "report-28"
+      ],
+      "images": [
+        "report-35",
+        "report-18"
+      ],
+      "lexical_ms": 0.15745099517516792,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-02",
+      "split": "development",
+      "capability": "paraphrase",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-07",
+        "report-35",
+        "report-18",
+        "report-28",
+        "report-39",
+        "report-04",
+        "report-15",
+        "report-08",
+        "report-05",
+        "report-09"
+      ],
+      "text": [
+        "report-07",
+        "report-35",
+        "report-18",
+        "report-28",
+        "report-39"
+      ],
+      "images": [
+        "report-07",
+        "report-35"
+      ],
+      "lexical_ms": 0.15745099517516792,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-02",
+      "split": "development",
+      "capability": "paraphrase",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-35",
+        "report-28",
+        "report-15",
+        "report-39",
+        "report-04",
+        "report-08",
+        "report-09",
+        "report-14"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-35",
+        "report-28",
+        "report-15"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.15745099517516792,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-02",
+      "split": "development",
+      "capability": "paraphrase",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-07",
+        "report-35",
+        "report-18",
+        "report-28",
+        "report-39",
+        "report-04",
+        "report-15",
+        "report-36",
+        "report-05",
+        "report-21"
+      ],
+      "text": [
+        "report-07",
+        "report-35",
+        "report-18",
+        "report-28",
+        "report-39"
+      ],
+      "images": [
+        "report-07",
+        "report-35"
+      ],
+      "lexical_ms": 0.15745099517516792,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-03",
+      "split": "development",
+      "capability": "preprocessing_exception",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-31",
+        "report-12",
+        "report-29",
+        "report-22",
+        "report-05",
+        "report-21",
+        "report-08"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-31",
+        "report-12"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.17200299771502614,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-03",
+      "split": "development",
+      "capability": "preprocessing_exception",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-31",
+        "report-12",
+        "report-29",
+        "report-22",
+        "report-05",
+        "report-21",
+        "report-08",
+        "report-24",
+        "report-11",
+        "report-16",
+        "report-13",
+        "report-15",
+        "report-36",
+        "report-25",
+        "report-04",
+        "report-14",
+        "report-30",
+        "report-37",
+        "report-40",
+        "report-20",
+        "report-39",
+        "report-23"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-31",
+        "report-12"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.17200299771502614,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-03",
+      "split": "development",
+      "capability": "preprocessing_exception",
+      "gold": [
+        "report-07"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-08",
+        "report-28",
+        "report-12",
+        "report-05",
+        "report-22",
+        "report-29",
+        "report-11",
+        "report-40"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-08",
+        "report-28",
+        "report-12"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.17200299771502614,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-03",
+      "split": "development",
+      "capability": "preprocessing_exception",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-08",
+        "report-12",
+        "report-05",
+        "report-22",
+        "report-29",
+        "report-11",
+        "report-40"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-08",
+        "report-12"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.17200299771502614,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-03",
+      "split": "development",
+      "capability": "preprocessing_exception",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-12",
+        "report-08",
+        "report-05",
+        "report-29",
+        "report-22",
+        "report-31",
+        "report-11"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-12",
+        "report-08"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.17200299771502614,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-03",
+      "split": "development",
+      "capability": "preprocessing_exception",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-12",
+        "report-29",
+        "report-22",
+        "report-05",
+        "report-08",
+        "report-31",
+        "report-21"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-12",
+        "report-29"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.17200299771502614,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-03",
+      "split": "development",
+      "capability": "preprocessing_exception",
+      "gold": [
+        "report-07"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-12",
+        "report-08",
+        "report-05",
+        "report-29",
+        "report-22",
+        "report-11",
+        "report-40"
+      ],
+      "text": [
+        "report-07",
+        "report-18",
+        "report-28",
+        "report-12",
+        "report-08"
+      ],
+      "images": [
+        "report-07",
+        "report-18"
+      ],
+      "lexical_ms": 0.17200299771502614,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-04",
+      "split": "development",
+      "capability": "symbolic_definition",
+      "gold": [
+        "report-08"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-08",
+        "report-05",
+        "report-21",
+        "report-38",
+        "report-07",
+        "report-10",
+        "report-35",
+        "abstract-1",
+        "report-04",
+        "report-22"
+      ],
+      "text": [
+        "report-08",
+        "report-05",
+        "report-21",
+        "report-38",
+        "report-07"
+      ],
+      "images": [
+        "report-08",
+        "report-05"
+      ],
+      "lexical_ms": 0.15504600014537573,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-04",
+      "split": "development",
+      "capability": "symbolic_definition",
+      "gold": [
+        "report-08"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-08",
+        "report-05",
+        "report-21",
+        "report-38",
+        "report-07",
+        "report-10",
+        "report-35",
+        "abstract-1",
+        "report-04",
+        "report-22",
+        "report-26",
+        "report-28",
+        "report-11",
+        "report-31",
+        "report-15",
+        "report-29",
+        "report-30",
+        "report-36",
+        "report-17",
+        "report-18",
+        "report-12",
+        "report-20",
+        "report-24",
+        "report-40",
+        "report-39"
+      ],
+      "text": [
+        "report-08",
+        "report-05",
+        "report-21",
+        "report-38",
+        "report-07"
+      ],
+      "images": [
+        "report-08",
+        "report-05"
+      ],
+      "lexical_ms": 0.15504600014537573,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-04",
+      "split": "development",
+      "capability": "symbolic_definition",
+      "gold": [
+        "report-08"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-08",
+        "report-21",
+        "report-38",
+        "report-31",
+        "report-35",
+        "report-28",
+        "report-22",
+        "report-36",
+        "report-05",
+        "report-18"
+      ],
+      "text": [
+        "report-08",
+        "report-21",
+        "report-38",
+        "report-31",
+        "report-35"
+      ],
+      "images": [
+        "report-08",
+        "report-21"
+      ],
+      "lexical_ms": 0.15504600014537573,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-04",
+      "split": "development",
+      "capability": "symbolic_definition",
+      "gold": [
+        "report-08"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-08",
+        "report-21",
+        "report-38",
+        "report-35",
+        "report-05",
+        "report-22",
+        "report-31",
+        "report-28",
+        "report-36",
+        "report-18"
+      ],
+      "text": [
+        "report-08",
+        "report-21",
+        "report-38",
+        "report-35",
+        "report-05"
+      ],
+      "images": [
+        "report-08",
+        "report-21"
+      ],
+      "lexical_ms": 0.15504600014537573,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-04",
+      "split": "development",
+      "capability": "symbolic_definition",
+      "gold": [
+        "report-08"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-08",
+        "report-21",
+        "report-38",
+        "report-05",
+        "report-35",
+        "report-22",
+        "report-31",
+        "report-07",
+        "report-10",
+        "report-28"
+      ],
+      "text": [
+        "report-08",
+        "report-21",
+        "report-38",
+        "report-05",
+        "report-35"
+      ],
+      "images": [
+        "report-08",
+        "report-21"
+      ],
+      "lexical_ms": 0.15504600014537573,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-04",
+      "split": "development",
+      "capability": "symbolic_definition",
+      "gold": [
+        "report-08"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-08",
+        "report-21",
+        "report-05",
+        "report-38",
+        "report-35",
+        "report-22",
+        "report-07",
+        "report-10",
+        "abstract-1",
+        "report-04"
+      ],
+      "text": [
+        "report-08",
+        "report-21",
+        "report-05",
+        "report-38",
+        "report-35"
+      ],
+      "images": [
+        "report-08",
+        "report-21"
+      ],
+      "lexical_ms": 0.15504600014537573,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-04",
+      "split": "development",
+      "capability": "symbolic_definition",
+      "gold": [
+        "report-08"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-08",
+        "report-21",
+        "report-38",
+        "report-05",
+        "report-35",
+        "report-22",
+        "report-31",
+        "report-28",
+        "report-36",
+        "report-18"
+      ],
+      "text": [
+        "report-08",
+        "report-21",
+        "report-38",
+        "report-05",
+        "report-35"
+      ],
+      "images": [
+        "report-08",
+        "report-21"
+      ],
+      "lexical_ms": 0.15504600014537573,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-05",
+      "split": "development",
+      "capability": "scientific_notation",
+      "gold": [
+        "report-09"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-09",
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-18",
+        "report-31",
+        "report-22",
+        "report-26",
+        "report-11"
+      ],
+      "text": [
+        "report-09",
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29"
+      ],
+      "images": [
+        "report-09",
+        "report-21"
+      ],
+      "lexical_ms": 0.20260999735910445,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-05",
+      "split": "development",
+      "capability": "scientific_notation",
+      "gold": [
+        "report-09"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-09",
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-18",
+        "report-31",
+        "report-22",
+        "report-26",
+        "report-11",
+        "report-36",
+        "report-40",
+        "report-07",
+        "report-02",
+        "report-24",
+        "report-23",
+        "report-38",
+        "report-25",
+        "report-14",
+        "report-13",
+        "report-34",
+        "report-30",
+        "report-04",
+        "report-05",
+        "report-39"
+      ],
+      "text": [
+        "report-09",
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29"
+      ],
+      "images": [
+        "report-09",
+        "report-21"
+      ],
+      "lexical_ms": 0.20260999735910445,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-05",
+      "split": "development",
+      "capability": "scientific_notation",
+      "gold": [
+        "report-09"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-09",
+        "report-21",
+        "report-03",
+        "report-28",
+        "report-18",
+        "report-29",
+        "report-35",
+        "report-36",
+        "report-22",
+        "report-37"
+      ],
+      "text": [
+        "report-09",
+        "report-21",
+        "report-03",
+        "report-28",
+        "report-18"
+      ],
+      "images": [
+        "report-09",
+        "report-21"
+      ],
+      "lexical_ms": 0.20260999735910445,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-05",
+      "split": "development",
+      "capability": "scientific_notation",
+      "gold": [
+        "report-09"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-09",
+        "report-21",
+        "report-03",
+        "report-28",
+        "report-18",
+        "report-29",
+        "report-22",
+        "report-35",
+        "report-36",
+        "report-37"
+      ],
+      "text": [
+        "report-09",
+        "report-21",
+        "report-03",
+        "report-28",
+        "report-18"
+      ],
+      "images": [
+        "report-09",
+        "report-21"
+      ],
+      "lexical_ms": 0.20260999735910445,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-05",
+      "split": "development",
+      "capability": "scientific_notation",
+      "gold": [
+        "report-09"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-09",
+        "report-21",
+        "report-03",
+        "report-28",
+        "report-18",
+        "report-29",
+        "report-22",
+        "report-31",
+        "report-35",
+        "report-36"
+      ],
+      "text": [
+        "report-09",
+        "report-21",
+        "report-03",
+        "report-28",
+        "report-18"
+      ],
+      "images": [
+        "report-09",
+        "report-21"
+      ],
+      "lexical_ms": 0.20260999735910445,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-05",
+      "split": "development",
+      "capability": "scientific_notation",
+      "gold": [
+        "report-09"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-09",
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-18",
+        "report-22",
+        "report-31",
+        "report-26",
+        "report-11"
+      ],
+      "text": [
+        "report-09",
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29"
+      ],
+      "images": [
+        "report-09",
+        "report-21"
+      ],
+      "lexical_ms": 0.20260999735910445,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-05",
+      "split": "development",
+      "capability": "scientific_notation",
+      "gold": [
+        "report-09"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-09",
+        "report-21",
+        "report-03",
+        "report-28",
+        "report-18",
+        "report-29",
+        "report-22",
+        "report-36",
+        "report-31",
+        "report-35"
+      ],
+      "text": [
+        "report-09",
+        "report-21",
+        "report-03",
+        "report-28",
+        "report-18"
+      ],
+      "images": [
+        "report-09",
+        "report-21"
+      ],
+      "lexical_ms": 0.20260999735910445,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-06",
+      "split": "development",
+      "capability": "chronological_alignment",
+      "gold": [
+        "report-14"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-31",
+        "report-26",
+        "report-02",
+        "report-29",
+        "report-22",
+        "report-14",
+        "report-24",
+        "report-40",
+        "report-12",
+        "report-08"
+      ],
+      "text": [
+        "report-31",
+        "report-26",
+        "report-02",
+        "report-29",
+        "report-22"
+      ],
+      "images": [
+        "report-31",
+        "report-26"
+      ],
+      "lexical_ms": 0.19838899606838822,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-06",
+      "split": "development",
+      "capability": "chronological_alignment",
+      "gold": [
+        "report-14"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-31",
+        "report-26",
+        "report-02",
+        "report-29",
+        "report-22",
+        "report-14",
+        "report-24",
+        "report-40",
+        "report-12",
+        "report-08",
+        "report-06",
+        "report-13",
+        "report-11",
+        "report-23",
+        "report-35",
+        "report-25",
+        "report-18",
+        "report-10",
+        "report-15",
+        "report-28",
+        "abstract-1",
+        "report-04",
+        "report-39",
+        "report-30",
+        "report-38"
+      ],
+      "text": [
+        "report-31",
+        "report-26",
+        "report-02",
+        "report-29",
+        "report-22"
+      ],
+      "images": [
+        "report-31",
+        "report-26"
+      ],
+      "lexical_ms": 0.19838899606838822,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-06",
+      "split": "development",
+      "capability": "chronological_alignment",
+      "gold": [
+        "report-14"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-22",
+        "report-14",
+        "report-40",
+        "report-10",
+        "report-23",
+        "report-24",
+        "report-29",
+        "report-13",
+        "report-09",
+        "report-28"
+      ],
+      "text": [
+        "report-22",
+        "report-14",
+        "report-40",
+        "report-10",
+        "report-23"
+      ],
+      "images": [
+        "report-22",
+        "report-14"
+      ],
+      "lexical_ms": 0.19838899606838822,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-06",
+      "split": "development",
+      "capability": "chronological_alignment",
+      "gold": [
+        "report-14"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-22",
+        "report-14",
+        "report-40",
+        "report-29",
+        "report-24",
+        "report-10",
+        "report-23",
+        "report-13",
+        "report-09",
+        "report-28"
+      ],
+      "text": [
+        "report-22",
+        "report-14",
+        "report-40",
+        "report-29",
+        "report-24"
+      ],
+      "images": [
+        "report-22",
+        "report-14"
+      ],
+      "lexical_ms": 0.19838899606838822,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-06",
+      "split": "development",
+      "capability": "chronological_alignment",
+      "gold": [
+        "report-14"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-22",
+        "report-14",
+        "report-40",
+        "report-29",
+        "report-24",
+        "report-31",
+        "report-26",
+        "report-02",
+        "report-10",
+        "report-23"
+      ],
+      "text": [
+        "report-22",
+        "report-14",
+        "report-40",
+        "report-29",
+        "report-24"
+      ],
+      "images": [
+        "report-22",
+        "report-14"
+      ],
+      "lexical_ms": 0.19838899606838822,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-06",
+      "split": "development",
+      "capability": "chronological_alignment",
+      "gold": [
+        "report-14"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-22",
+        "report-29",
+        "report-14",
+        "report-40",
+        "report-24",
+        "report-31",
+        "report-26",
+        "report-02",
+        "report-12",
+        "report-08"
+      ],
+      "text": [
+        "report-22",
+        "report-29",
+        "report-14",
+        "report-40",
+        "report-24"
+      ],
+      "images": [
+        "report-22",
+        "report-29"
+      ],
+      "lexical_ms": 0.19838899606838822,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-06",
+      "split": "development",
+      "capability": "chronological_alignment",
+      "gold": [
+        "report-14"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-22",
+        "report-14",
+        "report-40",
+        "report-29",
+        "report-24",
+        "report-23",
+        "report-13",
+        "report-10",
+        "report-28",
+        "report-31"
+      ],
+      "text": [
+        "report-22",
+        "report-14",
+        "report-40",
+        "report-29",
+        "report-24"
+      ],
+      "images": [
+        "report-22",
+        "report-14"
+      ],
+      "lexical_ms": 0.19838899606838822,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-07",
+      "split": "development",
+      "capability": "multi_column_lookup",
+      "gold": [
+        "report-11"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-11",
+        "report-18",
+        "report-35",
+        "report-12",
+        "report-21",
+        "report-28",
+        "report-13",
+        "report-15",
+        "report-05",
+        "report-07"
+      ],
+      "text": [
+        "report-11",
+        "report-18",
+        "report-35",
+        "report-12",
+        "report-21"
+      ],
+      "images": [
+        "report-11",
+        "report-18"
+      ],
+      "lexical_ms": 0.23353600408881903,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-07",
+      "split": "development",
+      "capability": "multi_column_lookup",
+      "gold": [
+        "report-11"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-11",
+        "report-18",
+        "report-35",
+        "report-12",
+        "report-21",
+        "report-28",
+        "report-13",
+        "report-15",
+        "report-05",
+        "report-07",
+        "report-30",
+        "report-26",
+        "report-36",
+        "abstract-1",
+        "report-39",
+        "report-25",
+        "report-40",
+        "report-08",
+        "report-29",
+        "report-31",
+        "report-02",
+        "report-23",
+        "report-22",
+        "report-04",
+        "report-24"
+      ],
+      "text": [
+        "report-11",
+        "report-18",
+        "report-35",
+        "report-12",
+        "report-21"
+      ],
+      "images": [
+        "report-11",
+        "report-18"
+      ],
+      "lexical_ms": 0.23353600408881903,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-07",
+      "split": "development",
+      "capability": "multi_column_lookup",
+      "gold": [
+        "report-11"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-11",
+        "report-35",
+        "report-15",
+        "report-13",
+        "abstract-1",
+        "report-12",
+        "report-21",
+        "report-24",
+        "report-28",
+        "report-18"
+      ],
+      "text": [
+        "report-11",
+        "report-35",
+        "report-15",
+        "report-13",
+        "abstract-1"
+      ],
+      "images": [
+        "report-11",
+        "report-35"
+      ],
+      "lexical_ms": 0.23353600408881903,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-07",
+      "split": "development",
+      "capability": "multi_column_lookup",
+      "gold": [
+        "report-11"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-11",
+        "report-35",
+        "report-15",
+        "report-13",
+        "report-12",
+        "report-21",
+        "report-18",
+        "report-28",
+        "abstract-1",
+        "report-24"
+      ],
+      "text": [
+        "report-11",
+        "report-35",
+        "report-15",
+        "report-13",
+        "report-12"
+      ],
+      "images": [
+        "report-11",
+        "report-35"
+      ],
+      "lexical_ms": 0.23353600408881903,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-07",
+      "split": "development",
+      "capability": "multi_column_lookup",
+      "gold": [
+        "report-11"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-11",
+        "report-35",
+        "report-12",
+        "report-15",
+        "report-13",
+        "report-18",
+        "report-21",
+        "report-28",
+        "abstract-1",
+        "report-24"
+      ],
+      "text": [
+        "report-11",
+        "report-35",
+        "report-12",
+        "report-15",
+        "report-13"
+      ],
+      "images": [
+        "report-11",
+        "report-35"
+      ],
+      "lexical_ms": 0.23353600408881903,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-07",
+      "split": "development",
+      "capability": "multi_column_lookup",
+      "gold": [
+        "report-11"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-11",
+        "report-35",
+        "report-18",
+        "report-12",
+        "report-21",
+        "report-13",
+        "report-15",
+        "report-28",
+        "report-05",
+        "report-07"
+      ],
+      "text": [
+        "report-11",
+        "report-35",
+        "report-18",
+        "report-12",
+        "report-21"
+      ],
+      "images": [
+        "report-11",
+        "report-35"
+      ],
+      "lexical_ms": 0.23353600408881903,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-07",
+      "split": "development",
+      "capability": "multi_column_lookup",
+      "gold": [
+        "report-11"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-11",
+        "report-35",
+        "report-12",
+        "report-15",
+        "report-13",
+        "report-18",
+        "report-21",
+        "report-28",
+        "abstract-1",
+        "report-24"
+      ],
+      "text": [
+        "report-11",
+        "report-35",
+        "report-12",
+        "report-15",
+        "report-13"
+      ],
+      "images": [
+        "report-11",
+        "report-35"
+      ],
+      "lexical_ms": 0.23353600408881903,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-08",
+      "split": "development",
+      "capability": "conditional_application",
+      "gold": [
+        "report-13"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-21",
+        "report-31",
+        "report-26",
+        "report-40",
+        "report-10",
+        "report-25",
+        "report-29"
+      ],
+      "text": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-21",
+        "report-31"
+      ],
+      "images": [
+        "report-13",
+        "report-12"
+      ],
+      "lexical_ms": 0.15819100372027606,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-08",
+      "split": "development",
+      "capability": "conditional_application",
+      "gold": [
+        "report-13"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-21",
+        "report-31",
+        "report-26",
+        "report-40",
+        "report-10",
+        "report-25",
+        "report-29",
+        "report-08",
+        "report-39",
+        "report-14",
+        "report-11",
+        "report-04",
+        "report-35",
+        "report-09",
+        "report-30",
+        "report-07",
+        "report-38",
+        "report-41",
+        "report-15",
+        "report-05",
+        "report-02",
+        "report-03"
+      ],
+      "text": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-21",
+        "report-31"
+      ],
+      "images": [
+        "report-13",
+        "report-12"
+      ],
+      "lexical_ms": 0.15819100372027606,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-08",
+      "split": "development",
+      "capability": "conditional_application",
+      "gold": [
+        "report-13"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-13",
+        "report-31",
+        "report-28",
+        "report-12",
+        "report-26",
+        "report-21",
+        "report-29",
+        "report-40",
+        "report-25",
+        "report-39"
+      ],
+      "text": [
+        "report-13",
+        "report-31",
+        "report-28",
+        "report-12",
+        "report-26"
+      ],
+      "images": [
+        "report-13",
+        "report-31"
+      ],
+      "lexical_ms": 0.15819100372027606,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-08",
+      "split": "development",
+      "capability": "conditional_application",
+      "gold": [
+        "report-13"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-13",
+        "report-31",
+        "report-28",
+        "report-12",
+        "report-26",
+        "report-21",
+        "report-29",
+        "report-40",
+        "report-25",
+        "report-39"
+      ],
+      "text": [
+        "report-13",
+        "report-31",
+        "report-28",
+        "report-12",
+        "report-26"
+      ],
+      "images": [
+        "report-13",
+        "report-31"
+      ],
+      "lexical_ms": 0.15819100372027606,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-08",
+      "split": "development",
+      "capability": "conditional_application",
+      "gold": [
+        "report-13"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-31",
+        "report-21",
+        "report-26",
+        "report-40",
+        "report-29",
+        "report-25",
+        "report-10"
+      ],
+      "text": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-31",
+        "report-21"
+      ],
+      "images": [
+        "report-13",
+        "report-12"
+      ],
+      "lexical_ms": 0.15819100372027606,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-08",
+      "split": "development",
+      "capability": "conditional_application",
+      "gold": [
+        "report-13"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-31",
+        "report-21",
+        "report-26",
+        "report-40",
+        "report-25",
+        "report-29",
+        "report-10"
+      ],
+      "text": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-31",
+        "report-21"
+      ],
+      "images": [
+        "report-13",
+        "report-12"
+      ],
+      "lexical_ms": 0.15819100372027606,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-08",
+      "split": "development",
+      "capability": "conditional_application",
+      "gold": [
+        "report-13"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-31",
+        "report-21",
+        "report-26",
+        "report-40",
+        "report-29",
+        "report-25",
+        "report-39"
+      ],
+      "text": [
+        "report-13",
+        "report-12",
+        "report-28",
+        "report-31",
+        "report-21"
+      ],
+      "images": [
+        "report-13",
+        "report-12"
+      ],
+      "lexical_ms": 0.15819100372027606,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-09",
+      "split": "development",
+      "capability": "negative_result",
+      "gold": [
+        "report-17"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30",
+        "report-39",
+        "report-31",
+        "report-21",
+        "report-26",
+        "report-06"
+      ],
+      "text": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30"
+      ],
+      "images": [
+        "report-17",
+        "report-20"
+      ],
+      "lexical_ms": 0.17139999545179307,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-09",
+      "split": "development",
+      "capability": "negative_result",
+      "gold": [
+        "report-17"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30",
+        "report-39",
+        "report-31",
+        "report-21",
+        "report-26",
+        "report-06",
+        "report-02",
+        "report-07",
+        "report-41",
+        "report-04",
+        "report-36",
+        "report-08",
+        "report-10",
+        "report-28",
+        "report-29",
+        "report-11",
+        "report-24",
+        "report-40",
+        "report-05",
+        "report-23",
+        "report-25"
+      ],
+      "text": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30"
+      ],
+      "images": [
+        "report-17",
+        "report-20"
+      ],
+      "lexical_ms": 0.17139999545179307,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-09",
+      "split": "development",
+      "capability": "negative_result",
+      "gold": [
+        "report-17"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-17",
+        "report-20",
+        "report-37",
+        "report-18",
+        "report-28",
+        "report-30",
+        "report-29",
+        "report-07",
+        "report-08",
+        "report-36"
+      ],
+      "text": [
+        "report-17",
+        "report-20",
+        "report-37",
+        "report-18",
+        "report-28"
+      ],
+      "images": [
+        "report-17",
+        "report-20"
+      ],
+      "lexical_ms": 0.17139999545179307,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-09",
+      "split": "development",
+      "capability": "negative_result",
+      "gold": [
+        "report-17"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-17",
+        "report-20",
+        "report-37",
+        "report-18",
+        "report-30",
+        "report-28",
+        "report-29",
+        "report-07",
+        "report-08",
+        "report-36"
+      ],
+      "text": [
+        "report-17",
+        "report-20",
+        "report-37",
+        "report-18",
+        "report-30"
+      ],
+      "images": [
+        "report-17",
+        "report-20"
+      ],
+      "lexical_ms": 0.17139999545179307,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-09",
+      "split": "development",
+      "capability": "negative_result",
+      "gold": [
+        "report-17"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30",
+        "report-28",
+        "report-39",
+        "report-29",
+        "report-31",
+        "report-07"
+      ],
+      "text": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30"
+      ],
+      "images": [
+        "report-17",
+        "report-20"
+      ],
+      "lexical_ms": 0.17139999545179307,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-09",
+      "split": "development",
+      "capability": "negative_result",
+      "gold": [
+        "report-17"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30",
+        "report-39",
+        "report-31",
+        "report-21",
+        "report-26",
+        "report-06"
+      ],
+      "text": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30"
+      ],
+      "images": [
+        "report-17",
+        "report-20"
+      ],
+      "lexical_ms": 0.17139999545179307,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-09",
+      "split": "development",
+      "capability": "negative_result",
+      "gold": [
+        "report-17"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30",
+        "report-07",
+        "report-28",
+        "report-08",
+        "report-36",
+        "report-29"
+      ],
+      "text": [
+        "report-17",
+        "report-20",
+        "report-18",
+        "report-37",
+        "report-30"
+      ],
+      "images": [
+        "report-17",
+        "report-20"
+      ],
+      "lexical_ms": 0.17139999545179307,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-10",
+      "split": "development",
+      "capability": "reference_disambiguation",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-28",
+        "report-18",
+        "report-26",
+        "report-06",
+        "report-24",
+        "report-03",
+        "report-22",
+        "report-40",
+        "report-29",
+        "report-02"
+      ],
+      "text": [
+        "report-28",
+        "report-18",
+        "report-26",
+        "report-06",
+        "report-24"
+      ],
+      "images": [
+        "report-28",
+        "report-18"
+      ],
+      "lexical_ms": 0.20222899911459535,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-10",
+      "split": "development",
+      "capability": "reference_disambiguation",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-28",
+        "report-18",
+        "report-26",
+        "report-06",
+        "report-24",
+        "report-03",
+        "report-22",
+        "report-40",
+        "report-29",
+        "report-02",
+        "report-12",
+        "report-21",
+        "report-05",
+        "report-38",
+        "report-30",
+        "report-14",
+        "report-36",
+        "report-41",
+        "report-25",
+        "abstract-1",
+        "report-07",
+        "report-08",
+        "report-04",
+        "report-20",
+        "report-23"
+      ],
+      "text": [
+        "report-28",
+        "report-18",
+        "report-26",
+        "report-06",
+        "report-24"
+      ],
+      "images": [
+        "report-28",
+        "report-18"
+      ],
+      "lexical_ms": 0.20222899911459535,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-10",
+      "split": "development",
+      "capability": "reference_disambiguation",
+      "gold": [
+        "report-21"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-18",
+        "report-28",
+        "report-35",
+        "report-21",
+        "report-02",
+        "report-06",
+        "report-29",
+        "report-20",
+        "report-22",
+        "report-15"
+      ],
+      "text": [
+        "report-18",
+        "report-28",
+        "report-35",
+        "report-21",
+        "report-02"
+      ],
+      "images": [
+        "report-18",
+        "report-28"
+      ],
+      "lexical_ms": 0.20222899911459535,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-10",
+      "split": "development",
+      "capability": "reference_disambiguation",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-18",
+        "report-28",
+        "report-06",
+        "report-02",
+        "report-29",
+        "report-22",
+        "report-35",
+        "report-21",
+        "report-20",
+        "report-15"
+      ],
+      "text": [
+        "report-18",
+        "report-28",
+        "report-06",
+        "report-02",
+        "report-29"
+      ],
+      "images": [
+        "report-18",
+        "report-28"
+      ],
+      "lexical_ms": 0.20222899911459535,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-10",
+      "split": "development",
+      "capability": "reference_disambiguation",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-28",
+        "report-06",
+        "report-02",
+        "report-22",
+        "report-29",
+        "report-26",
+        "report-35",
+        "report-21",
+        "report-24"
+      ],
+      "text": [
+        "report-18",
+        "report-28",
+        "report-06",
+        "report-02",
+        "report-22"
+      ],
+      "images": [
+        "report-18",
+        "report-28"
+      ],
+      "lexical_ms": 0.20222899911459535,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-10",
+      "split": "development",
+      "capability": "reference_disambiguation",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-28",
+        "report-18",
+        "report-06",
+        "report-22",
+        "report-29",
+        "report-02",
+        "report-26",
+        "report-24",
+        "report-03",
+        "report-40"
+      ],
+      "text": [
+        "report-28",
+        "report-18",
+        "report-06",
+        "report-22",
+        "report-29"
+      ],
+      "images": [
+        "report-28",
+        "report-18"
+      ],
+      "lexical_ms": 0.20222899911459535,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-10",
+      "split": "development",
+      "capability": "reference_disambiguation",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-28",
+        "report-06",
+        "report-02",
+        "report-21",
+        "report-22",
+        "report-29",
+        "report-20",
+        "report-26",
+        "report-35"
+      ],
+      "text": [
+        "report-18",
+        "report-28",
+        "report-06",
+        "report-02",
+        "report-21"
+      ],
+      "images": [
+        "report-18",
+        "report-28"
+      ],
+      "lexical_ms": 0.20222899911459535,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-11",
+      "split": "development",
+      "capability": "persistence_assumption",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-21",
+        "report-07",
+        "report-28",
+        "report-29",
+        "report-24",
+        "report-36",
+        "report-23",
+        "report-35",
+        "report-39",
+        "report-03"
+      ],
+      "text": [
+        "report-21",
+        "report-07",
+        "report-28",
+        "report-29",
+        "report-24"
+      ],
+      "images": [
+        "report-21",
+        "report-07"
+      ],
+      "lexical_ms": 0.16939100169111043,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-11",
+      "split": "development",
+      "capability": "persistence_assumption",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-21",
+        "report-07",
+        "report-28",
+        "report-29",
+        "report-24",
+        "report-36",
+        "report-23",
+        "report-35",
+        "report-39",
+        "report-03",
+        "report-26",
+        "report-12",
+        "report-31",
+        "report-02",
+        "report-20",
+        "report-41",
+        "report-40",
+        "report-17",
+        "report-04",
+        "report-11",
+        "report-30",
+        "report-09",
+        "report-05",
+        "report-22",
+        "report-13"
+      ],
+      "text": [
+        "report-21",
+        "report-07",
+        "report-28",
+        "report-29",
+        "report-24"
+      ],
+      "images": [
+        "report-21",
+        "report-07"
+      ],
+      "lexical_ms": 0.16939100169111043,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-11",
+      "split": "development",
+      "capability": "persistence_assumption",
+      "gold": [
+        "report-21"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-21",
+        "report-10",
+        "report-23",
+        "report-29",
+        "report-07",
+        "report-24",
+        "report-20",
+        "report-31",
+        "report-28",
+        "report-39"
+      ],
+      "text": [
+        "report-21",
+        "report-10",
+        "report-23",
+        "report-29",
+        "report-07"
+      ],
+      "images": [
+        "report-21",
+        "report-10"
+      ],
+      "lexical_ms": 0.16939100169111043,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-11",
+      "split": "development",
+      "capability": "persistence_assumption",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-21",
+        "report-23",
+        "report-29",
+        "report-07",
+        "report-24",
+        "report-28",
+        "report-39",
+        "report-10",
+        "report-20",
+        "report-31"
+      ],
+      "text": [
+        "report-21",
+        "report-23",
+        "report-29",
+        "report-07",
+        "report-24"
+      ],
+      "images": [
+        "report-21",
+        "report-23"
+      ],
+      "lexical_ms": 0.16939100169111043,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-11",
+      "split": "development",
+      "capability": "persistence_assumption",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-21",
+        "report-07",
+        "report-29",
+        "report-23",
+        "report-24",
+        "report-28",
+        "report-39",
+        "report-10",
+        "report-36",
+        "report-20"
+      ],
+      "text": [
+        "report-21",
+        "report-07",
+        "report-29",
+        "report-23",
+        "report-24"
+      ],
+      "images": [
+        "report-21",
+        "report-07"
+      ],
+      "lexical_ms": 0.16939100169111043,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-11",
+      "split": "development",
+      "capability": "persistence_assumption",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-21",
+        "report-07",
+        "report-29",
+        "report-28",
+        "report-24",
+        "report-23",
+        "report-39",
+        "report-36",
+        "report-35",
+        "report-03"
+      ],
+      "text": [
+        "report-21",
+        "report-07",
+        "report-29",
+        "report-28",
+        "report-24"
+      ],
+      "images": [
+        "report-21",
+        "report-07"
+      ],
+      "lexical_ms": 0.16939100169111043,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-11",
+      "split": "development",
+      "capability": "persistence_assumption",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-21",
+        "report-07",
+        "report-29",
+        "report-23",
+        "report-24",
+        "report-28",
+        "report-39",
+        "report-31",
+        "report-20",
+        "report-10"
+      ],
+      "text": [
+        "report-21",
+        "report-07",
+        "report-29",
+        "report-23",
+        "report-24"
+      ],
+      "images": [
+        "report-21",
+        "report-07"
+      ],
+      "lexical_ms": 0.16939100169111043,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-12",
+      "split": "development",
+      "capability": "matrix_mapping",
+      "gold": [
+        "report-23"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-23",
+        "report-24",
+        "report-39",
+        "report-29",
+        "report-40",
+        "report-21",
+        "report-03",
+        "report-18",
+        "report-28",
+        "report-26"
+      ],
+      "text": [
+        "report-23",
+        "report-24",
+        "report-39",
+        "report-29",
+        "report-40"
+      ],
+      "images": [
+        "report-23",
+        "report-24"
+      ],
+      "lexical_ms": 0.21962999016977847,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-12",
+      "split": "development",
+      "capability": "matrix_mapping",
+      "gold": [
+        "report-23"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-23",
+        "report-24",
+        "report-39",
+        "report-29",
+        "report-40",
+        "report-21",
+        "report-03",
+        "report-18",
+        "report-28",
+        "report-26",
+        "report-11",
+        "report-06",
+        "report-25",
+        "report-41",
+        "report-31",
+        "report-04",
+        "abstract-1",
+        "report-35",
+        "report-07",
+        "report-13",
+        "report-19",
+        "report-36",
+        "report-22",
+        "report-20",
+        "report-10"
+      ],
+      "text": [
+        "report-23",
+        "report-24",
+        "report-39",
+        "report-29",
+        "report-40"
+      ],
+      "images": [
+        "report-23",
+        "report-24"
+      ],
+      "lexical_ms": 0.21962999016977847,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-12",
+      "split": "development",
+      "capability": "matrix_mapping",
+      "gold": [
+        "report-23"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-23",
+        "report-29",
+        "report-25",
+        "report-40",
+        "report-06",
+        "report-39",
+        "report-28",
+        "report-35",
+        "report-22",
+        "report-05"
+      ],
+      "text": [
+        "report-23",
+        "report-29",
+        "report-25",
+        "report-40",
+        "report-06"
+      ],
+      "images": [
+        "report-23",
+        "report-29"
+      ],
+      "lexical_ms": 0.21962999016977847,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-12",
+      "split": "development",
+      "capability": "matrix_mapping",
+      "gold": [
+        "report-23"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-23",
+        "report-29",
+        "report-40",
+        "report-39",
+        "report-28",
+        "report-25",
+        "report-06",
+        "report-35",
+        "report-22",
+        "report-05"
+      ],
+      "text": [
+        "report-23",
+        "report-29",
+        "report-40",
+        "report-39",
+        "report-28"
+      ],
+      "images": [
+        "report-23",
+        "report-29"
+      ],
+      "lexical_ms": 0.21962999016977847,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-12",
+      "split": "development",
+      "capability": "matrix_mapping",
+      "gold": [
+        "report-23"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-23",
+        "report-29",
+        "report-39",
+        "report-40",
+        "report-28",
+        "report-24",
+        "report-25",
+        "report-06",
+        "report-21",
+        "report-03"
+      ],
+      "text": [
+        "report-23",
+        "report-29",
+        "report-39",
+        "report-40",
+        "report-28"
+      ],
+      "images": [
+        "report-23",
+        "report-29"
+      ],
+      "lexical_ms": 0.21962999016977847,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-12",
+      "split": "development",
+      "capability": "matrix_mapping",
+      "gold": [
+        "report-23"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-23",
+        "report-29",
+        "report-39",
+        "report-40",
+        "report-28",
+        "report-24",
+        "report-21",
+        "report-03",
+        "report-18",
+        "report-26"
+      ],
+      "text": [
+        "report-23",
+        "report-29",
+        "report-39",
+        "report-40",
+        "report-28"
+      ],
+      "images": [
+        "report-23",
+        "report-29"
+      ],
+      "lexical_ms": 0.21962999016977847,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-12",
+      "split": "development",
+      "capability": "matrix_mapping",
+      "gold": [
+        "report-23"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-23",
+        "report-29",
+        "report-39",
+        "report-40",
+        "report-25",
+        "report-28",
+        "report-06",
+        "report-35",
+        "report-22",
+        "report-24"
+      ],
+      "text": [
+        "report-23",
+        "report-29",
+        "report-39",
+        "report-40",
+        "report-25"
+      ],
+      "images": [
+        "report-23",
+        "report-29"
+      ],
+      "lexical_ms": 0.21962999016977847,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-13",
+      "split": "development",
+      "capability": "mechanism_explanation",
+      "gold": [
+        "report-24"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-28",
+        "report-29",
+        "report-35",
+        "report-03",
+        "report-25",
+        "report-24",
+        "report-21",
+        "report-04",
+        "report-39",
+        "report-18"
+      ],
+      "text": [
+        "report-28",
+        "report-29",
+        "report-35",
+        "report-03",
+        "report-25"
+      ],
+      "images": [
+        "report-28",
+        "report-29"
+      ],
+      "lexical_ms": 0.1955800107680261,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-13",
+      "split": "development",
+      "capability": "mechanism_explanation",
+      "gold": [
+        "report-24"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-28",
+        "report-29",
+        "report-35",
+        "report-03",
+        "report-25",
+        "report-24",
+        "report-21",
+        "report-04",
+        "report-39",
+        "report-18",
+        "report-23",
+        "report-26",
+        "report-38",
+        "report-11",
+        "report-40",
+        "report-37",
+        "report-36",
+        "report-06",
+        "report-31",
+        "report-30",
+        "abstract-1",
+        "report-32",
+        "report-10",
+        "report-13",
+        "report-09"
+      ],
+      "text": [
+        "report-28",
+        "report-29",
+        "report-35",
+        "report-03",
+        "report-25"
+      ],
+      "images": [
+        "report-28",
+        "report-29"
+      ],
+      "lexical_ms": 0.1955800107680261,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-13",
+      "split": "development",
+      "capability": "mechanism_explanation",
+      "gold": [
+        "report-24"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-35",
+        "report-04",
+        "report-39",
+        "report-25",
+        "report-23",
+        "report-32",
+        "report-18"
+      ],
+      "text": [
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-35",
+        "report-04"
+      ],
+      "images": [
+        "report-28",
+        "report-03"
+      ],
+      "lexical_ms": 0.1955800107680261,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-13",
+      "split": "development",
+      "capability": "mechanism_explanation",
+      "gold": [
+        "report-24"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-35",
+        "report-04",
+        "report-25",
+        "report-39",
+        "report-18",
+        "report-23",
+        "report-32"
+      ],
+      "text": [
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-35",
+        "report-04"
+      ],
+      "images": [
+        "report-28",
+        "report-03"
+      ],
+      "lexical_ms": 0.1955800107680261,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-13",
+      "split": "development",
+      "capability": "mechanism_explanation",
+      "gold": [
+        "report-24"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-28",
+        "report-29",
+        "report-03",
+        "report-35",
+        "report-25",
+        "report-04",
+        "report-39",
+        "report-18",
+        "report-24",
+        "report-21"
+      ],
+      "text": [
+        "report-28",
+        "report-29",
+        "report-03",
+        "report-35",
+        "report-25"
+      ],
+      "images": [
+        "report-28",
+        "report-29"
+      ],
+      "lexical_ms": 0.1955800107680261,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-13",
+      "split": "development",
+      "capability": "mechanism_explanation",
+      "gold": [
+        "report-24"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-28",
+        "report-29",
+        "report-35",
+        "report-03",
+        "report-25",
+        "report-04",
+        "report-39",
+        "report-18",
+        "report-24",
+        "report-21"
+      ],
+      "text": [
+        "report-28",
+        "report-29",
+        "report-35",
+        "report-03",
+        "report-25"
+      ],
+      "images": [
+        "report-28",
+        "report-29"
+      ],
+      "lexical_ms": 0.1955800107680261,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-13",
+      "split": "development",
+      "capability": "mechanism_explanation",
+      "gold": [
+        "report-24"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-28",
+        "report-29",
+        "report-03",
+        "report-35",
+        "report-25",
+        "report-04",
+        "report-39",
+        "report-23",
+        "report-18",
+        "report-32"
+      ],
+      "text": [
+        "report-28",
+        "report-29",
+        "report-03",
+        "report-35",
+        "report-25"
+      ],
+      "images": [
+        "report-28",
+        "report-29"
+      ],
+      "lexical_ms": 0.1955800107680261,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-14",
+      "split": "development",
+      "capability": "metric_scope",
+      "gold": [
+        "report-25"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "abstract-1",
+        "report-31",
+        "report-28",
+        "report-03",
+        "report-39",
+        "report-36",
+        "report-35"
+      ],
+      "text": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "abstract-1",
+        "report-31"
+      ],
+      "images": [
+        "report-25",
+        "report-23"
+      ],
+      "lexical_ms": 0.23356601013801992,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-14",
+      "split": "development",
+      "capability": "metric_scope",
+      "gold": [
+        "report-25"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "abstract-1",
+        "report-31",
+        "report-28",
+        "report-03",
+        "report-39",
+        "report-36",
+        "report-35",
+        "report-21",
+        "report-24",
+        "report-40",
+        "report-30",
+        "report-41",
+        "report-26",
+        "report-22",
+        "report-37",
+        "report-04",
+        "report-11",
+        "report-38",
+        "report-02",
+        "report-09",
+        "report-13",
+        "report-01"
+      ],
+      "text": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "abstract-1",
+        "report-31"
+      ],
+      "images": [
+        "report-25",
+        "report-23"
+      ],
+      "lexical_ms": 0.23356601013801992,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-14",
+      "split": "development",
+      "capability": "metric_scope",
+      "gold": [
+        "report-25"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-30",
+        "report-24",
+        "report-31",
+        "report-35",
+        "report-37",
+        "report-28",
+        "report-03"
+      ],
+      "text": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-30",
+        "report-24"
+      ],
+      "images": [
+        "report-25",
+        "report-23"
+      ],
+      "lexical_ms": 0.23356601013801992,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-14",
+      "split": "development",
+      "capability": "metric_scope",
+      "gold": [
+        "report-25"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-31",
+        "report-35",
+        "report-28",
+        "report-03",
+        "report-30",
+        "report-24",
+        "report-37"
+      ],
+      "text": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-31",
+        "report-35"
+      ],
+      "images": [
+        "report-25",
+        "report-23"
+      ],
+      "lexical_ms": 0.23356601013801992,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-14",
+      "split": "development",
+      "capability": "metric_scope",
+      "gold": [
+        "report-25"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-31",
+        "report-28",
+        "report-03",
+        "report-35",
+        "abstract-1",
+        "report-30",
+        "report-24"
+      ],
+      "text": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-31",
+        "report-28"
+      ],
+      "images": [
+        "report-25",
+        "report-23"
+      ],
+      "lexical_ms": 0.23356601013801992,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-14",
+      "split": "development",
+      "capability": "metric_scope",
+      "gold": [
+        "report-25"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-31",
+        "report-28",
+        "report-03",
+        "report-35",
+        "abstract-1",
+        "report-39",
+        "report-36"
+      ],
+      "text": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-31",
+        "report-28"
+      ],
+      "images": [
+        "report-25",
+        "report-23"
+      ],
+      "lexical_ms": 0.23356601013801992,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-14",
+      "split": "development",
+      "capability": "metric_scope",
+      "gold": [
+        "report-25"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-31",
+        "report-28",
+        "report-24",
+        "report-03",
+        "report-35",
+        "report-30",
+        "report-37"
+      ],
+      "text": [
+        "report-25",
+        "report-23",
+        "report-29",
+        "report-31",
+        "report-28"
+      ],
+      "images": [
+        "report-25",
+        "report-23"
+      ],
+      "lexical_ms": 0.23356601013801992,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-15",
+      "split": "development",
+      "capability": "evaluation_protocol",
+      "gold": [
+        "report-26"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-26",
+        "report-40",
+        "report-29",
+        "report-21",
+        "report-18",
+        "report-24",
+        "report-07",
+        "abstract-1",
+        "report-06",
+        "report-03"
+      ],
+      "text": [
+        "report-26",
+        "report-40",
+        "report-29",
+        "report-21",
+        "report-18"
+      ],
+      "images": [
+        "report-26",
+        "report-40"
+      ],
+      "lexical_ms": 0.2037859958363697,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-15",
+      "split": "development",
+      "capability": "evaluation_protocol",
+      "gold": [
+        "report-26"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-26",
+        "report-40",
+        "report-29",
+        "report-21",
+        "report-18",
+        "report-24",
+        "report-07",
+        "abstract-1",
+        "report-06",
+        "report-03",
+        "report-28",
+        "report-20",
+        "report-27",
+        "report-23",
+        "report-04",
+        "report-25",
+        "report-38",
+        "report-39",
+        "report-01",
+        "report-30",
+        "report-14",
+        "report-10",
+        "report-17",
+        "report-08",
+        "report-05"
+      ],
+      "text": [
+        "report-26",
+        "report-40",
+        "report-29",
+        "report-21",
+        "report-18"
+      ],
+      "images": [
+        "report-26",
+        "report-40"
+      ],
+      "lexical_ms": 0.2037859958363697,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-15",
+      "split": "development",
+      "capability": "evaluation_protocol",
+      "gold": [
+        "report-26"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-26",
+        "report-38",
+        "report-21",
+        "report-06",
+        "report-27",
+        "report-25",
+        "report-20",
+        "report-24",
+        "report-40",
+        "report-18"
+      ],
+      "text": [
+        "report-26",
+        "report-38",
+        "report-21",
+        "report-06",
+        "report-27"
+      ],
+      "images": [
+        "report-26",
+        "report-38"
+      ],
+      "lexical_ms": 0.2037859958363697,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-15",
+      "split": "development",
+      "capability": "evaluation_protocol",
+      "gold": [
+        "report-26"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-26",
+        "report-21",
+        "report-06",
+        "report-40",
+        "report-24",
+        "report-18",
+        "report-38",
+        "report-27",
+        "report-25",
+        "report-20"
+      ],
+      "text": [
+        "report-26",
+        "report-21",
+        "report-06",
+        "report-40",
+        "report-24"
+      ],
+      "images": [
+        "report-26",
+        "report-21"
+      ],
+      "lexical_ms": 0.2037859958363697,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-15",
+      "split": "development",
+      "capability": "evaluation_protocol",
+      "gold": [
+        "report-26"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-26",
+        "report-21",
+        "report-40",
+        "report-06",
+        "report-24",
+        "report-18",
+        "report-38",
+        "report-29",
+        "report-27",
+        "report-25"
+      ],
+      "text": [
+        "report-26",
+        "report-21",
+        "report-40",
+        "report-06",
+        "report-24"
+      ],
+      "images": [
+        "report-26",
+        "report-21"
+      ],
+      "lexical_ms": 0.2037859958363697,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-15",
+      "split": "development",
+      "capability": "evaluation_protocol",
+      "gold": [
+        "report-26"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-26",
+        "report-40",
+        "report-21",
+        "report-18",
+        "report-24",
+        "report-06",
+        "report-29",
+        "report-07",
+        "abstract-1",
+        "report-03"
+      ],
+      "text": [
+        "report-26",
+        "report-40",
+        "report-21",
+        "report-18",
+        "report-24"
+      ],
+      "images": [
+        "report-26",
+        "report-40"
+      ],
+      "lexical_ms": 0.2037859958363697,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-15",
+      "split": "development",
+      "capability": "evaluation_protocol",
+      "gold": [
+        "report-26"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-26",
+        "report-21",
+        "report-40",
+        "report-06",
+        "report-24",
+        "report-18",
+        "report-38",
+        "report-27",
+        "report-20",
+        "report-25"
+      ],
+      "text": [
+        "report-26",
+        "report-21",
+        "report-40",
+        "report-06",
+        "report-24"
+      ],
+      "images": [
+        "report-26",
+        "report-21"
+      ],
+      "lexical_ms": 0.2037859958363697,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-16",
+      "split": "development",
+      "capability": "arithmetic",
+      "gold": [
+        "report-29"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22",
+        "report-36",
+        "report-29",
+        "report-26",
+        "report-25",
+        "report-24",
+        "report-30"
+      ],
+      "text": [
+        "report-29",
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22"
+      ],
+      "images": [
+        "report-29",
+        "report-21"
+      ],
+      "lexical_ms": 0.3023890021722764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-16",
+      "split": "development",
+      "capability": "arithmetic",
+      "gold": [
+        "report-29"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22",
+        "report-36",
+        "report-29",
+        "report-26",
+        "report-25",
+        "report-24",
+        "report-30",
+        "report-17",
+        "report-11",
+        "report-04",
+        "report-40",
+        "report-09",
+        "report-23",
+        "report-39",
+        "report-37",
+        "report-14",
+        "report-15",
+        "report-35",
+        "report-12",
+        "report-03",
+        "report-07",
+        "report-02"
+      ],
+      "text": [
+        "report-29",
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22"
+      ],
+      "images": [
+        "report-29",
+        "report-21"
+      ],
+      "lexical_ms": 0.3023890021722764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-16",
+      "split": "development",
+      "capability": "arithmetic",
+      "gold": [
+        "report-29"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-31",
+        "report-21",
+        "report-39",
+        "report-22",
+        "report-28",
+        "report-30",
+        "report-29",
+        "report-36",
+        "report-25",
+        "report-37"
+      ],
+      "text": [
+        "report-29",
+        "report-31",
+        "report-21",
+        "report-39",
+        "report-22"
+      ],
+      "images": [
+        "report-29",
+        "report-31"
+      ],
+      "lexical_ms": 0.3023890021722764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-16",
+      "split": "development",
+      "capability": "arithmetic",
+      "gold": [
+        "report-29"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-31",
+        "report-21",
+        "report-22",
+        "report-28",
+        "report-29",
+        "report-30",
+        "report-36",
+        "report-25",
+        "report-39",
+        "report-37"
+      ],
+      "text": [
+        "report-31",
+        "report-21",
+        "report-22",
+        "report-28",
+        "report-29"
+      ],
+      "images": [
+        "report-29",
+        "report-31"
+      ],
+      "lexical_ms": 0.3023890021722764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-16",
+      "split": "development",
+      "capability": "arithmetic",
+      "gold": [
+        "report-29"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22",
+        "report-36",
+        "report-29",
+        "report-30",
+        "report-25",
+        "report-39",
+        "report-26"
+      ],
+      "text": [
+        "report-29",
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22"
+      ],
+      "images": [
+        "report-29",
+        "report-21"
+      ],
+      "lexical_ms": 0.3023890021722764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-16",
+      "split": "development",
+      "capability": "arithmetic",
+      "gold": [
+        "report-29"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22",
+        "report-36",
+        "report-29",
+        "report-25",
+        "report-30",
+        "report-26",
+        "report-24"
+      ],
+      "text": [
+        "report-29",
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22"
+      ],
+      "images": [
+        "report-29",
+        "report-21"
+      ],
+      "lexical_ms": 0.3023890021722764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-16",
+      "split": "development",
+      "capability": "arithmetic",
+      "gold": [
+        "report-29"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22",
+        "report-36",
+        "report-29",
+        "report-30",
+        "report-25",
+        "report-39",
+        "report-37"
+      ],
+      "text": [
+        "report-29",
+        "report-21",
+        "report-31",
+        "report-28",
+        "report-22"
+      ],
+      "images": [
+        "report-29",
+        "report-21"
+      ],
+      "lexical_ms": 0.3023890021722764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-17",
+      "split": "development",
+      "capability": "visual_legend",
+      "gold": [
+        "report-32"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-31",
+        "report-35",
+        "report-40",
+        "report-14",
+        "report-30",
+        "report-29",
+        "report-16",
+        "report-19",
+        "report-28",
+        "report-18"
+      ],
+      "text": [
+        "report-32",
+        "report-31",
+        "report-35",
+        "report-40",
+        "report-14"
+      ],
+      "images": [
+        "report-32",
+        "report-31"
+      ],
+      "lexical_ms": 0.21281100634951144,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-17",
+      "split": "development",
+      "capability": "visual_legend",
+      "gold": [
+        "report-32"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-31",
+        "report-35",
+        "report-40",
+        "report-14",
+        "report-30",
+        "report-29",
+        "report-16",
+        "report-19",
+        "report-28",
+        "report-18",
+        "report-26",
+        "report-39",
+        "report-13",
+        "report-38",
+        "report-25",
+        "report-15",
+        "report-32",
+        "report-12",
+        "report-37",
+        "report-07",
+        "report-36",
+        "report-02",
+        "report-41",
+        "report-20",
+        "report-21"
+      ],
+      "text": [
+        "report-32",
+        "report-31",
+        "report-35",
+        "report-40",
+        "report-14"
+      ],
+      "images": [
+        "report-32",
+        "report-31"
+      ],
+      "lexical_ms": 0.21281100634951144,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-17",
+      "split": "development",
+      "capability": "visual_legend",
+      "gold": [
+        "report-32"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-32",
+        "report-19",
+        "report-35",
+        "report-16",
+        "report-14",
+        "report-31",
+        "report-18",
+        "report-28",
+        "report-30",
+        "report-10"
+      ],
+      "text": [
+        "report-32",
+        "report-19",
+        "report-35",
+        "report-16",
+        "report-14"
+      ],
+      "images": [
+        "report-32",
+        "report-19"
+      ],
+      "lexical_ms": 0.21281100634951144,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-17",
+      "split": "development",
+      "capability": "visual_legend",
+      "gold": [
+        "report-32"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-35",
+        "report-19",
+        "report-31",
+        "report-16",
+        "report-14",
+        "report-18",
+        "report-30",
+        "report-28",
+        "report-32",
+        "report-10"
+      ],
+      "text": [
+        "report-32",
+        "report-35",
+        "report-19",
+        "report-31",
+        "report-16"
+      ],
+      "images": [
+        "report-32",
+        "report-35"
+      ],
+      "lexical_ms": 0.21281100634951144,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-17",
+      "split": "development",
+      "capability": "visual_legend",
+      "gold": [
+        "report-32"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-35",
+        "report-31",
+        "report-14",
+        "report-19",
+        "report-16",
+        "report-30",
+        "report-18",
+        "report-28",
+        "report-32",
+        "report-40"
+      ],
+      "text": [
+        "report-32",
+        "report-35",
+        "report-31",
+        "report-14",
+        "report-19"
+      ],
+      "images": [
+        "report-32",
+        "report-35"
+      ],
+      "lexical_ms": 0.21281100634951144,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-17",
+      "split": "development",
+      "capability": "visual_legend",
+      "gold": [
+        "report-32"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-31",
+        "report-35",
+        "report-14",
+        "report-30",
+        "report-16",
+        "report-19",
+        "report-28",
+        "report-18",
+        "report-40",
+        "report-29"
+      ],
+      "text": [
+        "report-32",
+        "report-31",
+        "report-35",
+        "report-14",
+        "report-30"
+      ],
+      "images": [
+        "report-32",
+        "report-31"
+      ],
+      "lexical_ms": 0.21281100634951144,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-17",
+      "split": "development",
+      "capability": "visual_legend",
+      "gold": [
+        "report-32"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-35",
+        "report-31",
+        "report-14",
+        "report-19",
+        "report-16",
+        "report-30",
+        "report-32",
+        "report-18",
+        "report-28",
+        "report-40"
+      ],
+      "text": [
+        "report-32",
+        "report-35",
+        "report-31",
+        "report-14",
+        "report-19"
+      ],
+      "images": [
+        "report-32",
+        "report-35"
+      ],
+      "lexical_ms": 0.21281100634951144,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-18",
+      "split": "development",
+      "capability": "document_routing",
+      "gold": [
+        "abstract-1"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-18",
+        "report-06",
+        "report-21",
+        "report-23",
+        "report-31",
+        "report-36",
+        "report-39",
+        "report-02",
+        "report-20",
+        "report-07"
+      ],
+      "text": [
+        "report-18",
+        "report-06",
+        "report-21",
+        "report-23",
+        "report-31"
+      ],
+      "images": [
+        "report-18",
+        "report-06"
+      ],
+      "lexical_ms": 0.1782059989636764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-18",
+      "split": "development",
+      "capability": "document_routing",
+      "gold": [
+        "abstract-1"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-18",
+        "report-06",
+        "report-21",
+        "report-23",
+        "report-31",
+        "report-36",
+        "report-39",
+        "report-02",
+        "report-20",
+        "report-07",
+        "abstract-1",
+        "report-03",
+        "report-24",
+        "report-40",
+        "report-04",
+        "report-26",
+        "report-15",
+        "report-22",
+        "report-35",
+        "report-12",
+        "report-38",
+        "report-28",
+        "report-25",
+        "report-11",
+        "report-30"
+      ],
+      "text": [
+        "report-18",
+        "report-06",
+        "report-21",
+        "report-23",
+        "report-31"
+      ],
+      "images": [
+        "report-18",
+        "report-06"
+      ],
+      "lexical_ms": 0.1782059989636764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-18",
+      "split": "development",
+      "capability": "document_routing",
+      "gold": [
+        "abstract-1"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-23",
+        "report-18",
+        "report-06",
+        "report-36",
+        "report-20",
+        "report-07",
+        "report-39",
+        "report-21",
+        "report-24",
+        "report-22"
+      ],
+      "text": [
+        "report-23",
+        "report-18",
+        "report-06",
+        "report-36",
+        "report-20"
+      ],
+      "images": [
+        "report-23",
+        "report-18"
+      ],
+      "lexical_ms": 0.1782059989636764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-18",
+      "split": "development",
+      "capability": "document_routing",
+      "gold": [
+        "abstract-1"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-23",
+        "report-18",
+        "report-06",
+        "report-36",
+        "report-20",
+        "report-21",
+        "report-07",
+        "report-39",
+        "report-24",
+        "report-22"
+      ],
+      "text": [
+        "report-23",
+        "report-18",
+        "report-06",
+        "report-36",
+        "report-20"
+      ],
+      "images": [
+        "report-23",
+        "report-18"
+      ],
+      "lexical_ms": 0.1782059989636764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-18",
+      "split": "development",
+      "capability": "document_routing",
+      "gold": [
+        "abstract-1"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-23",
+        "report-06",
+        "report-36",
+        "report-21",
+        "report-20",
+        "report-39",
+        "report-07",
+        "report-31",
+        "report-02"
+      ],
+      "text": [
+        "report-18",
+        "report-23",
+        "report-06",
+        "report-36",
+        "report-21"
+      ],
+      "images": [
+        "report-18",
+        "report-23"
+      ],
+      "lexical_ms": 0.1782059989636764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-18",
+      "split": "development",
+      "capability": "document_routing",
+      "gold": [
+        "abstract-1"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-18",
+        "report-06",
+        "report-23",
+        "report-21",
+        "report-36",
+        "report-39",
+        "report-20",
+        "report-07",
+        "report-31",
+        "report-02"
+      ],
+      "text": [
+        "report-18",
+        "report-06",
+        "report-23",
+        "report-21",
+        "report-36"
+      ],
+      "images": [
+        "report-18",
+        "report-06"
+      ],
+      "lexical_ms": 0.1782059989636764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-18",
+      "split": "development",
+      "capability": "document_routing",
+      "gold": [
+        "abstract-1"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-23",
+        "report-06",
+        "report-36",
+        "report-21",
+        "report-20",
+        "report-39",
+        "report-07",
+        "report-24",
+        "report-22"
+      ],
+      "text": [
+        "report-18",
+        "report-23",
+        "report-06",
+        "report-36",
+        "report-21"
+      ],
+      "images": [
+        "report-18",
+        "report-23"
+      ],
+      "lexical_ms": 0.1782059989636764,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-19",
+      "split": "development",
+      "capability": "runtime_grounding",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-03",
+        "report-40",
+        "report-18",
+        "report-29",
+        "report-30",
+        "report-39"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-03"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.214252999285236,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-19",
+      "split": "development",
+      "capability": "runtime_grounding",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-03",
+        "report-40",
+        "report-18",
+        "report-29",
+        "report-30",
+        "report-39",
+        "report-04",
+        "report-26",
+        "report-02",
+        "report-11",
+        "report-06",
+        "report-22",
+        "report-05",
+        "report-41",
+        "abstract-1",
+        "report-24",
+        "report-14",
+        "report-17",
+        "report-23",
+        "report-12",
+        "report-20"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-03"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.214252999285236,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-19",
+      "split": "development",
+      "capability": "runtime_grounding",
+      "gold": [
+        "report-31"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-32",
+        "report-31",
+        "report-04",
+        "report-39",
+        "report-28",
+        "report-21",
+        "report-24",
+        "report-35",
+        "report-03",
+        "report-30"
+      ],
+      "text": [
+        "report-32",
+        "report-31",
+        "report-04",
+        "report-39",
+        "report-28"
+      ],
+      "images": [
+        "report-32",
+        "report-31"
+      ],
+      "lexical_ms": 0.214252999285236,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-19",
+      "split": "development",
+      "capability": "runtime_grounding",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-39",
+        "report-35",
+        "report-03",
+        "report-30",
+        "report-32",
+        "report-04",
+        "report-24"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-39",
+        "report-35"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.214252999285236,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-19",
+      "split": "development",
+      "capability": "runtime_grounding",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-39",
+        "report-03",
+        "report-30",
+        "report-32",
+        "report-04",
+        "report-40"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-39"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.214252999285236,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-19",
+      "split": "development",
+      "capability": "runtime_grounding",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-03",
+        "report-39",
+        "report-30",
+        "report-40",
+        "report-18",
+        "report-29"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-03"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.214252999285236,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-19",
+      "split": "development",
+      "capability": "runtime_grounding",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-04",
+        "report-39",
+        "report-03",
+        "report-30",
+        "report-24",
+        "report-32"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-21",
+        "report-35",
+        "report-04"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.214252999285236,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-21",
+      "split": "holdout",
+      "capability": "voice_noise",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-18",
+        "report-05",
+        "report-13",
+        "report-21",
+        "report-30",
+        "report-26",
+        "report-40",
+        "report-11",
+        "report-31",
+        "report-38"
+      ],
+      "text": [
+        "report-18",
+        "report-05",
+        "report-13",
+        "report-21",
+        "report-30"
+      ],
+      "images": [
+        "report-18",
+        "report-05"
+      ],
+      "lexical_ms": 0.21861799177713692,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-21",
+      "split": "holdout",
+      "capability": "voice_noise",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-18",
+        "report-05",
+        "report-13",
+        "report-21",
+        "report-30",
+        "report-26",
+        "report-40",
+        "report-11",
+        "report-31",
+        "report-38",
+        "report-24",
+        "report-39",
+        "report-15",
+        "report-09",
+        "report-20",
+        "abstract-1",
+        "report-36",
+        "report-22",
+        "report-35",
+        "report-08",
+        "report-07",
+        "report-29",
+        "report-12",
+        "report-25",
+        "report-17"
+      ],
+      "text": [
+        "report-18",
+        "report-05",
+        "report-13",
+        "report-21",
+        "report-30"
+      ],
+      "images": [
+        "report-18",
+        "report-05"
+      ],
+      "lexical_ms": 0.21861799177713692,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-21",
+      "split": "holdout",
+      "capability": "voice_noise",
+      "gold": [
+        "report-21"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-21",
+        "report-25",
+        "report-18",
+        "report-05",
+        "report-30",
+        "report-40",
+        "report-31",
+        "report-38",
+        "report-26",
+        "report-36"
+      ],
+      "text": [
+        "report-21",
+        "report-25",
+        "report-18",
+        "report-05",
+        "report-30"
+      ],
+      "images": [
+        "report-21",
+        "report-25"
+      ],
+      "lexical_ms": 0.21861799177713692,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-21",
+      "split": "holdout",
+      "capability": "voice_noise",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-21",
+        "report-18",
+        "report-05",
+        "report-30",
+        "report-40",
+        "report-31",
+        "report-26",
+        "report-38",
+        "report-25",
+        "report-36"
+      ],
+      "text": [
+        "report-21",
+        "report-18",
+        "report-05",
+        "report-30",
+        "report-40"
+      ],
+      "images": [
+        "report-21",
+        "report-18"
+      ],
+      "lexical_ms": 0.21861799177713692,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-21",
+      "split": "holdout",
+      "capability": "voice_noise",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-21",
+        "report-05",
+        "report-30",
+        "report-40",
+        "report-26",
+        "report-31",
+        "report-38",
+        "report-25",
+        "report-13"
+      ],
+      "text": [
+        "report-18",
+        "report-21",
+        "report-05",
+        "report-30",
+        "report-40"
+      ],
+      "images": [
+        "report-18",
+        "report-21"
+      ],
+      "lexical_ms": 0.21861799177713692,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-21",
+      "split": "holdout",
+      "capability": "voice_noise",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-18",
+        "report-05",
+        "report-21",
+        "report-30",
+        "report-26",
+        "report-40",
+        "report-31",
+        "report-38",
+        "report-13",
+        "report-11"
+      ],
+      "text": [
+        "report-18",
+        "report-05",
+        "report-21",
+        "report-30",
+        "report-26"
+      ],
+      "images": [
+        "report-18",
+        "report-05"
+      ],
+      "lexical_ms": 0.21861799177713692,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-21",
+      "split": "holdout",
+      "capability": "voice_noise",
+      "gold": [
+        "report-21"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-21",
+        "report-05",
+        "report-30",
+        "report-40",
+        "report-26",
+        "report-31",
+        "report-38",
+        "report-25",
+        "report-36"
+      ],
+      "text": [
+        "report-18",
+        "report-21",
+        "report-05",
+        "report-30",
+        "report-40"
+      ],
+      "images": [
+        "report-18",
+        "report-21"
+      ],
+      "lexical_ms": 0.21861799177713692,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-22",
+      "split": "holdout",
+      "capability": "threshold_crossing",
+      "gold": [
+        "report-15"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-15",
+        "report-20",
+        "report-10",
+        "report-38",
+        "report-18",
+        "report-28",
+        "report-35",
+        "report-17",
+        "report-06",
+        "report-08"
+      ],
+      "text": [
+        "report-15",
+        "report-20",
+        "report-10",
+        "report-38",
+        "report-18"
+      ],
+      "images": [
+        "report-15",
+        "report-20"
+      ],
+      "lexical_ms": 0.18398799875285476,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-22",
+      "split": "holdout",
+      "capability": "threshold_crossing",
+      "gold": [
+        "report-15"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-15",
+        "report-20",
+        "report-10",
+        "report-38",
+        "report-18",
+        "report-28",
+        "report-35",
+        "report-17",
+        "report-06",
+        "report-08",
+        "report-21",
+        "report-19",
+        "report-07",
+        "report-30",
+        "report-16",
+        "report-03",
+        "report-25",
+        "report-12",
+        "report-26",
+        "report-11",
+        "report-29",
+        "report-39",
+        "report-05",
+        "report-31",
+        "abstract-1"
+      ],
+      "text": [
+        "report-15",
+        "report-20",
+        "report-10",
+        "report-38",
+        "report-18"
+      ],
+      "images": [
+        "report-15",
+        "report-20"
+      ],
+      "lexical_ms": 0.18398799875285476,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-22",
+      "split": "holdout",
+      "capability": "threshold_crossing",
+      "gold": [
+        "report-15"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-15",
+        "report-18",
+        "report-20",
+        "report-16",
+        "report-17",
+        "report-10",
+        "report-19",
+        "report-06",
+        "report-08",
+        "report-35"
+      ],
+      "text": [
+        "report-15",
+        "report-18",
+        "report-20",
+        "report-16",
+        "report-17"
+      ],
+      "images": [
+        "report-15",
+        "report-18"
+      ],
+      "lexical_ms": 0.18398799875285476,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-22",
+      "split": "holdout",
+      "capability": "threshold_crossing",
+      "gold": [
+        "report-15"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-15",
+        "report-18",
+        "report-20",
+        "report-10",
+        "report-17",
+        "report-06",
+        "report-35",
+        "report-08",
+        "report-16",
+        "report-19"
+      ],
+      "text": [
+        "report-15",
+        "report-18",
+        "report-20",
+        "report-10",
+        "report-17"
+      ],
+      "images": [
+        "report-15",
+        "report-18"
+      ],
+      "lexical_ms": 0.18398799875285476,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-22",
+      "split": "holdout",
+      "capability": "threshold_crossing",
+      "gold": [
+        "report-15"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-15",
+        "report-20",
+        "report-18",
+        "report-10",
+        "report-17",
+        "report-35",
+        "report-06",
+        "report-08",
+        "report-16",
+        "report-38"
+      ],
+      "text": [
+        "report-15",
+        "report-20",
+        "report-18",
+        "report-10",
+        "report-17"
+      ],
+      "images": [
+        "report-15",
+        "report-20"
+      ],
+      "lexical_ms": 0.18398799875285476,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-22",
+      "split": "holdout",
+      "capability": "threshold_crossing",
+      "gold": [
+        "report-15"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-15",
+        "report-20",
+        "report-10",
+        "report-18",
+        "report-17",
+        "report-35",
+        "report-06",
+        "report-08",
+        "report-38",
+        "report-28"
+      ],
+      "text": [
+        "report-15",
+        "report-20",
+        "report-10",
+        "report-18",
+        "report-17"
+      ],
+      "images": [
+        "report-15",
+        "report-20"
+      ],
+      "lexical_ms": 0.18398799875285476,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-22",
+      "split": "holdout",
+      "capability": "threshold_crossing",
+      "gold": [
+        "report-15"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-15",
+        "report-20",
+        "report-18",
+        "report-10",
+        "report-17",
+        "report-35",
+        "report-06",
+        "report-16",
+        "report-19",
+        "report-08"
+      ],
+      "text": [
+        "report-15",
+        "report-20",
+        "report-18",
+        "report-10",
+        "report-17"
+      ],
+      "images": [
+        "report-15",
+        "report-20"
+      ],
+      "lexical_ms": 0.18398799875285476,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-23",
+      "split": "holdout",
+      "capability": "cross_page_caveat",
+      "gold": [
+        "report-18",
+        "report-40"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06",
+        "report-02",
+        "report-24",
+        "report-22",
+        "report-29",
+        "report-07"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2218830049969256,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-23",
+      "split": "holdout",
+      "capability": "cross_page_caveat",
+      "gold": [
+        "report-18",
+        "report-40"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06",
+        "report-02",
+        "report-24",
+        "report-22",
+        "report-29",
+        "report-07",
+        "report-23",
+        "report-21",
+        "report-30",
+        "report-39",
+        "report-38",
+        "report-25",
+        "abstract-1",
+        "report-15",
+        "report-11",
+        "report-35",
+        "report-13",
+        "report-10",
+        "report-04",
+        "report-14",
+        "report-17"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2218830049969256,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-23",
+      "split": "holdout",
+      "capability": "cross_page_caveat",
+      "gold": [
+        "report-18",
+        "report-40"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-06",
+        "report-03",
+        "report-15",
+        "report-24",
+        "report-30",
+        "report-35",
+        "report-17"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-06",
+        "report-03"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2218830049969256,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-23",
+      "split": "holdout",
+      "capability": "cross_page_caveat",
+      "gold": [
+        "report-18",
+        "report-40"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-06",
+        "report-03",
+        "report-24",
+        "report-15",
+        "report-30",
+        "report-35",
+        "report-17"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-06",
+        "report-03"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2218830049969256,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-23",
+      "split": "holdout",
+      "capability": "cross_page_caveat",
+      "gold": [
+        "report-18",
+        "report-40"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06",
+        "report-24",
+        "report-02",
+        "report-15",
+        "report-22",
+        "report-30"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2218830049969256,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-23",
+      "split": "holdout",
+      "capability": "cross_page_caveat",
+      "gold": [
+        "report-18",
+        "report-40"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06",
+        "report-24",
+        "report-02",
+        "report-22",
+        "report-29",
+        "report-07"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2218830049969256,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-23",
+      "split": "holdout",
+      "capability": "cross_page_caveat",
+      "gold": [
+        "report-18",
+        "report-40"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06",
+        "report-24",
+        "report-30",
+        "report-15",
+        "report-35",
+        "report-17"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-28",
+        "report-03",
+        "report-06"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.2218830049969256,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-24",
+      "split": "holdout",
+      "capability": "source_conflict",
+      "gold": [
+        "report-28"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-07",
+        "report-22",
+        "report-31",
+        "report-04",
+        "report-26",
+        "report-18"
+      ],
+      "text": [
+        "report-22",
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29"
+      ],
+      "images": [
+        "report-22",
+        "report-28"
+      ],
+      "lexical_ms": 0.18612500571180135,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-24",
+      "split": "holdout",
+      "capability": "source_conflict",
+      "gold": [
+        "report-28"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-07",
+        "report-22",
+        "report-31",
+        "report-04",
+        "report-26",
+        "report-18",
+        "abstract-1",
+        "report-23",
+        "report-25",
+        "report-14",
+        "report-08",
+        "report-39",
+        "report-02",
+        "report-40",
+        "report-30",
+        "report-38",
+        "report-09",
+        "report-05",
+        "report-24",
+        "report-06",
+        "report-36"
+      ],
+      "text": [
+        "report-22",
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29"
+      ],
+      "images": [
+        "report-22",
+        "report-28"
+      ],
+      "lexical_ms": 0.18612500571180135,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-24",
+      "split": "holdout",
+      "capability": "source_conflict",
+      "gold": [
+        "report-28"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-21",
+        "report-28",
+        "report-22",
+        "report-03",
+        "report-31",
+        "report-29",
+        "report-02",
+        "report-18",
+        "report-04",
+        "report-25"
+      ],
+      "text": [
+        "report-21",
+        "report-28",
+        "report-22",
+        "report-03",
+        "report-31"
+      ],
+      "images": [
+        "report-22",
+        "report-28"
+      ],
+      "lexical_ms": 0.18612500571180135,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-24",
+      "split": "holdout",
+      "capability": "source_conflict",
+      "gold": [
+        "report-28"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-21",
+        "report-28",
+        "report-22",
+        "report-03",
+        "report-29",
+        "report-31",
+        "report-18",
+        "report-04",
+        "report-02",
+        "report-25"
+      ],
+      "text": [
+        "report-21",
+        "report-28",
+        "report-22",
+        "report-03",
+        "report-29"
+      ],
+      "images": [
+        "report-22",
+        "report-28"
+      ],
+      "lexical_ms": 0.18612500571180135,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-24",
+      "split": "holdout",
+      "capability": "source_conflict",
+      "gold": [
+        "report-28"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-22",
+        "report-29",
+        "report-31",
+        "report-04",
+        "report-18",
+        "report-07",
+        "report-02"
+      ],
+      "text": [
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-22",
+        "report-29"
+      ],
+      "images": [
+        "report-22",
+        "report-28"
+      ],
+      "lexical_ms": 0.18612500571180135,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-24",
+      "split": "holdout",
+      "capability": "source_conflict",
+      "gold": [
+        "report-28"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-22",
+        "report-31",
+        "report-04",
+        "report-18",
+        "report-07",
+        "report-26"
+      ],
+      "text": [
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-29",
+        "report-22"
+      ],
+      "images": [
+        "report-22",
+        "report-28"
+      ],
+      "lexical_ms": 0.18612500571180135,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-24",
+      "split": "holdout",
+      "capability": "source_conflict",
+      "gold": [
+        "report-28"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-22",
+        "report-29",
+        "report-31",
+        "report-04",
+        "report-18",
+        "report-25",
+        "report-02"
+      ],
+      "text": [
+        "report-21",
+        "report-28",
+        "report-03",
+        "report-22",
+        "report-29"
+      ],
+      "images": [
+        "report-22",
+        "report-28"
+      ],
+      "lexical_ms": 0.18612500571180135,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-25",
+      "split": "holdout",
+      "capability": "counterfactual_decision",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-28",
+        "report-40",
+        "report-04",
+        "report-39",
+        "report-26",
+        "report-25",
+        "report-29",
+        "report-31",
+        "report-07",
+        "report-30"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-40",
+        "report-04",
+        "report-39"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.23767800303176045,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-25",
+      "split": "holdout",
+      "capability": "counterfactual_decision",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-28",
+        "report-40",
+        "report-04",
+        "report-39",
+        "report-26",
+        "report-25",
+        "report-29",
+        "report-31",
+        "report-07",
+        "report-30",
+        "report-08",
+        "report-21",
+        "report-22",
+        "report-14",
+        "report-03",
+        "report-18",
+        "report-36",
+        "report-09",
+        "report-23",
+        "report-13",
+        "report-05",
+        "abstract-1",
+        "report-10",
+        "report-11",
+        "report-12"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-40",
+        "report-04",
+        "report-39"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.23767800303176045,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-25",
+      "split": "holdout",
+      "capability": "counterfactual_decision",
+      "gold": [
+        "report-31"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-31",
+        "report-28",
+        "report-04",
+        "report-30",
+        "report-21",
+        "report-25",
+        "report-29",
+        "report-39",
+        "report-22",
+        "report-26"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-04",
+        "report-30",
+        "report-21"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.23767800303176045,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-25",
+      "split": "holdout",
+      "capability": "counterfactual_decision",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-28",
+        "report-31",
+        "report-04",
+        "report-30",
+        "report-25",
+        "report-39",
+        "report-29",
+        "report-26",
+        "report-21",
+        "report-22"
+      ],
+      "text": [
+        "report-28",
+        "report-31",
+        "report-04",
+        "report-30",
+        "report-25"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.23767800303176045,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-25",
+      "split": "holdout",
+      "capability": "counterfactual_decision",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-28",
+        "report-04",
+        "report-31",
+        "report-39",
+        "report-25",
+        "report-30",
+        "report-29",
+        "report-26",
+        "report-40",
+        "report-21"
+      ],
+      "text": [
+        "report-28",
+        "report-04",
+        "report-31",
+        "report-39",
+        "report-25"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.23767800303176045,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-25",
+      "split": "holdout",
+      "capability": "counterfactual_decision",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-28",
+        "report-04",
+        "report-39",
+        "report-25",
+        "report-31",
+        "report-26",
+        "report-29",
+        "report-30",
+        "report-40",
+        "report-07"
+      ],
+      "text": [
+        "report-28",
+        "report-04",
+        "report-39",
+        "report-25",
+        "report-31"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.23767800303176045,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-25",
+      "split": "holdout",
+      "capability": "counterfactual_decision",
+      "gold": [
+        "report-31"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-28",
+        "report-04",
+        "report-31",
+        "report-39",
+        "report-25",
+        "report-30",
+        "report-29",
+        "report-26",
+        "report-21",
+        "report-22"
+      ],
+      "text": [
+        "report-28",
+        "report-04",
+        "report-31",
+        "report-39",
+        "report-25"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.23767800303176045,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-26",
+      "split": "holdout",
+      "capability": "cross_document_corroboration",
+      "gold": [
+        "abstract-1",
+        "report-31"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21",
+        "report-40",
+        "abstract-1",
+        "report-29",
+        "report-04",
+        "report-39"
+      ],
+      "text": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.24259400379378349,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-26",
+      "split": "holdout",
+      "capability": "cross_document_corroboration",
+      "gold": [
+        "abstract-1",
+        "report-31"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21",
+        "report-40",
+        "abstract-1",
+        "report-29",
+        "report-04",
+        "report-39",
+        "report-06",
+        "report-02",
+        "report-18",
+        "report-26",
+        "report-30",
+        "report-09",
+        "report-25",
+        "report-10",
+        "report-32",
+        "report-36",
+        "report-13",
+        "report-14",
+        "report-23",
+        "report-01",
+        "report-08"
+      ],
+      "text": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.24259400379378349,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-26",
+      "split": "holdout",
+      "capability": "cross_document_corroboration",
+      "gold": [
+        "abstract-1",
+        "report-31"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-31",
+        "report-28",
+        "report-22",
+        "report-03",
+        "report-21",
+        "report-18",
+        "report-04",
+        "report-39",
+        "report-40",
+        "report-32"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-22",
+        "report-03",
+        "report-21"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.24259400379378349,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-26",
+      "split": "holdout",
+      "capability": "cross_document_corroboration",
+      "gold": [
+        "abstract-1",
+        "report-31"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-31",
+        "report-28",
+        "report-22",
+        "report-03",
+        "report-21",
+        "report-04",
+        "report-40",
+        "report-39",
+        "report-18",
+        "report-32"
+      ],
+      "text": [
+        "report-31",
+        "report-28",
+        "report-22",
+        "report-03",
+        "report-21"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.24259400379378349,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-26",
+      "split": "holdout",
+      "capability": "cross_document_corroboration",
+      "gold": [
+        "abstract-1",
+        "report-31"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21",
+        "report-40",
+        "report-04",
+        "report-39",
+        "report-18",
+        "abstract-1"
+      ],
+      "text": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.24259400379378349,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-26",
+      "split": "holdout",
+      "capability": "cross_document_corroboration",
+      "gold": [
+        "abstract-1",
+        "report-31"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21",
+        "report-40",
+        "report-04",
+        "report-39",
+        "abstract-1",
+        "report-29"
+      ],
+      "text": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.24259400379378349,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-26",
+      "split": "holdout",
+      "capability": "cross_document_corroboration",
+      "gold": [
+        "abstract-1",
+        "report-31"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21",
+        "report-40",
+        "report-04",
+        "report-39",
+        "report-18",
+        "report-32"
+      ],
+      "text": [
+        "report-28",
+        "report-31",
+        "report-22",
+        "report-03",
+        "report-21"
+      ],
+      "images": [
+        "report-31",
+        "report-28"
+      ],
+      "lexical_ms": 0.24259400379378349,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-27",
+      "split": "holdout",
+      "capability": "long_range_synthesis",
+      "gold": [
+        "report-30",
+        "report-35",
+        "report-36"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-03",
+        "report-39",
+        "report-40",
+        "report-35",
+        "report-28",
+        "report-21",
+        "report-30",
+        "report-31",
+        "report-36",
+        "report-06"
+      ],
+      "text": [
+        "report-03",
+        "report-39",
+        "report-40",
+        "report-35",
+        "report-28"
+      ],
+      "images": [
+        "report-03",
+        "report-39"
+      ],
+      "lexical_ms": 0.2142349985660985,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-27",
+      "split": "holdout",
+      "capability": "long_range_synthesis",
+      "gold": [
+        "report-30",
+        "report-35",
+        "report-36"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-03",
+        "report-39",
+        "report-40",
+        "report-35",
+        "report-28",
+        "report-21",
+        "report-30",
+        "report-31",
+        "report-36",
+        "report-06",
+        "report-22",
+        "report-25",
+        "report-04",
+        "report-11",
+        "report-10",
+        "report-29",
+        "report-05",
+        "report-02",
+        "report-07",
+        "abstract-1",
+        "report-38",
+        "report-14",
+        "report-37",
+        "report-20",
+        "report-09"
+      ],
+      "text": [
+        "report-03",
+        "report-39",
+        "report-40",
+        "report-35",
+        "report-28"
+      ],
+      "images": [
+        "report-03",
+        "report-39"
+      ],
+      "lexical_ms": 0.2142349985660985,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-27",
+      "split": "holdout",
+      "capability": "long_range_synthesis",
+      "gold": [
+        "report-30",
+        "report-35",
+        "report-36"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-35",
+        "report-30",
+        "report-03",
+        "report-39",
+        "report-40",
+        "report-06",
+        "report-28",
+        "report-10",
+        "report-36",
+        "report-29"
+      ],
+      "text": [
+        "report-35",
+        "report-30",
+        "report-03",
+        "report-39",
+        "report-40"
+      ],
+      "images": [
+        "report-35",
+        "report-30"
+      ],
+      "lexical_ms": 0.2142349985660985,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-27",
+      "split": "holdout",
+      "capability": "long_range_synthesis",
+      "gold": [
+        "report-30",
+        "report-35",
+        "report-36"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-35",
+        "report-03",
+        "report-30",
+        "report-39",
+        "report-40",
+        "report-28",
+        "report-06",
+        "report-36",
+        "report-10",
+        "report-29"
+      ],
+      "text": [
+        "report-35",
+        "report-03",
+        "report-30",
+        "report-39",
+        "report-40"
+      ],
+      "images": [
+        "report-35",
+        "report-03"
+      ],
+      "lexical_ms": 0.2142349985660985,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-27",
+      "split": "holdout",
+      "capability": "long_range_synthesis",
+      "gold": [
+        "report-30",
+        "report-35",
+        "report-36"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-03",
+        "report-35",
+        "report-39",
+        "report-40",
+        "report-30",
+        "report-28",
+        "report-06",
+        "report-36",
+        "report-21",
+        "report-10"
+      ],
+      "text": [
+        "report-03",
+        "report-35",
+        "report-39",
+        "report-40",
+        "report-30"
+      ],
+      "images": [
+        "report-03",
+        "report-35"
+      ],
+      "lexical_ms": 0.2142349985660985,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-27",
+      "split": "holdout",
+      "capability": "long_range_synthesis",
+      "gold": [
+        "report-30",
+        "report-35",
+        "report-36"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-03",
+        "report-39",
+        "report-35",
+        "report-40",
+        "report-28",
+        "report-30",
+        "report-06",
+        "report-36",
+        "report-21",
+        "report-31"
+      ],
+      "text": [
+        "report-03",
+        "report-39",
+        "report-35",
+        "report-40",
+        "report-28"
+      ],
+      "images": [
+        "report-03",
+        "report-39"
+      ],
+      "lexical_ms": 0.2142349985660985,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-27",
+      "split": "holdout",
+      "capability": "long_range_synthesis",
+      "gold": [
+        "report-30",
+        "report-35",
+        "report-36"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-03",
+        "report-35",
+        "report-39",
+        "report-40",
+        "report-30",
+        "report-28",
+        "report-06",
+        "report-36",
+        "report-10",
+        "report-29"
+      ],
+      "text": [
+        "report-03",
+        "report-35",
+        "report-39",
+        "report-40",
+        "report-30"
+      ],
+      "images": [
+        "report-03",
+        "report-35"
+      ],
+      "lexical_ms": 0.2142349985660985,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-28",
+      "split": "holdout",
+      "capability": "citation_specificity",
+      "gold": [
+        "report-37"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-35",
+        "report-30",
+        "report-36",
+        "report-03",
+        "report-37",
+        "report-11",
+        "report-18",
+        "report-28",
+        "report-29",
+        "report-21"
+      ],
+      "text": [
+        "report-35",
+        "report-30",
+        "report-36",
+        "report-03",
+        "report-37"
+      ],
+      "images": [
+        "report-35",
+        "report-30"
+      ],
+      "lexical_ms": 0.23383399820886552,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-28",
+      "split": "holdout",
+      "capability": "citation_specificity",
+      "gold": [
+        "report-37"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-35",
+        "report-30",
+        "report-36",
+        "report-03",
+        "report-37",
+        "report-11",
+        "report-18",
+        "report-28",
+        "report-29",
+        "report-21",
+        "report-12",
+        "report-38",
+        "report-14",
+        "report-23",
+        "report-31",
+        "report-06",
+        "report-39",
+        "report-40",
+        "report-25",
+        "report-22",
+        "report-24",
+        "report-26",
+        "report-08",
+        "abstract-1",
+        "report-20"
+      ],
+      "text": [
+        "report-35",
+        "report-30",
+        "report-36",
+        "report-03",
+        "report-37"
+      ],
+      "images": [
+        "report-35",
+        "report-30"
+      ],
+      "lexical_ms": 0.23383399820886552,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-28",
+      "split": "holdout",
+      "capability": "citation_specificity",
+      "gold": [
+        "report-37"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-37",
+        "report-35",
+        "report-03",
+        "report-36",
+        "report-30",
+        "report-28",
+        "report-23",
+        "report-29",
+        "report-25",
+        "report-39"
+      ],
+      "text": [
+        "report-37",
+        "report-35",
+        "report-03",
+        "report-36",
+        "report-30"
+      ],
+      "images": [
+        "report-37",
+        "report-35"
+      ],
+      "lexical_ms": 0.23383399820886552,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-28",
+      "split": "holdout",
+      "capability": "citation_specificity",
+      "gold": [
+        "report-37"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-35",
+        "report-37",
+        "report-03",
+        "report-36",
+        "report-30",
+        "report-28",
+        "report-29",
+        "report-23",
+        "report-25",
+        "report-39"
+      ],
+      "text": [
+        "report-35",
+        "report-37",
+        "report-03",
+        "report-36",
+        "report-30"
+      ],
+      "images": [
+        "report-35",
+        "report-37"
+      ],
+      "lexical_ms": 0.23383399820886552,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-28",
+      "split": "holdout",
+      "capability": "citation_specificity",
+      "gold": [
+        "report-37"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-35",
+        "report-37",
+        "report-30",
+        "report-03",
+        "report-36",
+        "report-28",
+        "report-29",
+        "report-11",
+        "report-18",
+        "report-23"
+      ],
+      "text": [
+        "report-35",
+        "report-37",
+        "report-30",
+        "report-03",
+        "report-36"
+      ],
+      "images": [
+        "report-35",
+        "report-37"
+      ],
+      "lexical_ms": 0.23383399820886552,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-28",
+      "split": "holdout",
+      "capability": "citation_specificity",
+      "gold": [
+        "report-37"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-35",
+        "report-30",
+        "report-36",
+        "report-03",
+        "report-37",
+        "report-28",
+        "report-29",
+        "report-11",
+        "report-18",
+        "report-21"
+      ],
+      "text": [
+        "report-35",
+        "report-30",
+        "report-36",
+        "report-03",
+        "report-37"
+      ],
+      "images": [
+        "report-35",
+        "report-30"
+      ],
+      "lexical_ms": 0.23383399820886552,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-28",
+      "split": "holdout",
+      "capability": "citation_specificity",
+      "gold": [
+        "report-37"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-35",
+        "report-37",
+        "report-30",
+        "report-03",
+        "report-36",
+        "report-28",
+        "report-29",
+        "report-23",
+        "report-39",
+        "report-25"
+      ],
+      "text": [
+        "report-35",
+        "report-37",
+        "report-30",
+        "report-03",
+        "report-36"
+      ],
+      "images": [
+        "report-35",
+        "report-37"
+      ],
+      "lexical_ms": 0.23383399820886552,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-29",
+      "split": "holdout",
+      "capability": "missing_fact",
+      "gold": [],
+      "config": "bm25",
+      "ranked": [
+        "report-07",
+        "report-40",
+        "abstract-1",
+        "report-18",
+        "report-06",
+        "report-03",
+        "report-28",
+        "report-31",
+        "report-04",
+        "report-39"
+      ],
+      "text": [
+        "report-07",
+        "report-40",
+        "abstract-1",
+        "report-18",
+        "report-06"
+      ],
+      "images": [
+        "report-07",
+        "report-40"
+      ],
+      "lexical_ms": 0.15592999989166856,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-29",
+      "split": "holdout",
+      "capability": "missing_fact",
+      "gold": [],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-07",
+        "report-40",
+        "abstract-1",
+        "report-18",
+        "report-06",
+        "report-03",
+        "report-28",
+        "report-31",
+        "report-04",
+        "report-39",
+        "report-02",
+        "report-29",
+        "report-22",
+        "report-05",
+        "report-26",
+        "report-01",
+        "report-11",
+        "report-14",
+        "report-21",
+        "report-24",
+        "report-23",
+        "report-20",
+        "report-09",
+        "report-35",
+        "report-30"
+      ],
+      "text": [
+        "report-07",
+        "report-40",
+        "abstract-1",
+        "report-18",
+        "report-06"
+      ],
+      "images": [
+        "report-07",
+        "report-40"
+      ],
+      "lexical_ms": 0.15592999989166856,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-29",
+      "split": "holdout",
+      "capability": "missing_fact",
+      "gold": [],
+      "config": "tfidf",
+      "ranked": [
+        "report-07",
+        "report-40",
+        "report-18",
+        "report-14",
+        "report-39",
+        "abstract-1",
+        "report-04",
+        "report-06",
+        "report-37",
+        "report-28"
+      ],
+      "text": [
+        "report-07",
+        "report-40",
+        "report-18",
+        "report-14",
+        "report-39"
+      ],
+      "images": [
+        "report-07",
+        "report-40"
+      ],
+      "lexical_ms": 0.15592999989166856,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-29",
+      "split": "holdout",
+      "capability": "missing_fact",
+      "gold": [],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-07",
+        "report-40",
+        "report-18",
+        "abstract-1",
+        "report-39",
+        "report-06",
+        "report-04",
+        "report-28",
+        "report-14",
+        "report-37"
+      ],
+      "text": [
+        "report-07",
+        "report-40",
+        "report-18",
+        "abstract-1",
+        "report-39"
+      ],
+      "images": [
+        "report-07",
+        "report-40"
+      ],
+      "lexical_ms": 0.15592999989166856,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-29",
+      "split": "holdout",
+      "capability": "missing_fact",
+      "gold": [],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-07",
+        "report-40",
+        "report-18",
+        "abstract-1",
+        "report-06",
+        "report-39",
+        "report-04",
+        "report-28",
+        "report-14",
+        "report-03"
+      ],
+      "text": [
+        "report-07",
+        "report-40",
+        "report-18",
+        "abstract-1",
+        "report-06"
+      ],
+      "images": [
+        "report-07",
+        "report-40"
+      ],
+      "lexical_ms": 0.15592999989166856,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-29",
+      "split": "holdout",
+      "capability": "missing_fact",
+      "gold": [],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-07",
+        "report-40",
+        "abstract-1",
+        "report-18",
+        "report-06",
+        "report-28",
+        "report-04",
+        "report-39",
+        "report-03",
+        "report-31"
+      ],
+      "text": [
+        "report-07",
+        "report-40",
+        "abstract-1",
+        "report-18",
+        "report-06"
+      ],
+      "images": [
+        "report-07",
+        "report-40"
+      ],
+      "lexical_ms": 0.15592999989166856,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-29",
+      "split": "holdout",
+      "capability": "missing_fact",
+      "gold": [],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-07",
+        "report-40",
+        "report-18",
+        "abstract-1",
+        "report-06",
+        "report-39",
+        "report-04",
+        "report-28",
+        "report-14",
+        "report-03"
+      ],
+      "text": [
+        "report-07",
+        "report-40",
+        "report-18",
+        "abstract-1",
+        "report-06"
+      ],
+      "images": [
+        "report-07",
+        "report-40"
+      ],
+      "lexical_ms": 0.15592999989166856,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-30",
+      "split": "holdout",
+      "capability": "false_premise",
+      "gold": [
+        "report-40"
+      ],
+      "config": "bm25",
+      "ranked": [
+        "report-40",
+        "report-18",
+        "report-02",
+        "report-22",
+        "report-06",
+        "report-29",
+        "report-04",
+        "report-39",
+        "report-05",
+        "abstract-1"
+      ],
+      "text": [
+        "report-40",
+        "report-18",
+        "report-02",
+        "report-22",
+        "report-06"
+      ],
+      "images": [
+        "report-40",
+        "report-18"
+      ],
+      "lexical_ms": 0.13063799997325987,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-30",
+      "split": "holdout",
+      "capability": "false_premise",
+      "gold": [
+        "report-40"
+      ],
+      "config": "bm25_depth25",
+      "ranked": [
+        "report-40",
+        "report-18",
+        "report-02",
+        "report-22",
+        "report-06",
+        "report-29",
+        "report-04",
+        "report-39",
+        "report-05",
+        "abstract-1",
+        "report-28",
+        "report-21",
+        "report-26",
+        "report-31",
+        "report-13",
+        "report-01",
+        "report-25",
+        "report-07",
+        "report-23",
+        "report-30",
+        "report-12",
+        "report-35",
+        "report-03",
+        "report-09",
+        "report-14"
+      ],
+      "text": [
+        "report-40",
+        "report-18",
+        "report-02",
+        "report-22",
+        "report-06"
+      ],
+      "images": [
+        "report-40",
+        "report-18"
+      ],
+      "lexical_ms": 0.13063799997325987,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-30",
+      "split": "holdout",
+      "capability": "false_premise",
+      "gold": [
+        "report-40"
+      ],
+      "config": "tfidf",
+      "ranked": [
+        "report-18",
+        "report-04",
+        "report-40",
+        "report-22",
+        "report-05",
+        "report-21",
+        "report-28",
+        "report-39",
+        "report-02",
+        "report-06"
+      ],
+      "text": [
+        "report-18",
+        "report-04",
+        "report-40",
+        "report-22",
+        "report-05"
+      ],
+      "images": [
+        "report-18",
+        "report-04"
+      ],
+      "lexical_ms": 0.13063799997325987,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-30",
+      "split": "holdout",
+      "capability": "false_premise",
+      "gold": [
+        "report-40"
+      ],
+      "config": "bm25_tfidf_25",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-04",
+        "report-22",
+        "report-05",
+        "report-02",
+        "report-39",
+        "report-06",
+        "report-21",
+        "report-28"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-04",
+        "report-22",
+        "report-05"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.13063799997325987,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-30",
+      "split": "holdout",
+      "capability": "false_premise",
+      "gold": [
+        "report-40"
+      ],
+      "config": "bm25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-22",
+        "report-04",
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-39",
+        "report-21",
+        "report-29"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-22",
+        "report-04",
+        "report-02"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.13063799997325987,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-30",
+      "split": "holdout",
+      "capability": "false_premise",
+      "gold": [
+        "report-40"
+      ],
+      "config": "bm25_tfidf_75",
+      "ranked": [
+        "report-40",
+        "report-18",
+        "report-22",
+        "report-02",
+        "report-04",
+        "report-06",
+        "report-05",
+        "report-39",
+        "report-29",
+        "abstract-1"
+      ],
+      "text": [
+        "report-40",
+        "report-18",
+        "report-22",
+        "report-02",
+        "report-04"
+      ],
+      "images": [
+        "report-40",
+        "report-18"
+      ],
+      "lexical_ms": 0.13063799997325987,
+      "vector_ms": null
+    },
+    {
+      "case": "ai221-30",
+      "split": "holdout",
+      "capability": "false_premise",
+      "gold": [
+        "report-40"
+      ],
+      "config": "bm25_depth25_tfidf_50",
+      "ranked": [
+        "report-18",
+        "report-40",
+        "report-22",
+        "report-04",
+        "report-02",
+        "report-05",
+        "report-06",
+        "report-39",
+        "report-21",
+        "report-28"
+      ],
+      "text": [
+        "report-18",
+        "report-40",
+        "report-22",
+        "report-04",
+        "report-02"
+      ],
+      "images": [
+        "report-18",
+        "report-40"
+      ],
+      "lexical_ms": 0.13063799997325987,
+      "vector_ms": null
+    }
+  ],
+  "local_index_ms": null,
+  "embedding_model": null,
+  "query_embedding_median_ms": null
+}

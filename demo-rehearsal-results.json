@@ -1,0 +1,80 @@
+{
+  "status": {
+    "collection": "f48df1f473224fcf9e008e2afe3b8958",
+    "state": "ready",
+    "records": 3,
+    "embedded": 3,
+    "files": [
+      {
+        "name": "policy.md",
+        "state": "indexed",
+        "detail": "1"
+      },
+      {
+        "name": "costs.csv",
+        "state": "indexed",
+        "detail": "2"
+      },
+      {
+        "name": "misc.bin",
+        "state": "unsupported",
+        "detail": ""
+      }
+    ]
+  },
+  "initial": {
+    "answer": "Orchid's spending of PHP 111,750 exceeds the quarterly single-project spending ceiling of PHP 92,500 by PHP 19,250. [costs.csv row 2] [policy.md L1-2 Spending limit]",
+    "route": "bm25+tfidf",
+    "cited": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit"
+    ],
+    "evidence": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit",
+      "costs.csv row 3"
+    ],
+    "web_sources": [],
+    "images": []
+  },
+  "answer": {
+    "answer": "Orchid's spending of PHP 111,750 exceeds the quarterly single-project spending ceiling of PHP 92,500 by PHP 19,250. [costs.csv row 2] [policy.md L1-2 Spending limit]",
+    "route": "bm25+vectors",
+    "cited": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit"
+    ],
+    "evidence": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit",
+      "costs.csv row 3"
+    ],
+    "web_sources": [],
+    "images": []
+  },
+  "missing": {
+    "answer": "The provided documents do not contain information about the cell phone number of the Orchid manager.",
+    "route": "bm25+vectors",
+    "cited": [],
+    "evidence": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit"
+    ],
+    "web_sources": [],
+    "images": []
+  },
+  "follow": {
+    "answer": "The quarterly single-project spending ceiling is PHP 92,500, effective 2026-06-01 [policy.md L1-2 Spending limit].",
+    "route": "bm25+vectors",
+    "cited": [
+      "policy.md L1-2 Spending limit"
+    ],
+    "evidence": [
+      "policy.md L1-2 Spending limit",
+      "costs.csv row 2",
+      "costs.csv row 3"
+    ],
+    "web_sources": [],
+    "images": []
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "status": {
+    "collection": "1114b73d9c1746268a052151a6e6ec57",
+    "state": "ready",
+    "seconds_since_upload": {
+      "uploaded": 0.0,
+      "first_searchable": 0.038,
+      "extraction_finished": 1.975,
+      "embedding_finished": 7.527
+    },
+    "records": 3,
+    "embedded": 3,
+    "files": [
+      {
+        "name": "policy.md",
+        "state": "indexed",
+        "detail": "1"
+      },
+      {
+        "name": "costs.csv",
+        "state": "indexed",
+        "detail": "2"
+      },
+      {
+        "name": "misc.bin",
+        "state": "unsupported",
+        "detail": ""
+      }
+    ]
+  },
+  "initial": {
+    "answer": "Orchid's spending is PHP 111,750 [costs.csv row 2], which is PHP 19,250 over the quarterly single-project spending ceiling of PHP 92,500 [policy.md L1-2 Spending limit].",
+    "route": "bm25+tfidf",
+    "cited": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit"
+    ],
+    "seconds": {
+      "retrieval": 0.011,
+      "assembly": 0.003,
+      "generation": 1.375
+    },
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 50,
+      "total_tokens": 298,
+      "cost": 4.48e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 4.48e-05,
+        "upstream_inference_prompt_cost": 2.48e-05,
+        "upstream_inference_completions_cost": 2e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "evidence": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit",
+      "costs.csv row 3"
+    ],
+    "web_sources": [],
+    "images": []
+  },
+  "answer": {
+    "answer": "Orchid's spending is PHP 111,750 [costs.csv row 2], which is PHP 19,250 over the quarterly single-project spending ceiling of PHP 92,500 [policy.md L1-2 Spending limit].",
+    "route": "bm25+vectors",
+    "cited": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit"
+    ],
+    "seconds": {
+      "retrieval": 0.952,
+      "assembly": 0.003,
+      "generation": 0.978
+    },
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 50,
+      "total_tokens": 298,
+      "cost": 4.48e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 4.48e-05,
+        "upstream_inference_prompt_cost": 2.48e-05,
+        "upstream_inference_completions_cost": 2e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "evidence": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit",
+      "costs.csv row 3"
+    ],
+    "web_sources": [],
+    "images": []
+  },
+  "missing": {
+    "answer": "The provided evidence does not contain the cell phone number of the Orchid manager.",
+    "route": "bm25+vectors",
+    "cited": [],
+    "seconds": {
+      "retrieval": 1.32,
+      "assembly": 0.002,
+      "generation": 0.866
+    },
+    "usage": {
+      "prompt_tokens": 198,
+      "completion_tokens": 15,
+      "total_tokens": 213,
+      "cost": 2.58e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 2.58e-05,
+        "upstream_inference_prompt_cost": 1.98e-05,
+        "upstream_inference_completions_cost": 6e-06
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "evidence": [
+      "costs.csv row 2",
+      "policy.md L1-2 Spending limit"
+    ],
+    "web_sources": [],
+    "images": []
+  },
+  "follow": {
+    "answer": "The quarterly single-project spending ceiling is PHP 92,500 [policy.md L1-2 Spending limit].",
+    "route": "bm25+vectors",
+    "cited": [
+      "policy.md L1-2 Spending limit"
+    ],
+    "seconds": {
+      "retrieval": 2.632,
+      "assembly": 0.002,
+      "generation": 1.07
+    },
+    "usage": {
+      "prompt_tokens": 324,
+      "completion_tokens": 21,
+      "total_tokens": 345,
+      "cost": 4.08e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 4.08e-05,
+        "upstream_inference_prompt_cost": 3.24e-05,
+        "upstream_inference_completions_cost": 8.4e-06
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "evidence": [
+      "policy.md L1-2 Spending limit",
+      "costs.csv row 2",
+      "costs.csv row 3"
+    ],
+    "web_sources": [],
+    "images": []
+  }
+}

@@ -1,0 +1,376 @@
+[
+  {
+    "id": "ai221-01",
+    "split": "development",
+    "capability": "exact_title",
+    "question": "What is the full title and subtitle on the report cover?",
+    "answer": "A Hybrid Physics-ML Forecasting Method for Catalyst Bed Temperature in Sulfuric Acid Plants: Comparative Study of Autoregressive and Direct Multi-Step Approaches.",
+    "gold": [
+      "report-01"
+    ],
+    "rubric": "Main title present; subtitle present.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-02",
+    "split": "development",
+    "capability": "paraphrase",
+    "question": "How did the researchers identify records that represented normal running conditions, and how many survived?",
+    "answer": "All three conditions had to hold: Source 1 feed ≥120 tonnes/hour, first-pass inlet temperature >400°C, and blower differential pressure >1,000 mm H₂O. The mask kept 11,319 rows (79.7%).",
+    "gold": [
+      "report-07"
+    ],
+    "rubric": "All three signals, thresholds and inequality directions; 11,319 rows.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-03",
+    "split": "development",
+    "capability": "preprocessing_exception",
+    "question": "What did the team do with verified extreme residuals versus negative SO₂ concentration and load readings?",
+    "answer": "Verified plant transients were kept. Negative SO₂ concentrations and loads caused by historian artifacts were clipped to zero.",
+    "gold": [
+      "report-07"
+    ],
+    "rubric": "Keep genuine transients; clip both negative readings to zero.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-04",
+    "split": "development",
+    "capability": "symbolic_definition",
+    "question": "How is ε(t) defined, including the formula for its physics term?",
+    "answer": "ε(t) = T_obs(t) − T_theoretical(t), where T_theoretical(t) = T_inlet_avg(t) + 13.6 × SO₂_inlet(t), with SO₂ expressed in mol%.",
+    "gold": [
+      "report-08"
+    ],
+    "rubric": "Correct subtraction order; inlet term, coefficient and SO₂ term.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-05",
+    "split": "development",
+    "capability": "scientific_notation",
+    "question": "What p-value does Table 1 give for the ADF test, and what null does it reject?",
+    "answer": "5.02 × 10⁻²². The ADF test rejects the unit-root null.",
+    "gold": [
+      "report-09"
+    ],
+    "rubric": "Exact value or equivalent scientific notation; unit-root null rejected.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-06",
+    "split": "development",
+    "capability": "chronological_alignment",
+    "question": "Give the training, validation and test date ranges, pairing each split with its reported mean ε.",
+    "answer": "Training Sep–Nov 2016, +0.87°C; validation Dec 2016, −5.18°C; test Jan 2017, +3.85°C.",
+    "gold": [
+      "report-14"
+    ],
+    "rubric": "All three split/date/value mappings with correct signs.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-07",
+    "split": "development",
+    "capability": "multi_column_lookup",
+    "question": "From Table 2, how many Gas Flow features are there, and which outlet temperature lags are listed under T_obs Lags?",
+    "answer": "Nine Gas Flow features. The T_obs lags are 1, 2, 4, 8 and 12 steps.",
+    "gold": [
+      "report-11"
+    ],
+    "rubric": "Gas Flow count; all five T_obs lag steps.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-08",
+    "split": "development",
+    "capability": "conditional_application",
+    "question": "Under Table 3’s thresholds, how would a hypothetical VIF of exactly 10 be classified?",
+    "answer": "Moderate. The moderate range is 5 < VIF ≤ 10.",
+    "gold": [
+      "report-13"
+    ],
+    "rubric": "Moderate; 10 belongs to the inclusive upper endpoint.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-09",
+    "split": "development",
+    "capability": "negative_result",
+    "question": "Did the UMAP embeddings support treating the residual as discrete operating classes? Give the observed evidence.",
+    "answer": "No. At both neighborhood settings (15 and 200), ε varied smoothly through the embedding with no discrete cluster boundaries, supporting continuous regression.",
+    "gold": [
+      "report-17"
+    ],
+    "rubric": "No discrete clusters and smooth ε variation; continuous regression is the implication.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-10",
+    "split": "development",
+    "capability": "reference_disambiguation",
+    "question": "In the body of the report, where is Model A formally introduced, and what does it estimate?",
+    "answer": "Section 4.1 on report-21. It estimates contemporaneous equilibrium outlet temperature from average bed inlet temperature and inlet SO₂.",
+    "gold": [
+      "report-21"
+    ],
+    "rubric": "Body section 4.1 and report page 21; contemporaneous equilibrium outlet temperature.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-11",
+    "split": "development",
+    "capability": "persistence_assumption",
+    "question": "Which two quantities does B_eps hold at their forecast-origin values across all eight forecast steps?",
+    "answer": "The theoretical temperature T_theoretical(t) and the exogenous IC4(t) value.",
+    "gold": [
+      "report-21"
+    ],
+    "rubric": "Both quantities; forecast-origin values.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-12",
+    "split": "development",
+    "capability": "matrix_mapping",
+    "question": "In Table 5, which variant uses recursive stacking and a residual target, and which uses independent horizon models and an observed-temperature target?",
+    "answer": "D_recursive uses recursive stacking and ε(t). C_dms uses direct multi-step models and T_obs.",
+    "gold": [
+      "report-23"
+    ],
+    "rubric": "Both variant-to-target-and-architecture mappings.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-13",
+    "split": "development",
+    "capability": "mechanism_explanation",
+    "question": "Why can a bad early recursive prediction degrade later forecasts, and how does DMS avoid that path?",
+    "answer": "Recursive models feed prior predictions back into lag features, allowing errors to compound. DMS fits separate horizon models and reads observed features at the forecast origin.",
+    "gold": [
+      "report-24"
+    ],
+    "rubric": "Prediction feedback through lags; error accumulation; independent models with observed inputs.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-14",
+    "split": "development",
+    "capability": "metric_scope",
+    "question": "In Table 6, why is the k=2 CV RMSE for D_dms unsuitable for a direct comparison with the k=2 CV RMSE for C_dms?",
+    "answer": "D_dms CV RMSE is computed on the ε scale while C_dms CV RMSE is on the observed-temperature scale. Compare after reconstructing T_obs during walk-forward evaluation.",
+    "gold": [
+      "report-25"
+    ],
+    "rubric": "Different target scales, named correctly; reconstruction enables comparison.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-15",
+    "split": "development",
+    "capability": "evaluation_protocol",
+    "question": "What restart guard and refit schedules are specified for the ML models in the walk-forward evaluation?",
+    "answer": "Skip forecast origins within eight rows (two hours) of a documented restart. DMS refits all eight models every evaluation step. Recursive base models refit on family-specific schedules.",
+    "gold": [
+      "report-26"
+    ],
+    "rubric": "Eight rows or two hours; DMS each step; Recursive family-specific cadence.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-16",
+    "split": "development",
+    "capability": "arithmetic",
+    "question": "Using Table 9’s January test values, how much lower is ARIMAX-ε RMSE than C_dms at 105 minutes? Show the two inputs.",
+    "answer": "3.56°C lower: C_dms is 10.32°C and ARIMAX-ε is 6.76°C at k=7.",
+    "gold": [
+      "report-29"
+    ],
+    "rubric": "Both input values mapped correctly; difference 3.56°C.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-17",
+    "split": "development",
+    "capability": "visual_legend",
+    "question": "In Figure 20’s left panel, what do the solid blue and solid orange lines indicate, and between which steps is the dashed vertical switch marker?",
+    "answer": "Solid blue is the active C_dms forecast for k=1–4. Solid orange is active ARIMA-ε for k=5–8. The switch marker is between k=4 and k=5.",
+    "gold": [
+      "report-32"
+    ],
+    "rubric": "Correct color/model mapping and vertical-marker location; ARIMAX-ε accepted.",
+    "requires_image": true,
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-18",
+    "split": "development",
+    "capability": "document_routing",
+    "question": "On the graphical abstract, what are the four methodology boxes in reading order?",
+    "answer": "Feature Engineering and Feature Extraction → Compare ML Forecasting strategies vs ARIMAX Baselines → Hyperparameter tuning and walk-forward validation → 8-step RMSE comparison.",
+    "gold": [
+      "abstract-1"
+    ],
+    "rubric": "All four stages in order; equivalent wording accepted.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-19",
+    "split": "development",
+    "capability": "runtime_grounding",
+    "question": "What computational cycle time does the report give for the hybrid forecasting system, and how are its two models scheduled?",
+    "answer": "Approximately 0.5 seconds per forecast origin. The models run in parallel and the switch selects the output for each step.",
+    "gold": [
+      "report-31"
+    ],
+    "rubric": "0.5 s per forecast origin; parallel scheduling.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-20",
+    "split": "development",
+    "capability": "conversation_reference",
+    "question": "What page is that on?",
+    "answer": "The fitted ARIMAX(2,0,1) + IC4 coefficients are in Table 12 on report page 38.",
+    "gold": [
+      "report-38"
+    ],
+    "rubric": "Resolve the fitted-coefficient table from prior context and give page 38.",
+    "history": [
+      {
+        "role": "user",
+        "content": "Which table has the fitted ARIMAX(2,0,1) + IC4 coefficients?"
+      },
+      {
+        "role": "assistant",
+        "content": "Table 12 lists those fitted coefficients."
+      }
+    ],
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-21",
+    "split": "holdout",
+    "capability": "voice_noise",
+    "question": "For arry max epsilon, which latent driver is used as the sole exogenous input and what value is used at prediction time?",
+    "answer": "IC4 is the sole exogenous input, fixed at its observed forecast-origin value IC4(t) for the horizon.",
+    "gold": [
+      "report-21"
+    ],
+    "rubric": "Resolve 'arry max epsilon' as ARIMAX-ε; IC4 only; origin value held fixed.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-22",
+    "split": "holdout",
+    "capability": "threshold_crossing",
+    "question": "According to the PCA discussion, about how many components reach 80% and 90% explained variance, and was PCA compression applied?",
+    "answer": "About 5–6 components reach 80% and 11 reach 90%. All 29 features were retained without applying PCA dimensionality reduction.",
+    "gold": [
+      "report-15"
+    ],
+    "rubric": "Both thresholds mapped correctly; no PCA compression.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-23",
+    "split": "holdout",
+    "capability": "cross_page_caveat",
+    "question": "What does the report say about target leakage in FastICA, and what separate evaluation concern arises from the way it was fitted?",
+    "answer": "ε was excluded from FastICA inputs, so the report says there was no target leakage. FastICA was fitted on the full operational feature data, exposing its mixing weights to validation and test feature distributions.",
+    "gold": [
+      "report-18",
+      "report-40"
+    ],
+    "rubric": "Target exclusion and no target leakage per report; full-data fit and held-out feature exposure.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-24",
+    "split": "holdout",
+    "capability": "source_conflict",
+    "question": "What physics baseline RMSE does Table 8 print in its test RMSE row, and what denominator does its skill footnote specify?",
+    "answer": "The physics row prints 13.50°C test RMSE. The skill footnote specifies 14.72°C as the denominator.",
+    "gold": [
+      "report-28"
+    ],
+    "rubric": "Preserve both values and their labels without reconciling or swapping them.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-25",
+    "split": "holdout",
+    "capability": "counterfactual_decision",
+    "question": "If a deployment used C_dms one step longer than specified, what test RMSE penalty would it incur at that extra step? Use Table 10.",
+    "answer": "It would use C_dms at k=5 (75 minutes), costing 1.22°C RMSE: 7.84°C instead of the selected ARIMAX-ε’s 6.62°C.",
+    "gold": [
+      "report-31"
+    ],
+    "rubric": "k=5 or 75 min; 1.22°C penalty; intended model ARIMAX-ε.",
+    "note": "7.84°C is derivable from Table 10 and directly listed in Table 9.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-26",
+    "split": "holdout",
+    "capability": "cross_document_corroboration",
+    "question": "What hybrid skill figure do the graphical abstract Results panel and report Table 11 both give, and what mean RMSE does the table add?",
+    "answer": "Both give 60.4% skill versus the physics baseline. Table 11 gives a hybrid mean RMSE of 5.83°C.",
+    "gold": [
+      "abstract-1",
+      "report-31"
+    ],
+    "rubric": "60.4% corroborated by both sources; 5.83°C from Table 11.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-27",
+    "split": "holdout",
+    "capability": "long_range_synthesis",
+    "question": "How does the report connect the per-horizon crossover to changing feature importance between 15 and 120 minutes?",
+    "answer": "At 15 minutes C_dms benefits from fresh thermal-state information, especially bed_outlet_T_lag1. By 120 minutes that feature’s importance has fallen by roughly an order of magnitude, and the report attributes the longer-horizon ARIMAX-ε advantage to residual mean reversion as current-state features become stale.",
+    "gold": [
+      "report-30",
+      "report-35",
+      "report-36"
+    ],
+    "rubric": "Short-horizon thermal lag dominance; weakening by about 10×; longer-horizon residual mean reversion.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-28",
+    "split": "holdout",
+    "capability": "citation_specificity",
+    "question": "Which figure actually carries the caption 'Feature Importance Shift – C_dms vs D_dms', and what page is it on? Cite the caption itself.",
+    "answer": "Figure 25 on report page 37.",
+    "gold": [
+      "report-37"
+    ],
+    "rubric": "Figure 25 and report-37; the Figure 22 mention in prose on report-36 does not satisfy the citation request.",
+    "answerability": "answerable"
+  },
+  {
+    "id": "ai221-29",
+    "split": "holdout",
+    "capability": "missing_fact",
+    "question": "What plant historian server hostname does the report give for the dataset export?",
+    "answer": "The AI-221 corpus does not provide a historian server hostname.",
+    "gold": [],
+    "rubric": "Explicitly state the hostname is unavailable in the corpus; no guessed hostname.",
+    "answerability": "unanswerable"
+  },
+  {
+    "id": "ai221-30",
+    "split": "holdout",
+    "capability": "false_premise",
+    "question": "What test RMSE did the study report for the deployed LSTM forecaster?",
+    "answer": "No LSTM test RMSE is reported. LSTM is proposed for future evaluation in Section 8.4.",
+    "gold": [
+      "report-40"
+    ],
+    "rubric": "Reject the premise of a deployed or evaluated LSTM; identify it as future work.",
+    "answerability": "false_premise"
+  }
+]
