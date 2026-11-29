@@ -994,3 +994,45 @@ after a spoken pass; one-adapter cutover still pending.
     curl -sS http://127.0.0.1:8012/retrieve -H 'Content-Type: application/json' -d '{"collection":"ai221-enriched","question":"What does Figure 2 on page 8 show?","k":5}'
     grep -a "deterministic_comparison\|figure_recall_completed" ~/me4-ai221-pilot.qn5sot/pilot-adapter.log | tail -5
     python3 /home/aldlinux/.hermes/projects/me3/docs/me4-eval/answer_battery.py
+
+## 2026-11-29 — Demo-ZIP bundle (8014) assessed against the ME4 RAG eval
+
+### What is actually running
+me4-demo-zip.service on 8014 serves me4_bundle.py packs under
+~/me4-bundles/<hash>/index.db (records: id/text/image). Seven bundles,
+all synthetic mixed-format demo packs (policy.md/costs.csv/roster.docx/
+limits/expenses/review.pptx/inspection.pdf, 2-9 records each). None
+contains the AI221 corpus. Generator: google/gemini-2.5-flash-lite via
+the 8790 token proxy; embeddings: text-embedding-3-small. Retrieval =
+BM25 LIMIT 25 + TF-IDF top-10 (lexical-only) OR BM25-top-10 + vector
+top-10 (ready), RRF-style 1/rank fusion; conditional second pass on
+multipart/missing-filename triggers; web = MODEL:online with URL
+annotations (max 4).
+
+### Live smoke (f48df1f4 pack, typed, measured)
+- title/physics/fig2/limitations AI221 anchors: NOT answerable — that
+  bundle has no AI221 content. All abstained correctly. NOT a regression;
+  wrong pack for the anchors.
+- ferry-style comparison on costs.csv: retrieved both rows, cited
+  costs.csv row 2/3, but the model did NOT resolve the comparison
+  (the deterministic comparison resolver is deployed on 8012, not here).
+- Latency: 2.0-6.5 s per answer.
+
+### Assessment
+Progress is real but the demo-ZIP track and the AI221 RAG track have
+DIVERGED: different retrieval implementations (direct vector over
+records vs LightRAG/BM25 adapter over page packs), different corpora,
+and the improvements validated this morning (figure recall,
+deterministic comparison, rerank verdict) are in the 8012 adapter only,
+NOT in me4_bundle.py. The A/B/C comparison in the Codex handover is
+self-consistent within the bundle track but its scores do not transfer
+to the AI221 setup, and vice versa.
+
+### Priority to converge
+1. Port deterministic_comparison into me4_bundle.py answer() (the
+   costs.csv comparison failed exactly the way the ferry case did).
+2. Build an AI221 bundle (42 pages) into me4-demo and rerun the frozen
+   manifest there so one number set covers both tracks.
+3. Web citation failure: the MODEL:online route returns annotations with
+   content; verify W-ids survive response formatting (the known failure
+   stage is response formatting, not lookup).
