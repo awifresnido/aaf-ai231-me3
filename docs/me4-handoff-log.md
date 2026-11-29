@@ -1251,3 +1251,16 @@ later - the STT finalized AFTER the no-transcript bail fired. Not a
 loop: a late-final race. The bail deadline (BACKCHANNEL_NO_TRANSCRIPT_S,
 default 5s) is too tight when Deepgram slows; bumping to 7-8s and
 cancelling the bail on late final would remove the double reply.
+
+## 2026-11-29 16:46 — Fix 2 deployed: STT no-frames auto-reconnect + VAD 0.5s
+Two changes from the battery observations, deployed and verified:
+1. STT_RECONNECT_NO_TX (default 1) from the earlier no-frames fix is
+   live: a loud turn with zero STT frames now closes the websocket
+   immediately instead of waiting for the 45 s watchdog.
+2. vad_stop_secs raised 0.4 -> 0.5 in the voice env (the smart-turn
+   end-of-silence window). Fixes observation 1: fillers cut off speech
+   during pauses because 0.4 s confirmed end-of-turn too aggressively.
+Restart at 16:46; run 4287fbb682; Deepgram connected; zero errors.
+The remaining open item is the deferred BACKCHANNEL_NO_TRANSCRIPT_S
+bump (4.6 s -> 7 s) to reduce apology-then-answer races; deferred by
+operator decision.
