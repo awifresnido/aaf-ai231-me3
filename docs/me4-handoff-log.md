@@ -1083,3 +1083,44 @@ on a stalling root device. RAM is not full (2.2 GB available of 3.8 GB);
 disk is 25% used. Fix direction confirmed: move turn-memory writes off
 the Pi root device — Jetson NVMe (339G free, sync <10ms) via the
 existing vcm_state SSH forced-command pattern is the candidate.
+
+## 2026-11-29 15:20 — Fix deployed: turn-memory on tmpfs + Jetson NVMe flusher
+
+### What changed (one variable: turn-memory storage location)
+- Turn-memory DB moved from the stalling SD/USB device
+  (~/voice-agent-tools/memory.db) to RAM: /dev/shm/turn-memory/memory.db
+  via MEMORY_DB_DIR=/dev/shm/turn-memory in the voice env (env supported
+  by default_db_path already). Old DB preserved untouched on disk.
+- Jetson-side durable backup: turn-memory-pull.timer (systemd user,
+  every 5 min) runs ~/turn-memory-backup/pull.sh, which scp's all three
+  SQLite files (db+wal+shm) from /dev/shm/turn-memory on the Pi to
+  ~/turn-memory-backup on the Jetson NVMe (339G free, sync 2ms).
+  Auth: new Jetson->Pi pull key id_ed25519_pull, added to the Pi
+  authorized_keys. Copy includes the WAL file - main-db-only copy was
+  losing recent commits (fixed during setup).
+
+### Measured
+- Insert+commit on the tmpfs DB (synchronous=FULL): 0.06-0.30 ms
+  (vs 1105 ms observed on the stalling device).
+- Live TurnMemory.log() hot-path call: 0.28 ms.
+- Pull end-to-end verified: Jetson copy reads the same 90 rows incl.
+  WAL content.
+- Voice service restarted on the RAM DB; Deepgram connected, prewarm
+  clean, zero errors. RAM DB has WAL files being written by the service.
+
+### Rollback
+- Restore env backup deepgram-test.env.bak-20261129-tmpfs and restart
+  me3-local-audio.service (DB reverts to ~/voice-agent-tools/memory.db).
+- Stop the pull timer: systemctl --user disable --now turn-memory-pull.timer
+  on the Jetson (aldwin@192.168.5.11).
+
+### Recovery note (important)
+/tmpfs data is lost on Pi reboot. After any Pi restart: the DB is empty
+until the next turn; the Jetson pull timer pushes the last snapshot to
+the Pi? No - the Jetson copy is the BACKUP. To restore the Pi from the
+Jetson after a reboot: scp Jetson ~/turn-memory-backup/memory.db* back
+to /dev/shm/turn-memory/ BEFORE restarting the voice service (the pull
+script direction is Jetson-pulls; a push would need the reverse key).
+Add a restore step to the Pi boot sequence before demo day if turns
+written in the last 5 min matter (they are low-value summaries; losing
+them is acceptable per the 5000-row cap design).
