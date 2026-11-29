@@ -1316,3 +1316,57 @@ No further restarts needed.
    path after a spoken pass
 4. Add a no-transcript-for-N-turns detector that restarts the service
    itself (currently manual, or fires via the reconnect fix)
+
+## 2026-11-29 17:15 - 50-question battery: RAG accuracy and latency assessment
+
+Run 5bc1876521 (15:31-16:36). 85 turns; 24 routed to the document (RAG)
+path, 21 completed, 3 cancelled by interruption; 47 GLM turns, 4
+smalltalk, 3 tool turns.
+
+### RAG accuracy (AI221 corpus, graded against known answers)
+- Metadata fast path: 5/5 exact (title, author, 41 pages, Section 3,
+  Model A) - all in 44-47 ms.
+- Content questions (Sections 2-4): 24/26 correct. Failures:
+  * Q5 "which page is the title on" -> "35. report-35" (WRONG, should be
+    report-01). Reproduced the identical typed-eval failure (a05).
+  * Q12 "physics baseline equation" -> "The physics baseline is a simple
+    physics heuristic." (WRONG - no equation). Reproduced typed a10.
+  Both are retrieval-rank failures (the correct page never reaches the
+  evidence set), not ASR or generation failures.
+- Abstentions (Q32-Q35 + Q18 + Q31): 6/6 correct and well-hedged
+  ("documents don't say", "only the middle initial A").
+- Figures/tables (Q27-Q31): 5/5 correct, including Figure 2 caption,
+  Figure 14 FastICA, Table 8 seven-way comparison, Figure 23
+  permutation importance, and an honest "can't tell the line color".
+- Overall AI221-eligible RAG accuracy: 31/33 = 94%.
+
+### Ferry corpus (Section 6 + Q43): 0/7 - configuration, not model
+The voice route still pointed at ai221-enriched, so the ferry questions
+had no ferry evidence. Behaviour was mixed and NOT safe: 5 abstained
+honestly, but Q40 (check-in) and Q41 (child fare) produced generic web
+answers ("aim for an hour", "three to seven half fare") with no corpus
+support. That is unsupported external assertion on a document question -
+the worst failure class. Fix: either switch the collection for that
+section or require corpus-only answering unless web is explicitly asked.
+
+### RAG latency
+- Metadata path: 44-47 ms (5 turns). Same as typed baseline.
+- Content RAG: p50 3,529 ms, p90 6,912 ms, max 13,935 ms (n=16).
+- BM25 retrieval 6-10 ms; artefact fetch 10-22 ms; generation dominates
+  (first delta 2.3-5.5 s).
+- Cancellation rate 3/24 = 12.5% (operator interrupts during long reads).
+- End-to-end user->audio across all 73 answered turns: p50 5,075 ms,
+  p90 8,204 ms, max 15,450 ms.
+
+### Speech-layer losses (separate from RAG quality)
+- 9 no-transcript turns: 6 real-speech drops (7% of turns), 3 silence.
+- 10 apologies; at least 2 apology-then-answer double replies.
+- Event-loop lag: none (tmpfs fix holds).
+
+### Verdict
+RAG answer quality on the AI221 corpus is strong (94%) and the failures
+are the same two known retrieval gaps already documented in the typed
+evaluation - speech did not add new content errors. Latency is 3.5 s p50
+for document answers, acceptable for demo but dominated by the hosted
+generator. The real risks for demo day are (a) the ferry corpus routing
+producing unsupported web answers, and (b) the 7% speech-drop rate.
