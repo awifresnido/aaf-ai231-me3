@@ -1284,3 +1284,35 @@ note was wrong. All three battery-driven fixes are now live:
 2. vad_stop_secs 0.5 (observation 1: filler cut off speech during pauses)
 3. BACKCHANNEL_NO_TRANSCRIPT_S 8 (observation 2: premature apologies)
 No further restarts needed.
+
+## 2026-11-29 17:00 — Session summary
+
+### What was accomplished
+1. STT no-frames auto-reconnect deployed and live (STT_RECONNECT_NO_TX=1)
+2. vad_stop_secs 0.4 -> 0.5 (stops fillers cutting off speech in pauses)
+3. BACKCHANNEL_NO_TRANSCRIPT_S 5 -> 8 (removes apology-then-answer race)
+4. Turn-memory moved to tmpfs with Jetson NVMe pull backup (fixes event
+   loop stalls that caused the "less smooth" replies vs Nov 14)
+5. Artifact server, token proxy, and 8012 isolated adapter restored
+6. Figure recall + deterministic comparison deployed to the isolated
+   adapter (not the live voice path - operator decision pending)
+7. 50-question battery run + report tooling deployed to the Pi
+
+### Bot performance at end of session
+- Fast-route tool turns: 1.2-1.4 s end to end (matches Nov 14 baseline)
+- Event-loop lag: eliminated (was p90 12.7 s before tmpfs fix)
+- TTS first audio: 0.25-0.49 s (unchanged, healthy)
+- Deepgram TTFB: 0.6-0.7 s p50 (unchanged, healthy)
+- Remaining known issues: NET-0001 WAN flapping on wlan0 (needs route
+  pin to eth0), Deepgram server-side silent drops (mitigated by the
+  reconnect fix), and the apology-then-answer race (mitigated by the
+  8 s bail deadline)
+
+### Open items for the next session (ranked)
+1. Run the 50-question speech battery with the tmpfs + reconnect fixes
+   active and compare to the Nov 14 baseline
+2. Pin the Pi default route to eth0 to stop the WAN flapping
+3. Propagate figure recall + deterministic comparison to the live voice
+   path after a spoken pass
+4. Add a no-transcript-for-N-turns detector that restarts the service
+   itself (currently manual, or fires via the reconnect fix)
