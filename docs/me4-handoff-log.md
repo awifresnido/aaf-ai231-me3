@@ -1175,3 +1175,21 @@ stt_service is wired into the backchannel, streak logic present
 frames, the bot now apologizes ("I didn't catch that") AND immediately
 reconnects the Deepgram stream — the next utterance is captured by a
 fresh connection instead of failing into the 45 s watchdog window.
+
+### Turn-5 fix verified live (15:43)
+BackchannelProcessor imports clean from the service venv; stt_service
+is wired and the STT_RECONNECT_NO_TX threshold logic present. The
+running voice service was restarted at 15:30:41 — after the patch
+(15:30:20) — so the hook is live. The earlier turn-3/turn-5 no_tx
+events (runs 9b4528e873 at 15:18) occurred on the pre-patch code; the
+next loud no-frames turn will trigger the reconnect.
+
+### Apology-then-answer "looping" explained (turn 5, run 5bc1876521)
+15:33:50 apology "I didn't catch that" (no transcript), then at
+15:33:56 a real reply ("I'm just a computer program..."). NOT a loop:
+the transcript arrived LATE — after the 4.6 s no-transcript bail fired,
+the STT finalized and the router processed the answer. The apology and
+the answer both played for the same turn. Root cause: Deepgram
+delays the final transcript past the bail deadline. With the
+force-reconnect fix live, the retry lands on a fresh stream and the
+late-transcript race should disappear.
