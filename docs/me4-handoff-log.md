@@ -912,3 +912,40 @@ corrected, answered 5:20 PM, cited schedule (0.83 s).
     python3 -c "import sqlite3;c=sqlite3.connect('/home/aldwinrpi4/me4-ai221-pilot.qn5sot/pilot.db');print(c.execute('SELECT collection,COUNT(*) FROM document_pages GROUP BY collection').fetchall())"
     python3 /home/aldlinux/.hermes/projects/me3/docs/me4-eval/answer_battery.py
     grep -a "ME4_TRACE" ~/me4-ai221-pilot.qn5sot/pilot-adapter.log | tail
+
+## 2026-11-29 — Experiment: bm25_rerank wired into the adapter /answer path
+
+### Setup
+pi/me4_adapter.py gained rerank_pages() (listwise JSON rerank over the
+BM25 top-10 through the 8790 token proxy, GLM 4.7 Flash, temperature 0,
+strict same-set validation, None-on-failure keeps BM25 order). Gated by
+ME4_BM25_RERANK=1; k=10 fetch then evidence cut to top-5. Deployed to
+the isolated 8012 adapter only; the live 8000 voice path is untouched.
+Committed after verification.
+
+### Results (same 24-case battery, answers-typed.json)
+Correctness wins: a10 physics equation now cites report-08 and answers
+the exact equation (was report-40 generic). a02/a12/a13/a21/a22 all
+still correct. Abstentions intact.
+
+Losses:
+- a20 Figure 2 UNCHANGED (still Figure 14/report-18): report-08 never
+  enters the BM25 top-10 for that query, so rerank cannot rescue it.
+  This is a recall problem above k=10, not a ranking problem.
+- Latency regressed hard: rerank_ms measured 4.4-14.1 s per turn
+  (GLM via token proxy); TTFT 5.1-28.4 s across the battery vs
+  0.7-2.9 s baseline. f04-checkin flipped to a wrong "I don't know"
+  and f02-cheapest stayed wrong.
+
+### Verdict
+ME4_BM25_RERANK=1 is NOT acceptable for the spoken path: the a10 win
+does not justify a 5-14 s tax and two ferry regressions. Env left ON
+on the isolated 8012 instance for further experiments; the voice env
+never had it. Follow-ups: (1) fix a20 at the candidate-recall level
+(figure-number boost in search_documents or attach-by-figure-match),
+(2) try a cheaper reranker (small local model or gpt-4o-mini) if
+reranking is revisited.
+
+### Verification
+    grep -a rerank_ms ~/me4-ai221-pilot.qn5sot/pilot-adapter.log | tail -5
+    curl -sS http://127.0.0.1:8012/retrieve -H 'Content-Type: application/json' -d '{"collection":"ai221-enriched","question":"What does Figure 2 on page 8 show?","k":10}'
