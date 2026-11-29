@@ -1224,3 +1224,30 @@ turns; verified against run 7ff6c07a3e).
 4. After Q50: bash ~/ai221-eval/50q_report.sh $run > results.txt
 5. Section 6 (ferry) requires switching the voice collection; section 7
    exercises ASR homophone, deterministic comparison, interrupts, tools.
+
+### 50-question speech battery session (run 5bc1876521, 15:31-16:35)
+Test covered all seven sections. Turn counts from diagnostics.
+
+Latency (ms): user->audio p50 ~2.5-4s for tool turns, 5-6s for GLM;
+event-loop lag absent in this run (tmpfs fix holding). No LATE ASR
+finals >2s in the battery window. Tool router times back at 0.12-0.14s.
+
+Storage stalls: none observed (tmpfs active). The previous regression
+is fixed.
+
+### Turn-5-class failures in the battery (9 no-transcript turns)
+6 were REAL speech the STT dropped (rms 6.8k-14.6k): 15:33:50,
+15:57:40, 16:05:31, 16:05:50, 16:14:22, 16:15:44. Three quiet (rms
+<1k) were operator silence, correctly bailed. Pattern: the failures
+cluster in bursts during long sessions, matching the half-open WS
+silent-drop mode (Deepgram stops sending frames, keepalives continue).
+Force-reconnect fix deployed at 15:30 is live, but the operator's
+testing shows it needs a lower trigger: the bursts recur within
+sessions, so the reconnect should fire per-burst, not once per session.
+
+### Apology-then-answer race observed twice (15:33 and 15:34)
+Bot apologized "I didn't catch that" then answered the same turn 2-6s
+later - the STT finalized AFTER the no-transcript bail fired. Not a
+loop: a late-final race. The bail deadline (BACKCHANNEL_NO_TRANSCRIPT_S,
+default 5s) is too tight when Deepgram slows; bumping to 7-8s and
+cancelling the bail on late final would remove the double reply.
