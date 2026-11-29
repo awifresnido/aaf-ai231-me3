@@ -1285,7 +1285,7 @@ note was wrong. All three battery-driven fixes are now live:
 3. BACKCHANNEL_NO_TRANSCRIPT_S 8 (observation 2: premature apologies)
 No further restarts needed.
 
-## 2026-11-29 17:00 — Session summary
+## 2026-11-29 17:00 - Session summary
 
 ### What was accomplished
 1. STT no-frames auto-reconnect deployed and live (STT_RECONNECT_NO_TX=1)
