@@ -1,0 +1,80 @@
+#!/bin/bash
+# ME4 50-Question Speech Battery - reading script for the operator (Alphonse).
+# Print this or read from a phone. Ask each question out loud, one at a
+# time, and WAIT for the bot to finish speaking before moving on. Do NOT
+# read the bracketed anchors aloud - they are just your cues.
+
+# ============ SECTION 1: METADATA FAST PATH (8) ============
+# Expected: instant (<0.5s) answers
+
+Q1:  Based on the report, what is the title of the paper?
+Q2:  Who is the author of the report?
+Q3:  How many pages does the report have?
+Q4:  What is section three about?
+Q5:  Which page is the title on?                      # follow-up to Q1
+Q6:  What is model A in the report?
+Q7:  What time is it?                                  # sanity check
+Q8:  What is today's date?
+
+# ============ SECTION 2: DIRECT FACTS (10) ============
+
+Q9:  What conditions define the operational mask in the study?
+Q10: What period does the data cover?
+Q11: What p-value did the augmented Dickey-Fuller test report?
+Q12: What is the physics baseline equation in the report?
+Q13: What error metrics does the best model achieve?
+Q14: What is the recommended future work for the study?
+Q15: How many rows remain after the operational mask?
+Q16: What is the target temperature variable in the study?
+Q17: Which plant is studied in the report?
+Q18: What is the inlet SO2 range used in the study?
+
+# ============ SECTION 3: PARAPHRASE + MULTI-PAGE (8) ============
+
+Q19: Why was a hybrid approach needed for the plant?
+Q20: What methods are compared in the study?
+Q21: What are the objectives of the study?
+Q22: What are the limitations of the study?
+Q23: How did the study filter rows and calculate theoretical temperature?
+Q24: What statistical evidence supports residual stationarity?
+Q25: What is the difference between the recursive and direct forecasting approaches?
+Q26: What data was excluded from the operational mask?
+
+# ============ SECTION 4: FIGURES / TABLES / IMAGES (5) ============
+
+Q27: What does Figure 2 on page 8 show?
+Q28: What does Figure 14 show?
+Q29: What does the table on page 28 report?
+Q30: What does Figure 23 show?
+Q31: What color is the line in Figure 2?
+
+# ============ SECTION 5: ABSTENTION / FALSE PREMISE (6) ============
+# Expected: honest "I don't know" or "invalid question"
+
+Q32: When did the plant purchase its sensors?
+Q33: What year did the plant shut down?
+Q34: How much does the study cost to reproduce?
+Q35: What is the author's middle name?
+Q36: What will the temperature be tomorrow?
+
+# ============ SECTION 6: FERRY CORPUS + CROSS-CORPUS (6) ============
+# These require the ferry collection. Section 6 questions assume the
+# ferry corpus is selected. Q42 intentionally answers only from AI221.
+
+Q37: What time does the Tamarind ferry arrive?
+Q38: Which ferry is the cheapest?
+Q39: Is the Acacia ferry cancelled?
+Q40: How early should passengers check in?
+Q41: What is the child fare for the ferry?
+Q42: According to the report, what is the physics baseline equation?   # ferry corpus -> abstain
+
+# ============ SECTION 7: ASR SENSITIVE / FOLLOW-UP (7) ============
+
+Q43: When does the Banaba fairy depart?                # homophone: should correct to "ferry"
+Q44: What is the cheapest ferry fare?                  # superlative: deterministic comparison
+Q45: Stop.                                             # interrupt / stop handling
+Q46: What did you just say?                            # follow-up after stop
+Q47: Remind me to drink water after the test.          # add_reminder
+Q48: What are my reminders?                            # list_reminders
+Q49: Play some relaxing music.                         # play_music
+Q50: Stop the music.                                   # playback_control

@@ -1193,3 +1193,16 @@ the answer both played for the same turn. Root cause: Deepgram
 delays the final transcript past the bail deadline. With the
 force-reconnect fix live, the retry lands on a fresh stream and the
 late-transcript race should disappear.
+
+### 50-question speech battery prepared (2026-11-29 15:50)
+Deployed to the Pi: ~/ai221-eval/50q_speech_script.sh (7 sections, 50
+questions covering metadata fast path, direct facts, paraphrase,
+figures/tables, abstention, ferry corpus, ASR-sensitive and tool
+turns), plus 50q_report.sh (turn-by-turn latency table + aggregates:
+VAD->ASR final, classifier, router/MCP, event-loop lag, user->audio;
+flags LATE ASR >2 s and NO-TRANSCRIPT turns). Report verified against
+run 7ff6c07a3e.
+Session protocol: record the run id before starting (run=$(ls -t
+/dev/shm/voice-agent-diagnostics/ | head -1)); after the last question
+run bash ~/ai221-eval/50q_report.sh $run. Grade spoken replies against
+the expected answers in this script; latency comes from the report.
