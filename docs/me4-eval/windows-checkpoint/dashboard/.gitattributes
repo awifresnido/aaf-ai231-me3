@@ -1,0 +1,4 @@
+# Unified diffs use a space on blank context lines.
+*.patch text eol=lf whitespace=-blank-at-eol,-blank-at-eof
+deploy/pi/* text eol=lf
+deploy/orin/* text eol=lf

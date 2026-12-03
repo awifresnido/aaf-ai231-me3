@@ -1,0 +1,32 @@
+--- a/bot.py
++++ b/bot.py
+@@ -813,10 +813,17 @@
+             logger.warning("Backchannel processor unavailable: {}", type(exc).__name__)
+             bc_processor = None
+ 
++    dialogue = None
++    if TRANSPORT_MODE == "local" and not benchmark_mode:
++        from dashboard_dialogue import DashboardDialogue
++        dialogue = DashboardDialogue(timing.run, user_aggregator)
++
+     pipeline = Pipeline([
+         transport.input(),
++        *([dialogue.microphone_gate] if dialogue else []),
+         *( [spec_tap] if spec_layer is not None else [] ),
+         stt,
++        *([dialogue.transcript_gate] if dialogue else []),
+         *( [bc_processor] if bc_processor is not None else [] ),
+         user_aggregator,
+         *llm_stages,
+@@ -824,11 +831,6 @@
+         transport.output(),
+         assistant_aggregator,
+     ])
+-
+-    dialogue = None
+-    if TRANSPORT_MODE == "local" and not benchmark_mode:
+-        from dashboard_dialogue import DashboardDialogue
+-        dialogue = DashboardDialogue(timing.run, user_aggregator)
+ 
+     worker = PipelineWorker(
+         pipeline,

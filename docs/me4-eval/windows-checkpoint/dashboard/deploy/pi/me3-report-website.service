@@ -1,0 +1,12 @@
+[Unit]
+StartLimitIntervalSec=0
+Description=ME3 report website server
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8000 --directory %h/workspace
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

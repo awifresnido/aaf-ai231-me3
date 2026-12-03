@@ -1,0 +1,14 @@
+[Unit]
+StartLimitIntervalSec=0
+Description=ME4 voice RAG model proxy
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/me4-rag-bench
+Environment=ME4_DIRECT_DOCUMENT_ANSWER=1
+ExecStart=%h/me4-rag-bench/.venv/bin/python -u me4_voice_proxy.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

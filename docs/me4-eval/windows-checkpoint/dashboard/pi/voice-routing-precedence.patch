@@ -1,0 +1,17 @@
+--- a/orchestration.py
++++ b/orchestration.py
+@@ -804,6 +804,13 @@
+             self._laya_owners.append(owner)
+         if os.getenv("ME4_VOICE_JOB_PORT"):
+-            from me4_voice_jobs import (continue_task_corpus_request, historical_weather_question,
++            from me4_voice_jobs import (calendar_question, calendar_reply, continue_task_corpus_request,
++                                        historical_weather_question,
+                                         resolve_voice_rename, route_corpus_question, route_voice_job,
+                                         unclear_reminder_change)
++            if calendar_question(text):
++                if owner is not None:
++                    owner["owner"] = "handled"
++                self.record("route_tool", route_turn, tool="local_calendar")
++                await self._speak(calendar_reply())
++                return
+             pending, deadline = getattr(self, "_pending_task_corpus", (None, 0.0))

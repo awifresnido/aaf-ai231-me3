@@ -1,0 +1,83 @@
+--- a/me4_adapter.py
++++ b/me4_adapter.py
+@@ -220,6 +220,7 @@
+ 
+ def answer(req, timing, trace, *, speech_input=False):
+     mode, question = req["mode"], req["question"]
++    figure_pages = []
+     if mode == "e2e":
+         title = find_document_title(req["collection"], question)
+         if title:
+@@ -244,8 +245,8 @@
+             trace("figure_recall_completed",
+                   pages=len([p for p in figure_pages if p["page_id"] not in {q["page_id"] for q in pages}]))
+             known = {p["page_id"] for p in pages}
+-            figure_pages = [p for p in figure_pages if p["page_id"] not in known]
+-            pages = figure_pages + pages[:max(0, 5 - len(figure_pages))]
++            promoted = [p for p in figure_pages if p["page_id"] not in known]
++            pages = promoted + pages[:max(0, 5 - len(promoted))]
+         if k > 5 and len(pages) > 1:
+             rerank_started = time.perf_counter()
+             order = rerank_pages(question, pages)
+@@ -264,20 +265,30 @@
+     else:
+         raise ValueError("Unknown answer mode")
+ 
++    vision_model = os.getenv("ME4_VISION_MODEL")
++    evidence_directory = os.getenv("ME4_EVIDENCE_DIR")
++    images = []
++    visual_focus = False
++    if mode == "e2e" and vision_model:
++        root = Path(evidence_directory).expanduser().resolve() if evidence_directory else None
++        artifact_started = time.perf_counter()
++        locations = (root, os.getenv("ME4_ARTIFACT_URL"), os.getenv("ME4_ARTIFACT_TOKEN"))
++        figure_numbers = set(re.findall(r"\b(?:figure|fig\.?)\s+(\d+)\b", question, re.I))
++        if figure_pages and len(figure_numbers) == 1:
++            images = page_images(figure_pages, *locations)
++            visual_focus = bool(images)
++            if visual_focus:
++                image_labels = {part["text"] for part in images if part["type"] == "text"}
++                pages = [page for page in figure_pages
++                         if f"Page image for source {page['page_id']}" in image_labels]
++        if not images:
++            images = page_images(pages, *locations)
++        timing["artifact_ms"] = round((time.perf_counter() - artifact_started) * 1000, 2)
++        timing["visual_pages"] = len(images) // 2
+     evidence = [
+         {"source": p["page_id"], "text": (p.get("markdown") or "")[:6000]}
+         for p in pages if p.get("markdown")
+     ]
+-    vision_model = os.getenv("ME4_VISION_MODEL")
+-    evidence_directory = os.getenv("ME4_EVIDENCE_DIR")
+-    images = []
+-    if mode == "e2e" and vision_model:
+-        root = Path(evidence_directory).expanduser().resolve() if evidence_directory else None
+-        artifact_started = time.perf_counter()
+-        images = page_images(
+-            pages, root, os.getenv("ME4_ARTIFACT_URL"), os.getenv("ME4_ARTIFACT_TOKEN"),
+-        )
+-        timing["artifact_ms"] = round((time.perf_counter() - artifact_started) * 1000, 2)
+     if not evidence and not images:
+         yield "I don't know"
+         return []
+@@ -287,6 +298,12 @@
+         "Give only the shortest sufficient answer. Say I don't know when evidence is insufficient "
+         "and invalid question when evidence shows a false premise."
+     )
++    if visual_focus:
++        system += (
++            " For the requested numbered figure, read labels, arrows, and values directly "
++            "from the supplied page image. Use the caption to locate the figure. "
++            "If the requested detail is unreadable, say so instead of guessing."
++        )
+     if speech_input:
+         question, corrected = normalize_spoken_question(question, evidence)
+         if corrected:
+@@ -472,6 +489,7 @@
+                 self.send_header("X-ME4-BM25-Ms", str(timing["bm25_ms"]))
+             if "artifact_ms" in timing:
+                 self.send_header("X-ME4-Artifact-Ms", str(timing["artifact_ms"]))
++                self.send_header("X-ME4-Visual-Pages", str(timing["visual_pages"]))
+             self.send_header("Connection", "close")
+             self.end_headers()
+             self.close_connection = True

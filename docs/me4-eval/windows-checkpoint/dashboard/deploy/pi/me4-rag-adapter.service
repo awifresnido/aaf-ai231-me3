@@ -1,0 +1,19 @@
+[Unit]
+StartLimitIntervalSec=0
+Description=ME4 voice RAG adapter
+After=network-online.target me4-model-proxy.service
+Wants=me4-model-proxy.service
+
+[Service]
+WorkingDirectory=%h/me4-ai221-pilot.qn5sot
+EnvironmentFile=%h/.config/crb/env
+EnvironmentFile=%h/.config/me4/pilot-visual-evidence.env
+Environment=ME4_ADAPTER=1
+Environment=ME4_DOCUMENT_DB=%h/me4-ai221-pilot.qn5sot/pilot.db
+Environment=ME4_REHEARSAL_TRACE=1
+ExecStart=%h/me4-demo/venv/bin/python -u me4_adapter.py --port 8012
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

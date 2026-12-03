@@ -1,0 +1,38 @@
+--- a/orchestration.py
++++ b/orchestration.py
+@@ -798,6 +798,15 @@
+                 return
+             owner = {"message": message, "owner": "routing"}
+             self._laya_owners.append(owner)
++        if os.getenv("ME4_VOICE_JOB_PORT"):
++            from me4_voice_jobs import route_voice_job
++            job_reply = await route_voice_job(text)
++            if job_reply is not None:
++                if owner is not None:
++                    owner["owner"] = "handled"
++                self.record("route_report_job", route_turn)
++                await self._speak(job_reply)
++                return
+         cancelled, self._cancelled_document = self._cancelled_document, None
+         if cancelled is not None:
+             previous_turn, cancelled_at, previous_question = cancelled
+--- a/context_management.py
++++ b/context_management.py
+@@ -2,6 +2,8 @@
+ import json
+ 
+ from pipecat.services.openai.llm import OpenAILLMService
++
++from voice_reply_guard import VoiceReplyGuard
+ 
+ 
+ def web_calls_in_latest_turn(messages):
+@@ -40,7 +42,7 @@
+     return system + kept, before, size(kept)
+ 
+ 
+-class ContextManagedLLM(OpenAILLMService):
++class ContextManagedLLM(VoiceReplyGuard, OpenAILLMService):
+     def __init__(self, *args, timing, history_chars=24000, **kwargs):
+         super().__init__(*args, **kwargs)
+         self._context_timing = timing

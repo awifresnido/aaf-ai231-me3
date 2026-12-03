@@ -1,0 +1,73 @@
+--- a/bot.py
++++ b/bot.py
+@@ -846,19 +846,49 @@
+     async def on_client_ready(rtvi):
+         await worker.queue_frames([TTSSpeakFrame(text=GREETING_TEXT)])
+ 
++    local_greeting_task = None
+     if TRANSPORT_MODE == "local" and not benchmark_mode:
+-        # Local audio has no RTVI client, so on_client_ready never fires.
+-        # Queue the greeting ourselves once the output stream is actually open.
+         async def _local_greeting():
+             out = transport.output()
+-            for _ in range(75):
+-                if getattr(out, "_out_stream", None) is not None:
+-                    break
+-                await asyncio.sleep(0.2)
+-            await asyncio.sleep(0.3)
+-            await worker.queue_frames([TTSSpeakFrame(text=GREETING_TEXT)])
+-
+-        asyncio.create_task(_local_greeting())
++
++            def speaker_ready():
++                proc = getattr(out, "_proc", None)
++                return (getattr(out, "_out_stream", None) is not None
++                        or proc is not None and proc.returncode is None)
++
++            if os.getenv("ME4_BOOT_READINESS") != "1":
++                while not speaker_ready():
++                    await asyncio.sleep(0.2)
++                await worker.queue_frames([TTSSpeakFrame(text=GREETING_TEXT)])
++                return
++
++            from stack_readiness import wait_for_stack
++
++            def input_ready():
++                return ASR_BACKEND != "deepgram" or getattr(stt, "_connection", None) is not None
++
++            async def memory_ready():
++                if not memory_registered:
++                    raise RuntimeError("Memory tools did not register")
++                result = await memory_mcp._call_tool_text("recall", {"query": "me4bootreadinessprobe", "limit": 1})
++                if isinstance(result, str):
++                    result = json.loads(result)
++                if not isinstance(result, dict) or result.get("ok") is not True or not isinstance(result.get("facts"), list):
++                    raise RuntimeError("Saved memory lookup failed")
++                if (ORCHESTRATION_MODE == "two_brain_plusjev" and os.getenv("TURN_MEMORY") == "1"
++                        and router._turn_memory is None):
++                    from turn_memory import TurnMemory
++                    router._turn_memory = await asyncio.to_thread(TurnMemory)
++
++            async def announce(text):
++                await worker.queue_frames([TTSSpeakFrame(text=text, append_to_context=False)])
++
++            def report(blockers, state):
++                timing.record(f"stack_{state}", blockers=list(blockers))
++
++            await wait_for_stack(speaker_ready, input_ready, memory_ready, announce, report)
++
++        local_greeting_task = asyncio.create_task(_local_greeting())
+ 
+     if (os.getenv("PREWARM", "0").strip() == "1" and TRANSPORT_MODE == "local"
+             and not benchmark_mode):
+@@ -937,6 +967,10 @@
+         await runner.cancel()
+         raise
+     finally:
++        if local_greeting_task:
++            local_greeting_task.cancel()
++            with suppress(asyncio.CancelledError):
++                await local_greeting_task
+         if dialogue_server:
+             dialogue_server.close()
+             await dialogue_server.wait_closed()

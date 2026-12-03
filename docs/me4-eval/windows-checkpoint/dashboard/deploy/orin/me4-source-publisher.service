@@ -1,0 +1,13 @@
+[Unit]
+StartLimitIntervalSec=0
+Description=ME4 authenticated source figure publisher
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/me4-evidence/ai221-pilot.I86L9L
+ExecStart=/bin/sh -c 'read -r ME4_ARTIFACT_TOKEN < pilot-token || test -n "$$ME4_ARTIFACT_TOKEN"; export ME4_ARTIFACT_TOKEN; exec /usr/bin/python3 -u me4_artifact_server.py evidence --host 192.168.5.11 --port 8765'
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

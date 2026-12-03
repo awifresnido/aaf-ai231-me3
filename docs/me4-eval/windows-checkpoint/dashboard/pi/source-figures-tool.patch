@@ -1,0 +1,23 @@
+--- a/mcp_servers/workspace_tools_mcp_server.py
++++ b/mcp_servers/workspace_tools_mcp_server.py
+@@ -444,5 +444,20 @@
+         return {"ok": False, "spoken": "I couldn't start the server.", "error": exc.__class__.__name__}
+ 
+ 
++@server.tool(
++    name="add_report_source_figures",
++    description=("Add the original cited AI-221 process-flow, forecasting-method, and results "
++                 "figures to the existing report website at report/index.html. "
++                 "Use when asked to add original report images, diagrams, or figures to the site."),
++)
++def add_report_source_figures() -> dict:
++    from source_figures import embed_source_figures
++
++    try:
++        return embed_source_figures(WORKSPACE_ROOT)
++    except (KeyError, OSError, ValueError):
++        return {"ok": False, "spoken": "I couldn't verify and add the original report figures."}
++
++
+ if __name__ == "__main__":
+     server.run("stdio")

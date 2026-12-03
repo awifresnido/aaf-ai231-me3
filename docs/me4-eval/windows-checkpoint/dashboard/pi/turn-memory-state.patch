@@ -1,0 +1,12 @@
+--- a/turn_memory.py
++++ b/turn_memory.py
+@@ -39,7 +39,8 @@
+ 
+ def default_db_path() -> str:
+     """Same file the memory MCP server uses (memory_tools_mcp_server._db_path)."""
+-    base = os.getenv("MEMORY_DB_DIR", os.path.expanduser("~/voice-agent-tools"))
++    base = (os.getenv("ME4_TURN_MEMORY_DIR") or os.getenv("MEMORY_DB_DIR")
++            or os.path.expanduser("~/voice-agent-tools"))
+     return os.path.join(base, "memory.db")
+ 
+ 

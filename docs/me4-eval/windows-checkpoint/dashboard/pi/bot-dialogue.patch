@@ -1,0 +1,41 @@
+--- a/bot.py
++++ b/bot.py
+@@ -825,10 +825,15 @@
+         assistant_aggregator,
+     ])
+ 
++    dialogue = None
++    if TRANSPORT_MODE == "local" and not benchmark_mode:
++        from dashboard_dialogue import DashboardDialogue
++        dialogue = DashboardDialogue(timing.run, user_aggregator)
++
+     worker = PipelineWorker(
+         pipeline,
+         params=PipelineParams(enable_metrics=True, enable_usage_metrics=True),
+-        observers=[timing, latency],
++        observers=[timing, latency] + ([dialogue] if dialogue else []),
+         idle_timeout_secs=None if TRANSPORT_MODE == "local" else 300,
+     )
+ 
+@@ -918,12 +923,21 @@
+     if TRANSPORT_MODE == "local" and not benchmark_mode:
+         from audio_activity import publish_activity
+         activity_monitor = asyncio.create_task(publish_activity(transport.output(), bc_processor))
++    dialogue_server = None
++    if dialogue:
++        try:
++            dialogue_server = await dialogue.serve(worker)
++        except OSError as exc:
++            logger.warning("Dashboard conversation unavailable: {}", exc)
+     try:
+         await runner.run()
+     except asyncio.CancelledError:
+         await runner.cancel()
+         raise
+     finally:
++        if dialogue_server:
++            dialogue_server.close()
++            await dialogue_server.wait_closed()
+         if activity_monitor:
+             activity_monitor.cancel()
+             with suppress(asyncio.CancelledError):

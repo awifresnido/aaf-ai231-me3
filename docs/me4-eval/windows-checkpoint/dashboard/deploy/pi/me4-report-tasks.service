@@ -1,0 +1,20 @@
+[Unit]
+StartLimitIntervalSec=0
+Description=ME4 report task worker
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/me4-hermes-resume.GvLmmj
+EnvironmentFile=%h/.config/crb/env
+Environment=ME4_DEMO_PORT=8017
+Environment=ME4_JOB_ROOT=%h/me4-hermes-resume.GvLmmj/state
+Environment=ME4_JOB_PILOT_DB=%h/me4-ai221-pilot.qn5sot/pilot.db
+Environment=PYTHONPATH=%h/me4-rag-bench:%h/me4-ai221-pilot.qn5sot
+Environment=ME4_VISION_MODEL=google/gemini-2.5-flash-lite
+Environment=ME4_DOCUMENT_TITLES=1
+ExecStart=%h/me4-demo/venv/bin/python -u me4_demo_server.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
